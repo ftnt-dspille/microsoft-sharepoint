@@ -634,3 +634,240 @@ playbooks:
 
   - name: End
     type: end
+
+# ---------------------------------------------------------------------------
+# New-site governance (2.2.0). Parent lists Microsoft 365 groups created since a time and
+# runs the child check once per group. The child applies the policy: add a missing owner
+# (automatic), gate a Public-to-Private change for an analyst, and mail the owner when the
+# name is wrong. Children are plain playbooks so a loop can call them per site.
+# ---------------------------------------------------------------------------
+- name: "SharePoint - Site governance check"
+  description: >-
+    Check one new Microsoft 365 group (and its SharePoint site) against policy: owner
+    present, visibility Private, display name with the required prefix. A missing owner
+    is added automatically. A Public group waits for an analyst before it is made Private.
+    A bad name notifies the owner by graph-mail.
+  is_active: true
+  parameters:
+    group_id: string
+    naming_prefix: string
+    owner_upn: string
+    notify_to: string
+  steps:
+  - name: Start
+    type: start
+    next: Get Governance
+
+  - name: Get Governance
+    type: connector
+    connector: microsoft-sharepoint
+    operation: get_site_governance
+    config: ''
+    params:
+      group_id: "{{ vars.input.params.group_id }}"
+      naming_prefix: "{{ vars.input.params.naming_prefix }}"
+    mock_result:
+      data:
+        group_id: 11111111-aaaa-4bbb-8ccc-000000000002
+        display_name: Public Marketing TEST
+        created: '2026-11-27T03:00:00Z'
+        visibility: Public
+        owner_count: 0
+        owners: []
+        guest_count: 0
+        sensitivity_label: null
+        site_url: null
+        name_ok: false
+        findings: [owner_missing, visibility_public, naming_bad]
+        verdict: needs_review
+    next: Owner Check
+
+  - name: Owner Check
+    type: decision
+    conditions:
+      - display: no owner
+        when: "{{ vars.steps.Get_Governance.data.owner_count == 0 }}"
+        next: Add Owner
+    default: Visibility Check
+
+  - name: Add Owner
+    type: connector
+    connector: microsoft-sharepoint
+    operation: add_group_owner
+    config: ''
+    params:
+      group_id: "{{ vars.input.params.group_id }}"
+      owner_upn: "{{ vars.input.params.owner_upn }}"
+      attempts: 6
+    mock_result:
+      data:
+        group_id: 11111111-aaaa-4bbb-8ccc-000000000002
+        owner_upn: owner@example.test
+        added: true
+        attempts: 1
+    next: Visibility Check
+
+  - name: Visibility Check
+    type: decision
+    conditions:
+      - display: public group
+        when: "{{ vars.steps.Get_Governance.data.visibility == 'Public' }}"
+        next: Visibility Gate
+    default: Name Check
+
+  - name: Visibility Gate
+    type: manual_input
+    is_approval: true
+    title: "Public group {{ vars.steps.Get_Governance.data.display_name }}"
+    description: "This Microsoft 365 group is Public, so anyone in the tenant can find it and join. Approve makes it Private (members keep access; outside users lose visibility). Reject leaves it Public and only the owner is notified."
+    inputs:
+      - name: comment
+        kind: textarea
+        label: "Comment"
+        required: false
+    options:
+      - display: Approve, make Private
+        primary: true
+        next: Set Private
+      - display: Reject, keep Public
+        next: Name Check
+
+  - name: Set Private
+    type: connector
+    connector: microsoft-sharepoint
+    operation: set_group_visibility
+    config: ''
+    params:
+      group_id: "{{ vars.input.params.group_id }}"
+      visibility: Private
+    mock_result:
+      data:
+        group_id: 11111111-aaaa-4bbb-8ccc-000000000002
+        visibility: Private
+    next: Name Check
+
+  - name: Name Check
+    type: decision
+    conditions:
+      - display: bad name
+        when: "{{ vars.steps.Get_Governance.data.name_ok == false }}"
+        next: Notify Owner
+    default: Log Result
+
+  - name: Notify Owner
+    type: connector
+    connector: microsoft-graph-mail
+    operation: send_email
+    config: ''
+    params:
+      from: "{{ vars.input.params.owner_upn }}"
+      body_type: Rich Text
+      to_recipients: "{{ vars.steps.Get_Governance.data.owners[0] if vars.steps.Get_Governance.data.owners else vars.input.params.notify_to }}"
+      subject: "New Microsoft 365 group needs a name change: {{ vars.steps.Get_Governance.data.display_name }}"
+      body: "The group {{ vars.steps.Get_Governance.data.display_name }} does not start with {{ vars.input.params.naming_prefix }}. Rename it so the site follows the naming standard."
+    mock_result:
+      data:
+        status: success
+        message: Email successfully sent
+    next: Log Result
+
+  - name: Log Result
+    type: create_record
+    module: alerts
+    fields:
+      name: "Site governance: {{ vars.steps.Get_Governance.data.display_name }}"
+      description: "Verdict {{ vars.steps.Get_Governance.data.verdict }}; findings {{ vars.steps.Get_Governance.data.findings | join(', ') }}."
+    next: Export Verdict
+
+  - name: Export Verdict
+    type: set_variable
+    vars:
+      verdict: "{{ vars.steps.Get_Governance.data.verdict }}"
+      group_id: "{{ vars.input.params.group_id }}"
+    next: End
+
+  - name: End
+    type: end
+
+
+- name: "SharePoint - New site governance"
+  description: >-
+    Scheduled (or run by hand): list Microsoft 365 groups created since a time, and run the
+    site governance check on each one. Logs a summary alert when no new sites are found.
+  is_active: true
+  parameters:
+    created_after: string
+    naming_prefix: string
+    owner_upn: string
+    notify_to: string
+  steps:
+  - name: Start
+    type: start
+    module: alerts
+    requires_record: false
+    button_label: SharePoint - New site governance
+    inputVariables:
+      - {name: created_after}
+      - {name: naming_prefix}
+      - {name: owner_upn}
+      - {name: notify_to}
+    next: List Recent Sites
+
+  - name: List Recent Sites
+    type: connector
+    connector: microsoft-sharepoint
+    operation: list_recent_sites
+    config: ''
+    params:
+      created_after: "{{ vars.input.params.created_after }}"
+      limit: 100
+    mock_result:
+      data:
+        sites:
+          - {group_id: 11111111-aaaa-4bbb-8ccc-000000000002, display_name: Public Marketing TEST, created: '2026-11-27T03:00:00Z', visibility: Public}
+        count: 1
+        created_after: '2026-11-01T00:00:00Z'
+        truncated: false
+    next: Any Sites
+
+  - name: Any Sites
+    type: decision
+    conditions:
+      - display: sites found
+        when: "{{ vars.steps.List_Recent_Sites.data.count > 0 }}"
+        next: Check Each Site
+    default: Log Empty
+
+  - name: Check Each Site
+    type: workflow_reference
+    target: SharePoint - Site governance check
+    apply_async: false
+    pass_parent_env: false
+    pass_input_record: false
+    group_id: "{{ vars.item.group_id }}"
+    naming_prefix: "{{ vars.input.params.naming_prefix }}"
+    owner_upn: "{{ vars.input.params.owner_upn }}"
+    notify_to: "{{ vars.input.params.notify_to }}"
+    for_each:
+      item: "{{ vars.steps.List_Recent_Sites.data.sites }}"
+      parallel: false
+    next: Log Run
+
+  - name: Log Run
+    type: create_record
+    module: alerts
+    fields:
+      name: "New site governance run since {{ vars.input.params.created_after }}"
+      description: "Checked {{ vars.steps.List_Recent_Sites.data.count }} new site(s) for policy."
+    next: End
+
+  - name: Log Empty
+    type: create_record
+    module: alerts
+    fields:
+      name: "New site governance run since {{ vars.input.params.created_after }} (nothing new)"
+      description: "No Microsoft 365 groups were created in the window."
+    next: End
+
+  - name: End
+    type: end

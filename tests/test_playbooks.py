@@ -26,12 +26,15 @@ def _connector_steps():
                 yield pb["name"], step
 
 
-def test_there_are_four_use_case_playbooks_with_inputs():
+def test_there_are_six_playbooks_with_inputs():
     pbs = _playbooks()
-    assert len(pbs) == 4
+    assert len(pbs) == 6
     for pb in pbs:
         start = pb["steps"][0]
-        assert start["type"] == "start" and start["module"] and start["inputVariables"]
+        assert start["type"] == "start"
+        if pb["name"].endswith("governance check"):
+            continue  # child: started by the parent's reference step, not by a button
+        assert start["module"] and start["inputVariables"]
 
 
 def test_notify_step_is_a_plain_send_email_on_the_findings_branch():
@@ -46,14 +49,19 @@ def test_every_connector_step_has_a_mock_and_a_known_operation():
     seen = 0
     for name, step in _connector_steps():
         seen += 1
+        assert "mock_result" in step, "{0} / {1} has no mock_result".format(name, step["name"])
+        if step["connector"] == "microsoft-graph-mail":
+            assert step["operation"] == "send_email", step["operation"]
+            continue
         assert step["connector"] == "microsoft-sharepoint", name
         assert step["operation"] in OPERATION_MODELS, step["operation"]
-        assert "mock_result" in step, "{0} / {1} has no mock_result".format(name, step["name"])
     assert seen >= 7
 
 
 def test_mock_results_validate_against_the_typed_models():
     for name, step in _connector_steps():
+        if step["connector"] != "microsoft-sharepoint":
+            continue
         model = OPERATION_MODELS[step["operation"]]
         data = step["mock_result"]["data"]
         try:

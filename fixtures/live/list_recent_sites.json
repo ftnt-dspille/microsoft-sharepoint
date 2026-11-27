@@ -1,0 +1,19 @@
+{
+  "sites": [
+    {
+      "group_id": "b69b9273-3574-4175-82d5-418982273aa1",
+      "display_name": "SOAR-noowner fin TEST",
+      "created": "2026-11-27T02:26:45Z",
+      "visibility": "Private"
+    },
+    {
+      "group_id": "dabdc774-d621-49cc-bf7a-a66232e38aa2",
+      "display_name": "SOAR-compliant fin TEST",
+      "created": "2026-11-27T02:26:16Z",
+      "visibility": "Private"
+    }
+  ],
+  "count": 2,
+  "created_after": "2026-11-27T01:26:15Z",
+  "truncated": false
+}

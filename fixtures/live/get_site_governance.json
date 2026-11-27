@@ -1,0 +1,16 @@
+{
+  "group_id": "b69b9273-3574-4175-82d5-418982273aa1",
+  "display_name": "SOAR-noowner fin TEST",
+  "created": "2026-11-27T02:26:45Z",
+  "visibility": "Private",
+  "owner_count": 0,
+  "owners": [],
+  "guest_count": 0,
+  "sensitivity_label": null,
+  "site_url": "https://contoso.sharepoint.com/sites/lab-site",
+  "name_ok": true,
+  "findings": [
+    "owner_missing"
+  ],
+  "verdict": "needs_review"
+}

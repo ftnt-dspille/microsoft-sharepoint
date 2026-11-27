@@ -190,6 +190,47 @@ class SnapshotDiff(_Out):
     remediable_count: int
 
 
+class GroupSummary(_Out):
+    group_id: str
+    display_name: Optional[str] = None
+    created: Optional[str] = None
+    visibility: Optional[str] = None
+
+
+class RecentSites(_Out):
+    sites: list[GroupSummary]
+    count: int
+    created_after: str
+    truncated: bool
+
+
+class SiteGovernance(_Out):
+    group_id: str
+    display_name: str
+    created: Optional[str] = None
+    visibility: Optional[str] = None
+    owner_count: int
+    owners: list[Optional[str]]
+    guest_count: int
+    sensitivity_label: Optional[str] = None
+    site_url: Optional[str] = None
+    name_ok: bool
+    findings: list[str]
+    verdict: str
+
+
+class OwnerAdded(_Out):
+    group_id: str
+    owner_upn: str
+    added: bool
+    attempts: int
+
+
+class VisibilitySet(_Out):
+    group_id: str
+    visibility: str
+
+
 OPERATION_MODELS: dict[str, type[BaseModel]] = {
     "health_check": Health,
     "get_site": Site,
@@ -207,4 +248,8 @@ OPERATION_MODELS: dict[str, type[BaseModel]] = {
     "audit_sharing": AuditOutput,
     "sharing_snapshot": SharingSnapshot,
     "diff_sharing_snapshot": SnapshotDiff,
+    "list_recent_sites": RecentSites,
+    "get_site_governance": SiteGovernance,
+    "add_group_owner": OwnerAdded,
+    "set_group_visibility": VisibilitySet,
 }

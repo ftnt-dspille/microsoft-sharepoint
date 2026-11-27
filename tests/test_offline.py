@@ -26,7 +26,7 @@ def test_info_json_and_operations_agree(ops):
     info = json.loads((REPO / "info.json").read_text())
     declared = {o["operation"] for o in info["operations"]}
     assert declared == set(ops.operations), "info.json and operations.py disagree"
-    assert info["version"] == "2.1.0"
+    assert info["version"] == "2.2.0"
 
 
 def test_every_operation_has_a_typed_output_model():
@@ -412,3 +412,108 @@ def test_snapshot_outputs_validate_against_the_models(fake, config, ops):
     diff = ops.diff_sharing_snapshot(config, {"previous": snap["snapshot"], "current": snap["snapshot"]})
     OPERATION_MODELS["diff_sharing_snapshot"].model_validate(diff)
     assert diff["drift_count"] == 0
+
+
+# --- New-site governance (2.2.0) ---
+
+GROUP_A = "11111111-aaaa-4bbb-8ccc-000000000001"   # compliant
+GROUP_B = "11111111-aaaa-4bbb-8ccc-000000000002"   # missing owner, not yet replicated (2 x 404)
+GROUP_C = "11111111-aaaa-4bbb-8ccc-000000000003"   # public, bad name, guests, no site yet
+GROUP_OLD = "11111111-aaaa-4bbb-8ccc-000000000004"  # created before the window
+
+
+def _governance_fixture(fake):
+    fake.add_group(GROUP_A, "SOAR-compliant TEST", created="2026-11-27T01:00:00Z", owners=["owner@example.test"])
+    fake.add_group(GROUP_B, "SOAR-noowner TEST", created="2026-11-27T02:00:00Z", owners=[], pending=2)
+    fake.add_group(GROUP_C, "Public Marketing TEST", created="2026-11-27T03:00:00Z", visibility="Public",
+                   owners=["owner@example.test"], guests=2, site=False)
+    fake.add_group(GROUP_OLD, "SOAR-old TEST", created="2026-10-01T00:00:00Z", owners=["owner@example.test"])
+
+
+def test_list_recent_sites_filters_by_created_after_and_sorts(fake, config, ops):
+    _governance_fixture(fake)
+    out = ops.list_recent_sites(config, {"created_after": "2026-11-01T00:00:00Z"})
+    assert [s["group_id"] for s in out["sites"]] == [GROUP_C, GROUP_B, GROUP_A]
+    assert out["count"] == 3 and out["truncated"] is False
+    assert GROUP_OLD not in [s["group_id"] for s in out["sites"]]
+
+
+def test_list_recent_sites_rejects_a_bad_time(fake, config, ops):
+    with pytest.raises(ConnectorError, match="ISO 8601"):
+        ops.list_recent_sites(config, {"created_after": "last tuesday"})
+
+
+def test_governance_compliant_group_has_no_findings(fake, config, ops):
+    _governance_fixture(fake)
+    out = ops.get_site_governance(config, {"group_id": GROUP_A})
+    assert out["verdict"] == "compliant" and out["findings"] == []
+    assert out["owners"] == ["owner@example.test"] and out["name_ok"] is True
+    assert out["site_url"].endswith("/sites/" + GROUP_A[:8])
+
+
+def test_governance_flags_public_bad_name_guests_and_no_site(fake, config, ops):
+    _governance_fixture(fake)
+    out = ops.get_site_governance(config, {"group_id": GROUP_C})
+    assert out["verdict"] == "needs_review"
+    assert set(out["findings"]) == {"visibility_public", "naming_bad", "guests_present"}
+    assert out["guest_count"] == 2 and out["site_url"] is None
+
+
+def test_governance_flags_missing_owner_and_label_when_required(fake, config, ops):
+    _governance_fixture(fake)
+    out = ops.get_site_governance(config, {"group_id": GROUP_B, "require_label": True})
+    assert "owner_missing" in out["findings"] and "label_missing" in out["findings"]
+
+
+def test_add_owner_retries_while_group_is_not_replicated(fake, config, ops, monkeypatch):
+    monkeypatch.setattr(ops.time, "sleep", lambda _s: None)
+    _governance_fixture(fake)
+    out = ops.add_group_owner(config, {"group_id": GROUP_B, "owner_upn": "owner@example.test", "attempts": 4})
+    assert out["added"] is True and out["attempts"] == 3
+    assert ops.get_site_governance(config, {"group_id": GROUP_B})["owner_count"] == 1
+
+
+def test_add_owner_gives_up_after_attempts(fake, config, ops, monkeypatch):
+    monkeypatch.setattr(ops.time, "sleep", lambda _s: None)
+    _governance_fixture(fake)
+    with pytest.raises(ConnectorError, match="404"):
+        ops.add_group_owner(config, {"group_id": GROUP_B, "owner_upn": "owner@example.test", "attempts": 1})
+
+
+def test_set_visibility_private_and_refuse_a_bad_value(fake, config, ops):
+    _governance_fixture(fake)
+    out = ops.set_group_visibility(config, {"group_id": GROUP_C, "visibility": "Private"})
+    assert out == {"group_id": GROUP_C, "visibility": "Private"}
+    assert ops.get_site_governance(config, {"group_id": GROUP_C})["visibility"] == "Private"
+    with pytest.raises(ConnectorError):
+        ops.set_group_visibility(config, {"group_id": GROUP_C, "visibility": "Everyone"})
+
+
+def test_governance_refuses_a_non_guid_group_id_before_any_call(fake, config, ops):
+    with pytest.raises(ConnectorError, match="GUID"):
+        ops.get_site_governance(config, {"group_id": "../users"})
+
+
+def test_governance_outputs_validate_against_the_models(fake, config, ops):
+    from typed import OPERATION_MODELS
+    _governance_fixture(fake)
+    OPERATION_MODELS["list_recent_sites"].model_validate(
+        ops.list_recent_sites(config, {"created_after": "2026-11-01T00:00:00Z"}))
+    OPERATION_MODELS["get_site_governance"].model_validate(ops.get_site_governance(config, {"group_id": GROUP_C}))
+    OPERATION_MODELS["set_group_visibility"].model_validate(
+        ops.set_group_visibility(config, {"group_id": GROUP_C, "visibility": "Private"}))
+
+
+def test_governance_read_waits_for_a_brand_new_group(fake, config, ops, monkeypatch):
+    monkeypatch.setattr(ops.time, "sleep", lambda _s: None)
+    fake.add_group(GROUP_A, "SOAR-new TEST", owners=["owner@example.test"], get_404=2)
+    out = ops.get_site_governance(config, {"group_id": GROUP_A})
+    assert out["verdict"] == "compliant"
+
+
+def test_recent_sites_waits_out_a_listing_404_from_a_new_group(fake, config, ops, monkeypatch):
+    monkeypatch.setattr(ops.time, "sleep", lambda _s: None)
+    _governance_fixture(fake)
+    fake.list_404 = 2
+    out = ops.list_recent_sites(config, {"created_after": "2026-11-01T00:00:00Z"})
+    assert out["count"] == 3

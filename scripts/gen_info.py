@@ -100,6 +100,23 @@ OPS = [
      [{"title": "Previous Snapshot", "type": "text", "name": "previous", "required": True, "description": "Earlier snapshot JSON (from Sharing Snapshot)."},
       {"title": "Current Snapshot", "type": "text", "name": "current", "required": True, "description": "Current snapshot JSON (from Sharing Snapshot)."}],
      {"drift_count": "integer", "added": "array", "removed": "array", "new_files": "array", "removed_files": "array", "remediable": "array of link permissions to revoke", "guest_added": "array", "remediable_count": "integer"}),
+    ("list_recent_sites", "List Recent Sites", "List Microsoft 365 groups (each with a SharePoint site) created at or after a time, newest first.", "investigation",
+     [{"title": "Created After", "type": "text", "name": "created_after", "required": True, "description": "ISO 8601 date or timestamp (UTC). Groups created at or after this time are listed."}, P_LIMIT],
+     {"sites": "array of groups", "count": "integer", "created_after": "string", "truncated": "boolean"}),
+    ("get_site_governance", "Get Site Governance", "Policy facts for one Microsoft 365 group and its site: owners, visibility, guests, sensitivity label, naming. Findings: owner_missing, visibility_public, naming_bad, label_missing, guests_present.", "investigation",
+     [{"title": "Group ID", "type": "text", "name": "group_id", "required": True, "description": "Microsoft 365 group id (GUID)."},
+      {"title": "Naming Prefix", "type": "text", "name": "naming_prefix", "required": False, "description": "Required display name prefix. Default SOAR-."},
+      {"title": "Require Sensitivity Label", "type": "boolean", "name": "require_label", "required": False, "description": "Report label_missing when no sensitivity label is set."}],
+     {"owner_count": "integer", "owners": "array", "visibility": "string", "guest_count": "integer", "sensitivity_label": "string", "site_url": "string", "name_ok": "boolean", "findings": "array of strings", "verdict": "compliant or needs_review"}),
+    ("add_group_owner", "Add Group Owner", "Add a user as an owner of a Microsoft 365 group. Retries while a new group is still replicating.", "remediation",
+     [{"title": "Group ID", "type": "text", "name": "group_id", "required": True, "description": "Microsoft 365 group id (GUID)."},
+      {"title": "Owner UPN", "type": "text", "name": "owner_upn", "required": True, "description": "User principal name of the new owner."},
+      {"title": "Attempts", "type": "integer", "name": "attempts", "required": False, "description": "Retries while the group is not ready (10 s apart). Default 6."}],
+     {"group_id": "string", "owner_upn": "string", "added": "boolean", "attempts": "integer"}),
+    ("set_group_visibility", "Set Group Visibility", "Set a Microsoft 365 group's visibility to Public or Private.", "remediation",
+     [{"title": "Group ID", "type": "text", "name": "group_id", "required": True, "description": "Microsoft 365 group id (GUID)."},
+      {"title": "Visibility", "type": "text", "name": "visibility", "required": True, "description": "Public or Private."}],
+     {"group_id": "string", "visibility": "string"}),
     ("audit_sharing", "Audit Sharing", "Walk a folder and report every file's sharing exposure. Findings are files with "
      "an anonymous or organisation link, a user link, or any guest grantee.", "investigation",
      [P_SITE, P_LIB, P_FOLDER,
@@ -118,7 +135,7 @@ def _schema(props):
 
 def build():
     info = json.loads((ROOT / "info.json").read_text())
-    info["version"] = "2.1.0"
+    info["version"] = "2.2.0"
     info["label"] = "Microsoft SharePoint"
     info["description"] = (
         "Microsoft SharePoint Online on Microsoft Graph v1.0. Sites, document libraries, folders and files; "

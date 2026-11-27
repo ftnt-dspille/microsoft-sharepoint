@@ -13,11 +13,14 @@ from __future__ import annotations
 
 import base64
 import json
+import re
+import time
 from urllib.parse import urlparse
 
 from connectors.core.connector import ConnectorError, get_logger
 
 from . import graph
+from .auth import GRAPH_BASE
 from .graph import GraphClient, encode_item_path, encode_path
 
 logger = get_logger('microsoft-sharepoint')
@@ -557,6 +560,146 @@ def read_attachment(attachment_ref: str) -> bytes:
         return handle.read()
 
 
+# --- New-site governance (2.2.0): Microsoft 365 groups and their SharePoint sites ---
+
+GROUP_SELECT = 'id,displayName,mailNickname,createdDateTime,visibility,assignedLabels'
+
+
+def _group_id(params: dict) -> str:
+    group_id = _text(params, 'group_id', required=True)
+    if not re.fullmatch(r'[0-9a-fA-F-]{8,64}', group_id):
+        raise ConnectorError('group_id must be a Microsoft 365 group id (GUID)')
+    return group_id
+
+
+def _parse_created_after(value: str) -> str:
+    """ISO 8601 timestamp (or date) for the created-after filter, normalised to UTC."""
+    from datetime import datetime, timezone
+    text = value.strip()
+    try:
+        parsed = datetime.fromisoformat(text.replace('Z', '+00:00'))
+    except ValueError:
+        raise ConnectorError('created_after must be an ISO 8601 date or timestamp, for example 2026-11-01T00:00:00Z')
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def _page_when_ready(client: GraphClient, url: str, params, attempts: int = 6):
+    """One page of a group listing. A group created seconds ago can make the whole listing 404 until it replicates."""
+    for attempt in range(attempts):
+        try:
+            return client.request('GET', url, params=params, headers={'ConsistencyLevel': 'eventual'})
+        except ConnectorError as err:
+            if '404' not in str(err) or attempt == attempts - 1:
+                raise
+            time.sleep(10)
+
+
+def _groups_advanced(client: GraphClient, query: dict) -> list:
+    """Every page of an advanced group query. Graph needs ConsistencyLevel: eventual on $filter with $count."""
+    items, url, params = [], '/groups', query
+    for _ in range(50):
+        page = _page_when_ready(client, url, params)
+        items.extend(page.get('value', []))
+        url = page.get('@odata.nextLink')
+        params = None
+        if not url:
+            break
+    return items
+
+
+def list_recent_sites(config, params, **kwargs):
+    """Microsoft 365 groups (each one brings a SharePoint site) created at or after a time."""
+    client = GraphClient(config, kwargs.get('connector_info'))
+    since = _parse_created_after(_text(params, 'created_after', required=True))
+    limit = _int(params, 'limit', 100, 500)
+    query = {'$filter': "groupTypes/any(c:c eq 'Unified') and createdDateTime ge " + since,
+             '$select': GROUP_SELECT, '$top': str(min(limit, 999)), '$count': 'true'}
+    groups = _groups_advanced(client, query)
+    # Graph filters are applied server side; re-check here so a lenient filter cannot leak old groups.
+    recent = [g for g in groups if (g.get('createdDateTime') or '') >= since]
+    recent.sort(key=lambda g: g.get('createdDateTime') or '', reverse=True)
+    sites = [{'group_id': g['id'], 'display_name': g.get('displayName'), 'created': g.get('createdDateTime'),
+              'visibility': g.get('visibility')} for g in recent[:limit]]
+    return {'sites': sites, 'count': len(sites), 'created_after': since, 'truncated': len(recent) > limit}
+
+
+def _group_when_ready(client: GraphClient, group_id: str, attempts: int = 6):
+    """Read a group, waiting while a brand-new group is still replicating (404)."""
+    for attempt in range(attempts):
+        try:
+            return client.request('GET', f'/groups/{group_id}', params={'$select': GROUP_SELECT})
+        except ConnectorError as err:
+            if '404' not in str(err) or attempt == attempts - 1:
+                raise
+            time.sleep(10)
+
+
+def get_site_governance(config, params, **kwargs):
+    """Policy facts for one group and its site: owners, visibility, guests, sensitivity label, naming."""
+    client = GraphClient(config, kwargs.get('connector_info'))
+    group_id = _group_id(params)
+    prefix = _text(params, 'naming_prefix', default='SOAR-')
+    require_label = _bool(params, 'require_label', False)
+    group = _group_when_ready(client, group_id)
+    owners = client.collect(f'/groups/{group_id}/owners', {'$select': 'id,userPrincipalName,displayName'})
+    members = client.request('GET', f'/groups/{group_id}/members', params={'$select': 'id,userType', '$top': '999'},
+                             headers={'ConsistencyLevel': 'eventual'})
+    guests = [m for m in members.get('value', []) if m.get('userType') == 'Guest']
+    labels = group.get('assignedLabels') or []
+    label = labels[0].get('displayName') or labels[0].get('labelId') if labels else None
+    site = client.request('GET', f'/groups/{group_id}/sites/root', params={'$select': 'webUrl'}, allow=(404,))
+    site_url = site.get('webUrl') if isinstance(site, dict) else None
+    name = group.get('displayName') or ''
+    findings = []
+    if not owners:
+        findings.append('owner_missing')
+    if group.get('visibility') == 'Public':
+        findings.append('visibility_public')
+    if not name.startswith(prefix):
+        findings.append('naming_bad')
+    if require_label and not label:
+        findings.append('label_missing')
+    if guests:
+        findings.append('guests_present')
+    return {'group_id': group_id, 'display_name': name, 'created': group.get('createdDateTime'),
+            'visibility': group.get('visibility'), 'owner_count': len(owners),
+            'owners': [o.get('userPrincipalName') or o.get('displayName') for o in owners],
+            'guest_count': len(guests), 'sensitivity_label': label, 'site_url': site_url,
+            'name_ok': name.startswith(prefix), 'findings': findings,
+            'verdict': 'compliant' if not [f for f in findings if f != 'guests_present'] else 'needs_review'}
+
+
+def add_group_owner(config, params, **kwargs):
+    """Add a user as an owner of a group. Retries while a new group is still replicating (404)."""
+    client = GraphClient(config, kwargs.get('connector_info'))
+    group_id = _group_id(params)
+    upn = _text(params, 'owner_upn', required=True)
+    if '@' not in upn or '/' in upn or ' ' in upn:
+        raise ConnectorError('owner_upn must be a user principal name')
+    attempts = _int(params, 'attempts', 6, 20)
+    body = {'@odata.id': GRAPH_BASE + '/users/' + encode_path(upn)}
+    for attempt in range(attempts):
+        try:
+            client.request('POST', f'/groups/{group_id}/owners/$ref', json_body=body, expect_json=False)
+            return {'group_id': group_id, 'owner_upn': upn, 'added': True, 'attempts': attempt + 1}
+        except ConnectorError as err:
+            if '404' not in str(err) or attempt == attempts - 1:
+                raise
+            time.sleep(10)
+    raise ConnectorError('owner was not added')
+
+
+def set_group_visibility(config, params, **kwargs):
+    """Set a group's visibility (Public or Private)."""
+    client = GraphClient(config, kwargs.get('connector_info'))
+    group_id = _group_id(params)
+    visibility = _choice(params, 'visibility', ('Public', 'Private'), 'Private')
+    client.request('PATCH', f'/groups/{group_id}', json_body={'visibility': visibility}, expect_json=False)
+    return {'group_id': group_id, 'visibility': visibility}
+
+
 operations = {
     'health_check': health_check,
     'get_site': get_site,
@@ -574,4 +717,8 @@ operations = {
     'audit_sharing': audit_sharing,
     'sharing_snapshot': sharing_snapshot,
     'diff_sharing_snapshot': diff_sharing_snapshot,
+    'list_recent_sites': list_recent_sites,
+    'get_site_governance': get_site_governance,
+    'add_group_owner': add_group_owner,
+    'set_group_visibility': set_group_visibility,
 }

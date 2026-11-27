@@ -36,6 +36,8 @@ class State:
         self.search_bodies = []
         self.items = {}   # id -> dict (drive item) with drive, path, content, perms
         self.counter = 0
+        self.list_404 = 0  # answer this many group listings with 404 (replication lag)
+        self.groups = {}   # group id -> {name, created, visibility, owners, members, labels, site, pending}
         self.add_item(DRIVE_ID, "SOC Lab Seed", folder=True)
         self.add_item(DRIVE_ID, "SOC Lab Seed/quarterly-report.txt", content=b"quarterly")
         self.add_item(DRIVE_ID, "SOC Lab Seed/customer-export-TEST.csv", content=b"name,ssn\n")
@@ -65,6 +67,15 @@ class State:
                                             "email": email or user, "loginName": user}}
         item["perms"].append(perm)
         return perm
+
+
+    def add_group(self, gid, name, created="2026-11-26T10:00:00Z", visibility="Private", owners=(),
+                  guests=0, label=None, site=True, pending=0, get_404=0):
+        """A Microsoft 365 group. pending = how many owner adds answer 404 (replication lag)."""
+        self.groups[gid] = {"id": gid, "displayName": name, "createdDateTime": created,
+                            "visibility": visibility, "owners": list(owners), "guests": guests,
+                            "labels": [{"displayName": label}] if label else [], "site": site,
+                            "pending": pending, "get_404": get_404}
 
     def find(self, drive, path):
         for item in self.items.values():
@@ -102,6 +113,13 @@ class State:
 
 STATE = State()
 
+GROUP_RE = re.compile(r"/v1\.0/groups(?:/([^/]+))?(/[a-z$/.A-Z]+)?$")
+
+
+def _group_json(g):
+    return {"id": g["id"], "displayName": g["displayName"], "createdDateTime": g["createdDateTime"],
+            "visibility": g["visibility"], "mailNickname": "n", "assignedLabels": g["labels"]}
+
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
@@ -131,6 +149,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         url = urlparse(self.path)
         body = self._body()
+        if url.path.startswith("/v1.0/groups/") and self._auth_ok():
+            return self._groups_post(unquote(url.path), body)
         if url.path == "/%s/oauth2/v2.0/token" % TENANT:
             form = parse_qs(body.decode())
             if form.get("client_secret", [""])[0] != GOOD_SECRET:
@@ -181,6 +201,66 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, {"value": value})
         return self._err(404, "itemNotFound", "no route for POST " + url.path)
 
+    def do_PATCH(self):
+        url = urlparse(self.path)
+        body = json.loads(self._body() or b"{}")
+        if not self._auth_ok():
+            return
+        m = GROUP_RE.fullmatch(unquote(url.path))
+        if not m or not m.group(1) or m.group(2):
+            return self._err(404, "Request_ResourceNotFound", "not a group")
+        g = STATE.groups.get(m.group(1))
+        if g is None:
+            return self._err(404, "Request_ResourceNotFound", "group not found")
+        g["visibility"] = body.get("visibility", g["visibility"])
+        return self._send(204)
+
+    def _groups_get(self, path, url):
+        if path == "/v1.0/groups":
+            if STATE.list_404 > 0:
+                STATE.list_404 -= 1
+                return self._err(404, "Directory_ObjectNotFound", "Unable to read the company information from the directory.")
+            if self.headers.get("ConsistencyLevel") != "eventual":
+                return self._err(400, "Request_UnsupportedQuery", "advanced query needs ConsistencyLevel: eventual")
+            return self._send(200, {"value": [_group_json(g) for g in STATE.groups.values()]})
+        m = GROUP_RE.fullmatch(path)
+        if not m or not m.group(1):
+            return self._err(404, "Request_ResourceNotFound", "not a group path")
+        g = STATE.groups.get(m.group(1))
+        if g is None:
+            return self._err(404, "Request_ResourceNotFound", "group not found")
+        if g["get_404"] > 0:
+            g["get_404"] -= 1
+            return self._err(404, "Request_ResourceNotFound", "group not yet replicated")
+        tail = m.group(2) or ""
+        if tail == "":
+            return self._send(200, _group_json(g))
+        if tail == "/owners":
+            return self._send(200, {"value": [{"id": "u-" + o, "userPrincipalName": o} for o in g["owners"]]})
+        if tail == "/members":
+            members = [{"id": "m%d" % i, "userType": "Member"} for i in range(2)]
+            members += [{"id": "g%d" % i, "userType": "Guest"} for i in range(g["guests"])]
+            return self._send(200, {"value": members})
+        if tail == "/sites/root":
+            if not g["site"]:
+                return self._err(404, "itemNotFound", "no site for this group yet")
+            return self._send(200, {"id": SITE_ID, "webUrl": "https://contoso.sharepoint.com/sites/" + g["id"][:8]})
+        return self._err(404, "Request_ResourceNotFound", "unknown group path")
+
+    def _groups_post(self, path, body):
+        m = GROUP_RE.fullmatch(path)
+        if not m or m.group(2) != "/owners/$ref":
+            return self._err(404, "Request_ResourceNotFound", "unknown group path")
+        g = STATE.groups.get(m.group(1))
+        if g is None:
+            return self._err(404, "Request_ResourceNotFound", "group not found")
+        if g["pending"] > 0:
+            g["pending"] -= 1
+            return self._err(404, "Request_ResourceNotFound", "group not yet replicated")
+        upn = json.loads(body or b"{}").get("@odata.id", "").rsplit("/", 1)[-1]
+        g["owners"].append(upn)
+        return self._send(204)
+
     def do_PUT(self):
         url = urlparse(self.path)
         body = self._body()
@@ -226,6 +306,8 @@ class Handler(BaseHTTPRequestHandler):
         if not self._auth_ok():
             return
         path = unquote(url.path)
+        if path.startswith("/v1.0/groups"):
+            return self._groups_get(path, url)
         if path == "/v1.0/sites/root":
             return self._send(200, {"id": SITE_ID, "webUrl": "https://contoso.sharepoint.com", "name": "root"})
         if path == "/v1.0/sites/contoso.sharepoint.com:/sites/lab-site":

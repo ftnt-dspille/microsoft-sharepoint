@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "fixtures" / "live"
 CONNECTOR = "microsoft-sharepoint"
 CONFIG_NAME = "SharePoint v2 lab (SOAR Lab site)"
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 FOLDER = "SOC Lab Seed"
 PLACEHOLDER_HOST = "contoso"
 
@@ -176,6 +176,40 @@ def cmd_capture(env_path: str):
     print("captured", sum(1 for _, ok in rows if ok), "of", len(rows), "calls")
 
 
+def cmd_capture_governance(env_path: str):
+    """Live captures for the 2.2.0 governance operations.
+
+    Needs seeded test groups (scratch seeder): GOV_COMPLIANT_GROUP (owned, Private, SOAR- name),
+    GOV_NOOWNER_GROUP (no owner) and GOV_CREATED_AFTER (ISO time before the seed). add_group_owner
+    is captured on the no-owner group, so run this before the governance playbook touches it.
+    """
+    env = load_env(env_path)
+    test_upn = env.get("M365_TEST_USER_UPN", "")
+    labels = [x for x in re.findall(r"https?://([^./]+)\.sharepoint\.com", site_url(env))]
+    c = client()
+    FIXTURES.mkdir(parents=True, exist_ok=True)
+    errors = {}
+    compliant = os.environ["GOV_COMPLIANT_GROUP"]
+    noowner = os.environ["GOV_NOOWNER_GROUP"]
+    since = os.environ["GOV_CREATED_AFTER"]
+
+    def run(op, params):
+        out = _run(c, op, params, errors)
+        print(("ok  " if out["ok"] else "ERR ") + op)
+        if out["ok"]:
+            (FIXTURES / f"{op}.json").write_text(
+                json.dumps(sanitize(out["data"], test_upn, labels), indent=2) + "\n")
+        return out
+
+    run("list_recent_sites", {"created_after": since, "limit": 50})
+    run("get_site_governance", {"group_id": compliant, "naming_prefix": "SOAR-", "require_label": False})
+    run("get_site_governance", {"group_id": noowner, "naming_prefix": "SOAR-", "require_label": False})
+    run("add_group_owner", {"group_id": noowner, "owner_upn": test_upn, "attempts": 6})
+    run("set_group_visibility", {"group_id": compliant, "visibility": "Private"})
+    (FIXTURES / "_errors_governance.json").write_text(json.dumps(sanitize(errors, test_upn, labels), indent=2) + "\n")
+    print("captured governance; errors:", len(errors))
+
+
 def cmd_sanitize_check():
     bad = []
     for path in FIXTURES.rglob("*.json"):
@@ -198,6 +232,8 @@ if __name__ == "__main__":
         print(__doc__)
         sys.exit(2)
     cmd = args[0]
+    if cmd == "capture-governance":
+        sys.exit(cmd_capture_governance(args[args.index("--env") + 1]) or 0)
     env_path = args[args.index("--env") + 1] if "--env" in args else ""
     if cmd == "config":
         cmd_config(env_path)

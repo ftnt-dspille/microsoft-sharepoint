@@ -37,7 +37,7 @@
             "notify_to"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795744402,
+          "lastModifyDate": 1795745709,
           "collection": "/api/3/workflow_collections/cddcd98c-d03d-5354-abfc-6c9ba443b9d8",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/679b86e7-8507-5ccf-8607-1a8a8eee59f4",
@@ -114,7 +114,7 @@
                   "max_items": 200
                 },
                 "mock_result": "{\n  \"data\": {\n    \"folder_path\": \"SOC Lab Seed\",\n    \"drive_id\": \"b!driveFAKE\",\n    \"audited_count\": 2,\n    \"findings_count\": 1,\n    \"truncated\": false,\n    \"folders_pending\": 0,\n    \"items\": [\n      {\n        \"id\": \"01FAKE000001\",\n        \"name\": \"quarterly-report.txt\",\n        \"path\": \"SOC Lab Seed/quarterly-report.txt\",\n        \"webUrl\": \"https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/quarterly-report.txt\",\n        \"size\": 9,\n        \"isFolder\": false,\n        \"mimeType\": \"text/plain\",\n        \"permissions\": [\n          {\n            \"id\": \"perm-link-1\",\n            \"roles\": [\n              \"read\"\n            ],\n            \"linkType\": \"view\",\n            \"linkScope\": \"organization\",\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"organization_link\",\n            \"externalGrantee\": false\n          }\n        ]\n      },\n      {\n        \"id\": \"01FAKE000002\",\n        \"name\": \"internal-note.txt\",\n        \"path\": \"SOC Lab Seed/internal-note.txt\",\n        \"isFolder\": false,\n        \"permissions\": [\n          {\n            \"id\": \"perm-owner-1\",\n            \"roles\": [\n              \"owner\"\n            ],\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"direct_grant\",\n            \"externalGrantee\": false\n          }\n        ]\n      }\n    ],\n    \"findings\": [\n      {\n        \"id\": \"01FAKE000001\",\n        \"name\": \"quarterly-report.txt\",\n        \"path\": \"SOC Lab Seed/quarterly-report.txt\",\n        \"isFolder\": false,\n        \"permissions\": [\n          {\n            \"id\": \"perm-link-1\",\n            \"roles\": [\n              \"read\"\n            ],\n            \"linkType\": \"view\",\n            \"linkScope\": \"organization\",\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"organization_link\",\n            \"externalGrantee\": false\n          }\n        ],\n        \"exposures\": [\n          {\n            \"id\": \"perm-link-1\",\n            \"roles\": [\n              \"read\"\n            ],\n            \"linkType\": \"view\",\n            \"linkScope\": \"organization\",\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"organization_link\",\n            \"externalGrantee\": false\n          }\n        ]\n      }\n    ]\n  }\n}",
-                "version": "2.1.0",
+                "version": "2.2.0",
                 "name": "Microsoft SharePoint",
                 "operationTitle": "Audit Sharing",
                 "step_variables": [],
@@ -168,7 +168,7 @@
                   "permission_id": "{{ (vars.item.exposures | selectattr('exposure', 'in', ['anonymous_link', 'organization_link']) | first).id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"revoked\": true,\n    \"file_path\": \"SOC Lab Seed/quarterly-report.txt\",\n    \"permission_id\": \"perm-link-1\"\n  }\n}",
-                "version": "2.1.0",
+                "version": "2.2.0",
                 "name": "Microsoft SharePoint",
                 "operationTitle": "Revoke Permission",
                 "step_variables": [],
@@ -380,7 +380,7 @@
             "notify_to"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795744402,
+          "lastModifyDate": 1795745709,
           "collection": "/api/3/workflow_collections/cddcd98c-d03d-5354-abfc-6c9ba443b9d8",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/96854db5-4281-5be3-9bc7-bfe200c68cb6",
@@ -457,7 +457,7 @@
                   "max_items": 200
                 },
                 "mock_result": "{\n  \"data\": {\n    \"folder_path\": \"SOC Lab Seed\",\n    \"drive_id\": \"b!driveFAKE\",\n    \"audited_count\": 2,\n    \"findings_count\": 1,\n    \"truncated\": false,\n    \"folders_pending\": 0,\n    \"items\": [\n      {\n        \"id\": \"01FAKE000001\",\n        \"name\": \"quarterly-report.txt\",\n        \"path\": \"SOC Lab Seed/quarterly-report.txt\",\n        \"webUrl\": \"https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/quarterly-report.txt\",\n        \"size\": 9,\n        \"isFolder\": false,\n        \"mimeType\": \"text/plain\",\n        \"permissions\": [\n          {\n            \"id\": \"perm-link-1\",\n            \"roles\": [\n              \"read\"\n            ],\n            \"linkType\": \"view\",\n            \"linkScope\": \"organization\",\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"organization_link\",\n            \"externalGrantee\": false\n          }\n        ]\n      },\n      {\n        \"id\": \"01FAKE000002\",\n        \"name\": \"internal-note.txt\",\n        \"path\": \"SOC Lab Seed/internal-note.txt\",\n        \"isFolder\": false,\n        \"permissions\": [\n          {\n            \"id\": \"perm-owner-1\",\n            \"roles\": [\n              \"owner\"\n            ],\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"direct_grant\",\n            \"externalGrantee\": false\n          }\n        ]\n      }\n    ],\n    \"findings\": [\n      {\n        \"id\": \"01FAKE000001\",\n        \"name\": \"quarterly-report.txt\",\n        \"path\": \"SOC Lab Seed/quarterly-report.txt\",\n        \"isFolder\": false,\n        \"permissions\": [\n          {\n            \"id\": \"perm-link-1\",\n            \"roles\": [\n              \"read\"\n            ],\n            \"linkType\": \"view\",\n            \"linkScope\": \"organization\",\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"organization_link\",\n            \"externalGrantee\": false\n          }\n        ],\n        \"exposures\": [\n          {\n            \"id\": \"perm-link-1\",\n            \"roles\": [\n              \"read\"\n            ],\n            \"linkType\": \"view\",\n            \"linkScope\": \"organization\",\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"organization_link\",\n            \"externalGrantee\": false\n          }\n        ]\n      }\n    ]\n  }\n}",
-                "version": "2.1.0",
+                "version": "2.2.0",
                 "name": "Microsoft SharePoint",
                 "operationTitle": "Audit Sharing",
                 "step_variables": [],
@@ -511,7 +511,7 @@
                   "permission_id": "{{ (vars.item.exposures | selectattr('exposure', 'in', ['anonymous_link']) | first).id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"revoked\": true,\n    \"file_path\": \"SOC Lab Seed/quarterly-report.txt\",\n    \"permission_id\": \"perm-link-1\"\n  }\n}",
-                "version": "2.1.0",
+                "version": "2.2.0",
                 "name": "Microsoft SharePoint",
                 "operationTitle": "Revoke Permission",
                 "step_variables": [],
@@ -722,7 +722,7 @@
             "file_path"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795744402,
+          "lastModifyDate": 1795745709,
           "collection": "/api/3/workflow_collections/cddcd98c-d03d-5354-abfc-6c9ba443b9d8",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/87675027-74fa-516b-8a95-3d520d0b3d16",
@@ -794,7 +794,7 @@
                 },
                 "ignore_errors": true,
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"01FAKE000003\",\n    \"name\": \"macro-invoice-TEST.txt\",\n    \"path\": \"SOC Lab Seed/macro-invoice-TEST.txt\",\n    \"webUrl\": \"https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/macro-invoice-TEST.txt\",\n    \"size\": 33,\n    \"isFolder\": false,\n    \"mimeType\": \"text/plain\",\n    \"driveId\": \"b!driveFAKE\"\n  }\n}",
-                "version": "2.1.0",
+                "version": "2.2.0",
                 "name": "Microsoft SharePoint",
                 "operationTitle": "Get File Metadata",
                 "step_variables": [],
@@ -861,7 +861,7 @@
                   "file_path": "{{ vars.input.params.file_path }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"file_path\": \"SOC Lab Seed/macro-invoice-TEST.txt\",\n    \"name\": \"macro-invoice-TEST.txt\",\n    \"size\": 33,\n    \"attachment\": {\n      \"@id\": \"/api/3/attachments/evidence-1\",\n      \"id\": \"evidence-1\",\n      \"name\": \"macro-invoice-TEST.txt\"\n    }\n  }\n}",
-                "version": "2.1.0",
+                "version": "2.2.0",
                 "name": "Microsoft SharePoint",
                 "operationTitle": "Download File",
                 "step_variables": [],
@@ -887,7 +887,7 @@
                   "file_path": "{{ vars.input.params.file_path }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"file_path\": \"SOC Lab Seed/macro-invoice-TEST.txt\",\n    \"count\": 2,\n    \"exposed\": true,\n    \"items\": [\n      {\n        \"id\": \"perm-link-2\",\n        \"roles\": [\n          \"read\"\n        ],\n        \"linkType\": \"view\",\n        \"linkScope\": \"organization\",\n        \"inherited\": false,\n        \"grantees\": [],\n        \"exposure\": \"organization_link\",\n        \"externalGrantee\": false\n      },\n      {\n        \"id\": \"perm-inv-7\",\n        \"roles\": [\n          \"read\"\n        ],\n        \"inherited\": false,\n        \"grantees\": [\n          {\n            \"kind\": \"grantedToIdentitiesV2\",\n            \"displayName\": \"Outside Partner\",\n            \"email\": \"partner@example.test\",\n            \"id\": \"x\"\n          }\n        ],\n        \"exposure\": \"direct_grant\",\n        \"externalGrantee\": true\n      }\n    ]\n  }\n}",
-                "version": "2.1.0",
+                "version": "2.2.0",
                 "name": "Microsoft SharePoint",
                 "operationTitle": "List Permissions",
                 "step_variables": [],
@@ -914,7 +914,7 @@
                   "permission_id": "{{ vars.item.id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"revoked\": true,\n    \"file_path\": \"SOC Lab Seed/macro-invoice-TEST.txt\",\n    \"permission_id\": \"perm-link-2\"\n  }\n}",
-                "version": "2.1.0",
+                "version": "2.2.0",
                 "name": "Microsoft SharePoint",
                 "operationTitle": "Revoke Permission",
                 "step_variables": [],
@@ -945,7 +945,7 @@
                   "file_path": "{{ vars.input.params.file_path }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"deleted\": true,\n    \"file_path\": \"SOC Lab Seed/macro-invoice-TEST.txt\",\n    \"driveId\": \"b!driveFAKE\",\n    \"note\": \"Moved to the site recycle bin; restorable by a site owner.\"\n  }\n}",
-                "version": "2.1.0",
+                "version": "2.2.0",
                 "name": "Microsoft SharePoint",
                 "operationTitle": "Delete File",
                 "step_variables": [],
@@ -1125,7 +1125,7 @@
             "folder_path"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795744402,
+          "lastModifyDate": 1795745709,
           "collection": "/api/3/workflow_collections/cddcd98c-d03d-5354-abfc-6c9ba443b9d8",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/e7ea47d0-1634-509c-924a-70d4c9c1a12a",
@@ -1198,7 +1198,7 @@
                   "max_items": 200
                 },
                 "mock_result": "{\n  \"data\": {\n    \"folder_path\": \"SOC Lab Seed\",\n    \"drive_id\": \"b!driveFAKE\",\n    \"file_count\": 2,\n    \"exposed_count\": 1,\n    \"truncated\": false,\n    \"snapshot\": \"{\\\"SOC Lab Seed/quarterly-report.txt\\\":[\\\"organization_link|perm-link-1|0\\\",\\\"direct_grant|perm-owner-1|0\\\"],\\\"SOC Lab Seed/internal-note.txt\\\":[\\\"direct_grant|perm-owner-2|0\\\"]}\",\n    \"snapshot_b64\": \"eyJTT0MgTGFiIFNlZWQvcXVhcnRlcmx5LXJlcG9ydC50eHQiOlsib3JnYW5pemF0aW9uX2xpbmt8cGVybS1saW5rLTF8MCIsImRpcmVjdF9ncmFudHxwZXJtLW93bmVyLTF8MCJdLCJTT0MgTGFiIFNlZWQvaW50ZXJuYWwtbm90ZS50eHQiOlsiZGlyZWN0X2dyYW50fHBlcm0tb3duZXItMnwwIl19\"\n  }\n}",
-                "version": "2.1.0",
+                "version": "2.2.0",
                 "name": "Microsoft SharePoint",
                 "operationTitle": "Sharing Snapshot",
                 "step_variables": [],
@@ -1298,7 +1298,7 @@
                   "current": "{{ vars.steps.Take_Snapshot.data.snapshot_b64 }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"drift_count\": 1,\n    \"added\": [\n      {\n        \"path\": \"SOC Lab Seed/internal-note.txt\",\n        \"exposure\": \"organization_link\",\n        \"permission_id\": \"perm-link-9\",\n        \"guest\": false\n      }\n    ],\n    \"removed\": [],\n    \"new_files\": [],\n    \"removed_files\": [],\n    \"remediable\": [\n      {\n        \"path\": \"SOC Lab Seed/internal-note.txt\",\n        \"permission_id\": \"perm-link-9\",\n        \"exposure\": \"organization_link\"\n      }\n    ],\n    \"guest_added\": [],\n    \"remediable_count\": 1\n  }\n}",
-                "version": "2.1.0",
+                "version": "2.2.0",
                 "name": "Microsoft SharePoint",
                 "operationTitle": "Diff Sharing Snapshot",
                 "step_variables": [],
@@ -1441,7 +1441,7 @@
                   "permission_id": "{{ vars.item.permission_id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"revoked\": true,\n    \"file_path\": \"SOC Lab Seed/internal-note.txt\",\n    \"permission_id\": \"perm-link-9\"\n  }\n}",
-                "version": "2.1.0",
+                "version": "2.2.0",
                 "name": "Microsoft SharePoint",
                 "operationTitle": "Revoke Permission",
                 "step_variables": [],
@@ -1474,7 +1474,7 @@
                   "max_items": 200
                 },
                 "mock_result": "{\n  \"data\": {\n    \"folder_path\": \"SOC Lab Seed\",\n    \"drive_id\": \"b!driveFAKE\",\n    \"file_count\": 2,\n    \"exposed_count\": 1,\n    \"truncated\": false,\n    \"snapshot\": \"{\\\"SOC Lab Seed/quarterly-report.txt\\\":[\\\"organization_link|perm-link-1|0\\\",\\\"direct_grant|perm-owner-1|0\\\"],\\\"SOC Lab Seed/internal-note.txt\\\":[\\\"direct_grant|perm-owner-2|0\\\"]}\",\n    \"snapshot_b64\": \"eyJTT0MgTGFiIFNlZWQvcXVhcnRlcmx5LXJlcG9ydC50eHQiOlsib3JnYW5pemF0aW9uX2xpbmt8cGVybS1saW5rLTF8MCIsImRpcmVjdF9ncmFudHxwZXJtLW93bmVyLTF8MCJdLCJTT0MgTGFiIFNlZWQvaW50ZXJuYWwtbm90ZS50eHQiOlsiZGlyZWN0X2dyYW50fHBlcm0tb3duZXItMnwwIl19\"\n  }\n}",
-                "version": "2.1.0",
+                "version": "2.2.0",
                 "name": "Microsoft SharePoint",
                 "operationTitle": "Sharing Snapshot",
                 "step_variables": [],
@@ -1713,6 +1713,827 @@
           "playbookOrigin": null,
           "isEditable": true,
           "uuid": "95ffe966-b24a-50f2-87db-8bd168ed64b2",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "SharePoint - Site governance check",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Check one new Microsoft 365 group (and its SharePoint site) against policy: owner present, visibility Private, display name with the required prefix. A missing owner is added automatically. A Public group waits for an analyst before it is made Private. A bad name notifies the owner by graph-mail.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "group_id",
+            "naming_prefix",
+            "owner_upn",
+            "notify_to"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1795745709,
+          "collection": "/api/3/workflow_collections/cddcd98c-d03d-5354-abfc-6c9ba443b9d8",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/01c242ff-8526-5195-af94-5e33d6ceaf74",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62",
+              "group": null,
+              "uuid": "01c242ff-8526-5195-af94-5e33d6ceaf74"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Governance",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sharepoint",
+                "operation": "get_site_governance",
+                "config": "b9cf690f-015d-48ec-9ba2-ca9cf937fe07",
+                "params": {
+                  "group_id": "{{ vars.input.params.group_id }}",
+                  "naming_prefix": "{{ vars.input.params.naming_prefix }}"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"group_id\": \"11111111-aaaa-4bbb-8ccc-000000000002\",\n    \"display_name\": \"Public Marketing TEST\",\n    \"created\": \"2026-11-27T03:00:00Z\",\n    \"visibility\": \"Public\",\n    \"owner_count\": 0,\n    \"owners\": [],\n    \"guest_count\": 0,\n    \"sensitivity_label\": null,\n    \"site_url\": null,\n    \"name_ok\": false,\n    \"findings\": [\n      \"owner_missing\",\n      \"visibility_public\",\n      \"naming_bad\"\n    ],\n    \"verdict\": \"needs_review\"\n  }\n}",
+                "version": "2.2.0",
+                "name": "Microsoft SharePoint",
+                "operationTitle": "Get Site Governance",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "86203cac-b46a-54f8-be50-52c051d4cbdb"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Owner Check",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "no owner",
+                    "condition": "{{ vars.steps.Get_Governance.data.owner_count == 0 }}",
+                    "step_iri": "/api/3/workflow_steps/36333683-684d-539e-af45-fd4843d71167",
+                    "step_name": "Add Owner"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/b26bad1f-173d-525b-8c36-1483b6043a43",
+                    "step_name": "Visibility Check"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "190ce8d5-788c-5d07-8681-a985d2af7c7c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Add Owner",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sharepoint",
+                "operation": "add_group_owner",
+                "config": "b9cf690f-015d-48ec-9ba2-ca9cf937fe07",
+                "params": {
+                  "group_id": "{{ vars.input.params.group_id }}",
+                  "owner_upn": "{{ vars.input.params.owner_upn }}",
+                  "attempts": 6
+                },
+                "mock_result": "{\n  \"data\": {\n    \"group_id\": \"11111111-aaaa-4bbb-8ccc-000000000002\",\n    \"owner_upn\": \"owner@example.test\",\n    \"added\": true,\n    \"attempts\": 1\n  }\n}",
+                "version": "2.2.0",
+                "name": "Microsoft SharePoint",
+                "operationTitle": "Add Group Owner",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "36333683-684d-539e-af45-fd4843d71167"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Visibility Check",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "public group",
+                    "condition": "{{ vars.steps.Get_Governance.data.visibility == 'Public' }}",
+                    "step_iri": "/api/3/workflow_steps/cb872c0c-1dd6-57c1-8261-72ee9c2a85bc",
+                    "step_name": "Visibility Gate"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/c80e4a95-9b49-55d0-baf6-494c5f03600d",
+                    "step_name": "Name Check"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "640",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "b26bad1f-173d-525b-8c36-1483b6043a43"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Visibility Gate",
+              "description": "This Microsoft 365 group is Public, so anyone in the tenant can find it and join. Approve makes it Private (members keep access; outside users lose visibility). Reject leaves it Public and only the owner is notified.",
+              "arguments": {
+                "is_approval": true,
+                "type": "InputBased",
+                "input": {
+                  "schema": {
+                    "title": "Public group {{ vars.steps.Get_Governance.data.display_name }}",
+                    "description": "This Microsoft 365 group is Public, so anyone in the tenant can find it and join. Approve makes it Private (members keep access; outside users lose visibility). Reject leaves it Public and only the owner is notified.",
+                    "inputVariables": [
+                      {
+                        "name": "comment",
+                        "type": "string",
+                        "label": "Comment",
+                        "title": "Text Area",
+                        "usable": true,
+                        "tooltip": "",
+                        "dataType": "text",
+                        "formType": "textarea",
+                        "required": false,
+                        "_expanded": true,
+                        "templateUrl": "app/components/form/fields/textarea.html",
+                        "defaultValue": null,
+                        "_previousName": "",
+                        "playbookField": true,
+                        "jinjaExpressionView": true,
+                        "useRecordFieldDefault": false,
+                        "requiredCondition": "notrequired",
+                        "_addRequiredConditions": true
+                      }
+                    ]
+                  }
+                },
+                "record": "",
+                "isRecordLinked": false,
+                "owner_detail": {
+                  "isAssigned": false
+                },
+                "step_variables": [],
+                "response_mapping": {
+                  "options": [
+                    {
+                      "option": "Approve, make Private",
+                      "primary": true,
+                      "step_iri": "/api/3/workflow_steps/03ad0d17-8e79-5eaa-846f-5d7fc3ed2ee0"
+                    },
+                    {
+                      "option": "Reject, keep Public",
+                      "step_iri": "/api/3/workflow_steps/c80e4a95-9b49-55d0-baf6-494c5f03600d"
+                    }
+                  ],
+                  "duplicateOption": false,
+                  "customSuccessMessage": "Awaiting Playbook resumed successfully."
+                },
+                "email_notification": {
+                  "enabled": false,
+                  "smtpParameters": []
+                },
+                "inline_channel_list": [],
+                "external_channel_list": [],
+                "unauthenticated_input": false
+              },
+              "status": null,
+              "top": "770",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/a19333c2-c822-11ed-afa1-0242ac120002",
+              "group": null,
+              "uuid": "cb872c0c-1dd6-57c1-8261-72ee9c2a85bc"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set Private",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sharepoint",
+                "operation": "set_group_visibility",
+                "config": "b9cf690f-015d-48ec-9ba2-ca9cf937fe07",
+                "params": {
+                  "group_id": "{{ vars.input.params.group_id }}",
+                  "visibility": "Private"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"group_id\": \"11111111-aaaa-4bbb-8ccc-000000000002\",\n    \"visibility\": \"Private\"\n  }\n}",
+                "version": "2.2.0",
+                "name": "Microsoft SharePoint",
+                "operationTitle": "Set Group Visibility",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "900",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "03ad0d17-8e79-5eaa-846f-5d7fc3ed2ee0"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Name Check",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "bad name",
+                    "condition": "{{ vars.steps.Get_Governance.data.name_ok == false }}",
+                    "step_iri": "/api/3/workflow_steps/6415540f-c3a5-5c70-9e59-9b03ba6e3856",
+                    "step_name": "Notify Owner"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/15be45b7-cd8a-5423-b620-edc523e4e6b6",
+                    "step_name": "Log Result"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "1030",
+              "left": "880",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "c80e4a95-9b49-55d0-baf6-494c5f03600d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Notify Owner",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-graph-mail",
+                "operation": "send_email",
+                "config": "f61efa4a-b743-4702-a599-df85aa74cda0",
+                "params": {
+                  "from": "{{ vars.input.params.owner_upn }}",
+                  "body_type": "Rich Text",
+                  "to_recipients": "{{ vars.steps.Get_Governance.data.owners[0] if vars.steps.Get_Governance.data.owners else vars.input.params.notify_to }}",
+                  "subject": "New Microsoft 365 group needs a name change: {{ vars.steps.Get_Governance.data.display_name }}",
+                  "body": "The group {{ vars.steps.Get_Governance.data.display_name }} does not start with {{ vars.input.params.naming_prefix }}. Rename it so the site follows the naming standard."
+                },
+                "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
+                "version": "1.5.0",
+                "name": "Microsoft Graph Mail",
+                "operationTitle": "Send Email",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1160",
+              "left": "880",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "6415540f-c3a5-5c70-9e59-9b03ba6e3856"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Log Result",
+              "description": null,
+              "arguments": {
+                "resource": {
+                  "name": "Site governance: {{ vars.steps.Get_Governance.data.display_name }}",
+                  "description": "Verdict {{ vars.steps.Get_Governance.data.verdict }}; findings {{ vars.steps.Get_Governance.data.findings | join(', ') }}."
+                },
+                "collection": "/api/3/alerts"
+              },
+              "status": null,
+              "top": "1290",
+              "left": "1220",
+              "stepType": "/api/3/workflow_step_types/2597053c-e718-44b4-8394-4d40fe26d357",
+              "group": null,
+              "uuid": "15be45b7-cd8a-5423-b620-edc523e4e6b6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Export Verdict",
+              "description": null,
+              "arguments": {
+                "verdict": "{{ vars.steps.Get_Governance.data.verdict }}",
+                "group_id": "{{ vars.input.params.group_id }}"
+              },
+              "status": null,
+              "top": "1420",
+              "left": "1220",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "8d4a0afa-8450-5745-8146-bedbca625476"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1550",
+              "left": "1220",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "a9f39956-a5f9-5ffc-8af9-f4463516196e"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get Governance",
+              "targetStep": "/api/3/workflow_steps/86203cac-b46a-54f8-be50-52c051d4cbdb",
+              "sourceStep": "/api/3/workflow_steps/01c242ff-8526-5195-af94-5e33d6ceaf74",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0954d5a6-cbbc-5bfe-90cb-cf6fa509290c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Governance -> Owner Check",
+              "targetStep": "/api/3/workflow_steps/190ce8d5-788c-5d07-8681-a985d2af7c7c",
+              "sourceStep": "/api/3/workflow_steps/86203cac-b46a-54f8-be50-52c051d4cbdb",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c4e5dc01-4e61-5a06-92e1-711d4e6590e3"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Owner Check -> Add Owner",
+              "targetStep": "/api/3/workflow_steps/36333683-684d-539e-af45-fd4843d71167",
+              "sourceStep": "/api/3/workflow_steps/190ce8d5-788c-5d07-8681-a985d2af7c7c",
+              "label": "no owner",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d657be4f-eae7-5ebf-9abc-8150294350b5"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Owner Check -> Visibility Check",
+              "targetStep": "/api/3/workflow_steps/b26bad1f-173d-525b-8c36-1483b6043a43",
+              "sourceStep": "/api/3/workflow_steps/190ce8d5-788c-5d07-8681-a985d2af7c7c",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6c55e786-8f85-565e-99a8-ac43688f7ddd"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Add Owner -> Visibility Check",
+              "targetStep": "/api/3/workflow_steps/b26bad1f-173d-525b-8c36-1483b6043a43",
+              "sourceStep": "/api/3/workflow_steps/36333683-684d-539e-af45-fd4843d71167",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f65ca56f-96c7-5975-9ec9-ba4447ab7748"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Visibility Check -> Visibility Gate",
+              "targetStep": "/api/3/workflow_steps/cb872c0c-1dd6-57c1-8261-72ee9c2a85bc",
+              "sourceStep": "/api/3/workflow_steps/b26bad1f-173d-525b-8c36-1483b6043a43",
+              "label": "public group",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "bf2f0595-9b6f-56e9-ada3-1a2f1a057042"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Visibility Check -> Name Check",
+              "targetStep": "/api/3/workflow_steps/c80e4a95-9b49-55d0-baf6-494c5f03600d",
+              "sourceStep": "/api/3/workflow_steps/b26bad1f-173d-525b-8c36-1483b6043a43",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "08405869-8c4d-5022-b2ca-e35b35a52164"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Visibility Gate -> Set Private",
+              "targetStep": "/api/3/workflow_steps/03ad0d17-8e79-5eaa-846f-5d7fc3ed2ee0",
+              "sourceStep": "/api/3/workflow_steps/cb872c0c-1dd6-57c1-8261-72ee9c2a85bc",
+              "label": "Approve, make Private",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "8a0507f3-2344-5e8f-8517-4660e177f430"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Visibility Gate -> Name Check",
+              "targetStep": "/api/3/workflow_steps/c80e4a95-9b49-55d0-baf6-494c5f03600d",
+              "sourceStep": "/api/3/workflow_steps/cb872c0c-1dd6-57c1-8261-72ee9c2a85bc",
+              "label": "Reject, keep Public",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a285dd64-d6fe-5445-87df-958172454cba"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set Private -> Name Check",
+              "targetStep": "/api/3/workflow_steps/c80e4a95-9b49-55d0-baf6-494c5f03600d",
+              "sourceStep": "/api/3/workflow_steps/03ad0d17-8e79-5eaa-846f-5d7fc3ed2ee0",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6c3b9f42-69a4-5ca0-976f-4ccd68a8afd5"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Name Check -> Notify Owner",
+              "targetStep": "/api/3/workflow_steps/6415540f-c3a5-5c70-9e59-9b03ba6e3856",
+              "sourceStep": "/api/3/workflow_steps/c80e4a95-9b49-55d0-baf6-494c5f03600d",
+              "label": "bad name",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2a5f6fc3-c473-5b4f-8522-d732a9c7905f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Name Check -> Log Result",
+              "targetStep": "/api/3/workflow_steps/15be45b7-cd8a-5423-b620-edc523e4e6b6",
+              "sourceStep": "/api/3/workflow_steps/c80e4a95-9b49-55d0-baf6-494c5f03600d",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "85ba39cd-95f5-5c0a-ba71-5336d773c70c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Notify Owner -> Log Result",
+              "targetStep": "/api/3/workflow_steps/15be45b7-cd8a-5423-b620-edc523e4e6b6",
+              "sourceStep": "/api/3/workflow_steps/6415540f-c3a5-5c70-9e59-9b03ba6e3856",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "4ce5099a-0767-5f3e-acd9-f17b8df9ac61"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Log Result -> Export Verdict",
+              "targetStep": "/api/3/workflow_steps/8d4a0afa-8450-5745-8146-bedbca625476",
+              "sourceStep": "/api/3/workflow_steps/15be45b7-cd8a-5423-b620-edc523e4e6b6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9955f145-9bff-5920-b2ed-6e5167a668df"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Export Verdict -> End",
+              "targetStep": "/api/3/workflow_steps/a9f39956-a5f9-5ffc-8af9-f4463516196e",
+              "sourceStep": "/api/3/workflow_steps/8d4a0afa-8450-5745-8146-bedbca625476",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "61a77b28-30d8-5691-9c8c-8d7f3ec6c3cc"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "04ac4021-8ae7-5544-ab88-ec4b87f51438",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "SharePoint - New site governance",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Scheduled (or run by hand): list Microsoft 365 groups created since a time, and run the site governance check on each one. Logs a summary alert when no new sites are found.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "created_after",
+            "naming_prefix",
+            "owner_upn",
+            "notify_to"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1795745709,
+          "collection": "/api/3/workflow_collections/cddcd98c-d03d-5354-abfc-6c9ba443b9d8",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/46b4ec60-7e6b-59a2-a4e1-312b6b30ce3e",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "created_after"
+                  },
+                  {
+                    "name": "naming_prefix"
+                  },
+                  {
+                    "name": "owner_upn"
+                  },
+                  {
+                    "name": "notify_to"
+                  }
+                ],
+                "title": "SharePoint - New site governance",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "ca7706ec-b912-50e3-b7a3-d8f030b16af8",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "created_after": "{{vars.request.data[\"created_after\"]}}",
+                      "naming_prefix": "{{vars.request.data[\"naming_prefix\"]}}",
+                      "owner_upn": "{{vars.request.data[\"owner_upn\"]}}",
+                      "notify_to": "{{vars.request.data[\"notify_to\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "46b4ec60-7e6b-59a2-a4e1-312b6b30ce3e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "List Recent Sites",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sharepoint",
+                "operation": "list_recent_sites",
+                "config": "b9cf690f-015d-48ec-9ba2-ca9cf937fe07",
+                "params": {
+                  "created_after": "{{ vars.input.params.created_after }}",
+                  "limit": 100
+                },
+                "mock_result": "{\n  \"data\": {\n    \"sites\": [\n      {\n        \"group_id\": \"11111111-aaaa-4bbb-8ccc-000000000002\",\n        \"display_name\": \"Public Marketing TEST\",\n        \"created\": \"2026-11-27T03:00:00Z\",\n        \"visibility\": \"Public\"\n      }\n    ],\n    \"count\": 1,\n    \"created_after\": \"2026-11-01T00:00:00Z\",\n    \"truncated\": false\n  }\n}",
+                "version": "2.2.0",
+                "name": "Microsoft SharePoint",
+                "operationTitle": "List Recent Sites",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "666b60a9-fa1f-55fe-8e91-87dccb5394e8"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Any Sites",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "sites found",
+                    "condition": "{{ vars.steps.List_Recent_Sites.data.count > 0 }}",
+                    "step_iri": "/api/3/workflow_steps/6cf546d3-2bb6-56db-b9cf-7124ea02d689",
+                    "step_name": "Check Each Site"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/aec82209-9f23-5bba-ab9a-787d76e8822b",
+                    "step_name": "Log Empty"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "fa94de5f-ed4b-59e9-b49c-d9d9a2d0d77e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Check Each Site",
+              "description": null,
+              "arguments": {
+                "apply_async": false,
+                "pass_parent_env": false,
+                "pass_input_record": false,
+                "arguments": {
+                  "group_id": "{{ vars.item.group_id }}",
+                  "naming_prefix": "{{ vars.input.params.naming_prefix }}",
+                  "owner_upn": "{{ vars.input.params.owner_upn }}",
+                  "notify_to": "{{ vars.input.params.notify_to }}"
+                },
+                "workflowReference": "/api/3/workflows/04ac4021-8ae7-5544-ab88-ec4b87f51438",
+                "for_each": {
+                  "item": "{{ vars.steps.List_Recent_Sites.data.sites }}",
+                  "parallel": false,
+                  "condition": ""
+                }
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/74932bdc-b8b6-4d24-88c4-1a4dfbc524f3",
+              "group": null,
+              "uuid": "6cf546d3-2bb6-56db-b9cf-7124ea02d689"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Log Run",
+              "description": null,
+              "arguments": {
+                "resource": {
+                  "name": "New site governance run since {{ vars.input.params.created_after }}",
+                  "description": "Checked {{ vars.steps.List_Recent_Sites.data.count }} new site(s) for policy."
+                },
+                "collection": "/api/3/alerts"
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/2597053c-e718-44b4-8394-4d40fe26d357",
+              "group": null,
+              "uuid": "73c4a9f6-1ee5-5bac-8d53-a0c7a1aacfbb"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Log Empty",
+              "description": null,
+              "arguments": {
+                "resource": {
+                  "name": "New site governance run since {{ vars.input.params.created_after }} (nothing new)",
+                  "description": "No Microsoft 365 groups were created in the window."
+                },
+                "collection": "/api/3/alerts"
+              },
+              "status": null,
+              "top": "510",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/2597053c-e718-44b4-8394-4d40fe26d357",
+              "group": null,
+              "uuid": "aec82209-9f23-5bba-ab9a-787d76e8822b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "770",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "16cb5ab4-af00-59da-a046-d8f5bf924613"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> List Recent Sites",
+              "targetStep": "/api/3/workflow_steps/666b60a9-fa1f-55fe-8e91-87dccb5394e8",
+              "sourceStep": "/api/3/workflow_steps/46b4ec60-7e6b-59a2-a4e1-312b6b30ce3e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7995c1b7-65c1-5d51-8b03-5009172f5c41"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "List Recent Sites -> Any Sites",
+              "targetStep": "/api/3/workflow_steps/fa94de5f-ed4b-59e9-b49c-d9d9a2d0d77e",
+              "sourceStep": "/api/3/workflow_steps/666b60a9-fa1f-55fe-8e91-87dccb5394e8",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7736d6af-9d24-5396-8797-72a5a3f01902"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Any Sites -> Check Each Site",
+              "targetStep": "/api/3/workflow_steps/6cf546d3-2bb6-56db-b9cf-7124ea02d689",
+              "sourceStep": "/api/3/workflow_steps/fa94de5f-ed4b-59e9-b49c-d9d9a2d0d77e",
+              "label": "sites found",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "405e228f-f37a-5695-a616-354b4f26b411"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Any Sites -> Log Empty",
+              "targetStep": "/api/3/workflow_steps/aec82209-9f23-5bba-ab9a-787d76e8822b",
+              "sourceStep": "/api/3/workflow_steps/fa94de5f-ed4b-59e9-b49c-d9d9a2d0d77e",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c743c02c-c02c-556a-a184-47d3f5d9d8db"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check Each Site -> Log Run",
+              "targetStep": "/api/3/workflow_steps/73c4a9f6-1ee5-5bac-8d53-a0c7a1aacfbb",
+              "sourceStep": "/api/3/workflow_steps/6cf546d3-2bb6-56db-b9cf-7124ea02d689",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "56476373-502e-5290-b612-8026d6171c9f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Log Run -> End",
+              "targetStep": "/api/3/workflow_steps/16cb5ab4-af00-59da-a046-d8f5bf924613",
+              "sourceStep": "/api/3/workflow_steps/73c4a9f6-1ee5-5bac-8d53-a0c7a1aacfbb",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0d17542b-a16a-58b5-95a5-61f117597ebf"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Log Empty -> End",
+              "targetStep": "/api/3/workflow_steps/16cb5ab4-af00-59da-a046-d8f5bf924613",
+              "sourceStep": "/api/3/workflow_steps/aec82209-9f23-5bba-ab9a-787d76e8822b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2b5fbd81-6c41-5bd3-993d-9b035e6618df"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "02bbc7f0-5b7a-5396-aec0-d94ae325eebc",
           "owners": [],
           "isPrivate": false
         }

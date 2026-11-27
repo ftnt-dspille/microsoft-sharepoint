@@ -1,5 +1,21 @@
 # Microsoft SharePoint connector: release notes
 
+## 2.2.0
+
+New-site governance. Four operations for Microsoft 365 groups (each carries a SharePoint
+site): list recent sites created since a time, read a group's policy facts (owners,
+visibility, guests, sensitivity label, naming), add an owner (retries while a new group
+replicates), and set visibility Public or Private.
+
+Playbooks: "SharePoint - New site governance" lists new groups and runs "SharePoint - Site
+governance check" for each one. A missing owner is added automatically. A Public group
+waits for an analyst (manual_input approval) before it is made Private. A bad name mails
+the owner through graph-mail. The parent is started by hand for now: it takes created_after,
+owner_upn and notify_to inputs, which a cron schedule cannot pass. A scheduled run needs
+the parent to compute its own lookback window first.
+
+Also in 2.2.0: the drift playbook checks each step's state, not just the run status.
+
 ## 2.0.0
 
 Rebuilt on Microsoft Graph v1.0. The 1.0.0 connector authenticated with the

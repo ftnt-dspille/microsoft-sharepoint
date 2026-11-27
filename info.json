@@ -1,7 +1,7 @@
 {
   "name": "microsoft-sharepoint",
   "label": "Microsoft SharePoint",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Microsoft SharePoint Online on Microsoft Graph v1.0. Sites, document libraries, folders and files; download a file as a FortiSOAR attachment and upload one back; search a library; read who can reach a file and revoke or grant access; create sharing links; and audit a folder's sharing exposure for oversharing reviews. Application-only (client credentials): the app needs Sites.ReadWrite.All and Files.ReadWrite.All with admin consent. Replaces the legacy SharePoint ACS flow of 1.0.0.",
   "publisher": "Fortinet",
   "cs_approved": false,
@@ -813,6 +813,193 @@
           },
           "remediable_count": {
             "description": "integer"
+          }
+        }
+      }
+    },
+    {
+      "operation": "list_recent_sites",
+      "title": "List Recent Sites",
+      "description": "List Microsoft 365 groups (each with a SharePoint site) created at or after a time, newest first.",
+      "enabled": true,
+      "annotation": "list_recent_sites",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Created After",
+          "type": "text",
+          "name": "created_after",
+          "required": true,
+          "description": "ISO 8601 date or timestamp (UTC). Groups created at or after this time are listed."
+        },
+        {
+          "title": "Limit",
+          "type": "integer",
+          "name": "limit",
+          "required": false,
+          "description": "(Optional) Stop after this many items."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "sites": {
+            "description": "array of groups"
+          },
+          "count": {
+            "description": "integer"
+          },
+          "created_after": {
+            "description": "string"
+          },
+          "truncated": {
+            "description": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation": "get_site_governance",
+      "title": "Get Site Governance",
+      "description": "Policy facts for one Microsoft 365 group and its site: owners, visibility, guests, sensitivity label, naming. Findings: owner_missing, visibility_public, naming_bad, label_missing, guests_present.",
+      "enabled": true,
+      "annotation": "get_site_governance",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Group ID",
+          "type": "text",
+          "name": "group_id",
+          "required": true,
+          "description": "Microsoft 365 group id (GUID)."
+        },
+        {
+          "title": "Naming Prefix",
+          "type": "text",
+          "name": "naming_prefix",
+          "required": false,
+          "description": "Required display name prefix. Default SOAR-."
+        },
+        {
+          "title": "Require Sensitivity Label",
+          "type": "boolean",
+          "name": "require_label",
+          "required": false,
+          "description": "Report label_missing when no sensitivity label is set."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "owner_count": {
+            "description": "integer"
+          },
+          "owners": {
+            "description": "array"
+          },
+          "visibility": {
+            "description": "string"
+          },
+          "guest_count": {
+            "description": "integer"
+          },
+          "sensitivity_label": {
+            "description": "string"
+          },
+          "site_url": {
+            "description": "string"
+          },
+          "name_ok": {
+            "description": "boolean"
+          },
+          "findings": {
+            "description": "array of strings"
+          },
+          "verdict": {
+            "description": "compliant or needs_review"
+          }
+        }
+      }
+    },
+    {
+      "operation": "add_group_owner",
+      "title": "Add Group Owner",
+      "description": "Add a user as an owner of a Microsoft 365 group. Retries while a new group is still replicating.",
+      "enabled": true,
+      "annotation": "add_group_owner",
+      "category": "remediation",
+      "parameters": [
+        {
+          "title": "Group ID",
+          "type": "text",
+          "name": "group_id",
+          "required": true,
+          "description": "Microsoft 365 group id (GUID)."
+        },
+        {
+          "title": "Owner UPN",
+          "type": "text",
+          "name": "owner_upn",
+          "required": true,
+          "description": "User principal name of the new owner."
+        },
+        {
+          "title": "Attempts",
+          "type": "integer",
+          "name": "attempts",
+          "required": false,
+          "description": "Retries while the group is not ready (10 s apart). Default 6."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "group_id": {
+            "description": "string"
+          },
+          "owner_upn": {
+            "description": "string"
+          },
+          "added": {
+            "description": "boolean"
+          },
+          "attempts": {
+            "description": "integer"
+          }
+        }
+      }
+    },
+    {
+      "operation": "set_group_visibility",
+      "title": "Set Group Visibility",
+      "description": "Set a Microsoft 365 group's visibility to Public or Private.",
+      "enabled": true,
+      "annotation": "set_group_visibility",
+      "category": "remediation",
+      "parameters": [
+        {
+          "title": "Group ID",
+          "type": "text",
+          "name": "group_id",
+          "required": true,
+          "description": "Microsoft 365 group id (GUID)."
+        },
+        {
+          "title": "Visibility",
+          "type": "text",
+          "name": "visibility",
+          "required": true,
+          "description": "Public or Private."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "group_id": {
+            "description": "string"
+          },
+          "visibility": {
+            "description": "string"
           }
         }
       }
