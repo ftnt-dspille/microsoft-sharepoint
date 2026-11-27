@@ -26,9 +26,9 @@ def _connector_steps():
                 yield pb["name"], step
 
 
-def test_there_are_six_playbooks_with_inputs():
+def test_there_are_seven_playbooks_with_inputs():
     pbs = _playbooks()
-    assert len(pbs) == 6
+    assert len(pbs) == 7
     for pb in pbs:
         start = pb["steps"][0]
         assert start["type"] == "start"

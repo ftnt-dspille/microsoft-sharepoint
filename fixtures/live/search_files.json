@@ -1,9 +1,9 @@
 {
-  "drive_id": "b!5MAHOnmlSUCjw7lg09o85GgrrDo0hUREg6Kslx3x5FjDxjC4Hbi-T4Klr-p2gJ4u",
+  "drive_id": "b!driveFAKE",
   "query": "TEST",
   "items": [
     {
-      "id": "01UNKQDSDX5SBSU6N475CZSG5CKY2OVQH5",
+      "id": "01UNKQDSE7B5NC26OD6JA3YCQ3XALIRNQZ",
       "name": "customer-export-TEST.csv",
       "path": "customer-export-TEST.csv",
       "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared Documents/SOC Lab Seed/customer-export-TEST.csv",
@@ -11,14 +11,29 @@
       "isFolder": true,
       "childCount": null,
       "mimeType": "application/vnd.ms-excel",
-      "createdDateTime": "2026-11-27T01:43:29Z",
-      "lastModifiedDateTime": "2026-11-27T01:43:29Z",
+      "createdDateTime": "2026-11-27T01:54:19Z",
+      "lastModifiedDateTime": "2026-11-27T01:54:19Z",
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App",
       "summary": "name,ssn,card Test Person,999-99-9999,4000-0000-0000-0000 run=FS-SP-SEED-01<ddd/>"
     },
     {
-      "id": "01UNKQDSDZL5I45WBULND26OTE76YTX2IB",
+      "id": "01UNKQDSFKMG3FDB3LQZDZ64QFKMCPR2EG",
+      "name": "customer-export-TEST.csv",
+      "path": "customer-export-TEST.csv",
+      "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared Documents/SOC Lab Clean/customer-export-TEST.csv",
+      "size": 76,
+      "isFolder": true,
+      "childCount": null,
+      "mimeType": "application/vnd.ms-excel",
+      "createdDateTime": "2026-11-27T01:56:20Z",
+      "lastModifiedDateTime": "2026-11-27T01:56:20Z",
+      "createdBy": "SharePoint App",
+      "lastModifiedBy": "SharePoint App",
+      "summary": "name,ssn,card Test Person,999-99-9999,4000-0000-0000-0000 run=FS-SP-SEED-01<ddd/>"
+    },
+    {
+      "id": "01UNKQDSCZFF6JZE3MUVDKGFCFWIU5S7KE",
       "name": "macro-invoice-TEST.txt",
       "path": "macro-invoice-TEST.txt",
       "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared Documents/SOC Lab Seed/macro-invoice-TEST.txt",
@@ -26,14 +41,14 @@
       "isFolder": true,
       "childCount": null,
       "mimeType": "text/plain",
-      "createdDateTime": "2026-11-27T01:44:34Z",
-      "lastModifiedDateTime": "2026-11-27T01:44:34Z",
+      "createdDateTime": "2026-11-27T01:54:25Z",
+      "lastModifiedDateTime": "2026-11-27T01:54:25Z",
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App",
       "summary": "Invoice 4471 (lab stand-in for a malicious document). run=FS-SP-SEED-01<ddd/>"
     },
     {
-      "id": "01UNKQDSFPZ7A7L62RAVDKKOWQZ47DIXY5",
+      "id": "01UNKQDSFQYWHIM4YBQ5EZAFKLJRR4RL3C",
       "name": "payroll-draft-TEST.txt",
       "path": "payroll-draft-TEST.txt",
       "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared Documents/SOC Lab Seed/payroll-draft-TEST.txt",
@@ -41,26 +56,11 @@
       "isFolder": true,
       "childCount": null,
       "mimeType": "text/plain",
-      "createdDateTime": "2026-11-27T01:44:32Z",
-      "lastModifiedDateTime": "2026-11-27T01:44:32Z",
+      "createdDateTime": "2026-11-27T01:54:21Z",
+      "lastModifiedDateTime": "2026-11-27T01:54:21Z",
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App",
       "summary": "Payroll draft (fake data). Salary 000000. run=FS-SP-SEED-01<ddd/>"
-    },
-    {
-      "id": "01UNKQDSAFCDHB3DWOB5DI4QJOFOCW3O7Q",
-      "name": "customer-export-TEST.csv",
-      "path": "customer-export-TEST.csv",
-      "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared Documents/SOC Lab Seed/customer-export-TEST.csv",
-      "size": 76,
-      "isFolder": true,
-      "childCount": null,
-      "mimeType": "application/vnd.ms-excel",
-      "createdDateTime": "2026-11-27T01:44:31Z",
-      "lastModifiedDateTime": "2026-11-27T01:44:31Z",
-      "createdBy": "SharePoint App",
-      "lastModifiedBy": "SharePoint App",
-      "summary": "name,ssn,card Test Person,999-99-9999,4000-0000-0000-0000 run=FS-SP-SEED-01<ddd/>"
     },
     {
       "id": "01UNKQDSCGHCJAYODDTZDI75G24X5HSM3Z",
@@ -76,21 +76,6 @@
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App",
       "summary": "name,ssn,card Test Person,999-99-9999,4000-0000-0000-0000 run=FS-SP-SEED-01<ddd/>"
-    },
-    {
-      "id": "01UNKQDSCE6C5HGGUTUNEYVTE4JTYYM5L7",
-      "name": "macro-invoice-TEST.txt",
-      "path": "macro-invoice-TEST.txt",
-      "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared Documents/SOC Lab Seed/macro-invoice-TEST.txt",
-      "size": 72,
-      "isFolder": true,
-      "childCount": null,
-      "mimeType": "text/plain",
-      "createdDateTime": "2026-11-27T01:43:32Z",
-      "lastModifiedDateTime": "2026-11-27T01:43:32Z",
-      "createdBy": "SharePoint App",
-      "lastModifiedBy": "SharePoint App",
-      "summary": "Invoice 4471 (lab stand-in for a malicious document). run=FS-SP-SEED-01<ddd/>"
     },
     {
       "id": "01UNKQDSCR6NQGPDQM7JBLGL7VMFR7S7C4",
@@ -121,52 +106,7 @@
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App",
       "summary": "Payroll draft (fake data). Salary 000000. run=FS-SP-SEED-01<ddd/>"
-    },
-    {
-      "id": null,
-      "name": "",
-      "path": "",
-      "webUrl": null,
-      "size": null,
-      "isFolder": true,
-      "childCount": null,
-      "mimeType": null,
-      "createdDateTime": null,
-      "lastModifiedDateTime": null,
-      "createdBy": null,
-      "lastModifiedBy": null,
-      "summary": ""
-    },
-    {
-      "id": null,
-      "name": "",
-      "path": "",
-      "webUrl": null,
-      "size": null,
-      "isFolder": true,
-      "childCount": null,
-      "mimeType": null,
-      "createdDateTime": null,
-      "lastModifiedDateTime": null,
-      "createdBy": null,
-      "lastModifiedBy": null,
-      "summary": ""
-    },
-    {
-      "id": null,
-      "name": "",
-      "path": "",
-      "webUrl": null,
-      "size": null,
-      "isFolder": true,
-      "childCount": null,
-      "mimeType": null,
-      "createdDateTime": null,
-      "lastModifiedDateTime": null,
-      "createdBy": null,
-      "lastModifiedBy": null,
-      "summary": ""
     }
   ],
-  "count": 11
+  "count": 7
 }

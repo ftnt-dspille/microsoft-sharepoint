@@ -1,0 +1,18 @@
+{
+  "id": "01UNKQDSC656HUVS2UDFA3NQB66V6ASPRD",
+  "name": "large-by-soar.bin",
+  "path": "SOC Lab Seed/Capture Folder/large-by-soar.bin",
+  "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/SOC%20Lab%20Seed/Capture%20Folder/large-by-soar.bin",
+  "size": 1572864,
+  "isFolder": false,
+  "childCount": null,
+  "mimeType": "application/octet-stream",
+  "createdDateTime": "2026-11-27T17:48:18Z",
+  "lastModifiedDateTime": "2026-11-27T17:48:20Z",
+  "createdBy": "SharePoint App",
+  "lastModifiedBy": "SharePoint App",
+  "bytes": 1572864,
+  "chunks": 5,
+  "chunk_size_kb": 320,
+  "sha256": "24625b5d3cb811703cd48780fb9103754177e3ae26e87a691024d3a568b93953"
+}

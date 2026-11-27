@@ -1,0 +1,5 @@
+{
+  "op": "create_list_item",
+  "source": "live",
+  "error": "fields must be a JSON object"
+}

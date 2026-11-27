@@ -1,0 +1,5 @@
+{
+  "op": "upload_file_large",
+  "source": "live",
+  "error": "chunk_size_kb must be a multiple of 320 between 320 and 60000"
+}

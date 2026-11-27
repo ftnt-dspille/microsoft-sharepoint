@@ -1,23 +1,37 @@
 {
-  "drive_id": "b!5MAHOnmlSUCjw7lg09o85GgrrDo0hUREg6Kslx3x5FjDxjC4Hbi-T4Klr-p2gJ4u",
+  "drive_id": "b!driveFAKE",
   "folder_path": "SOC Lab Seed",
   "items": [
     {
-      "id": "01UNKQDSE3LIJP4VYB5JF3YTZBMH4IS6QD",
-      "name": "customer-export-TEST.csv",
-      "path": "SOC Lab Seed/customer-export-TEST.csv",
-      "webUrl": "https://contoso.sharepoint.com/sites/lab-site/_layouts/15/Doc.aspx?sourcedoc=%7BFE125A9B-0157-4BEA-BC4F-2161F8897A03%7D&file=customer-export-TEST.csv&action=default&mobileredirect=true",
-      "size": 76,
-      "isFolder": false,
-      "childCount": null,
-      "mimeType": "application/vnd.ms-excel",
-      "createdDateTime": "2026-11-27T01:49:02Z",
-      "lastModifiedDateTime": "2026-11-27T01:49:02Z",
+      "id": "01UNKQDSD7XOPVEPDO5ZFI4J2G7QTQKQIT",
+      "name": "Quarantine",
+      "path": "SOC Lab Seed/Quarantine",
+      "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/SOC%20Lab%20Seed/Quarantine",
+      "size": 28,
+      "isFolder": true,
+      "childCount": 1,
+      "mimeType": null,
+      "createdDateTime": "2026-11-27T17:31:48Z",
+      "lastModifiedDateTime": "2026-11-27T17:31:49Z",
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App"
     },
     {
-      "id": "01UNKQDSDUBJNK5GV7RBHKRNN3DHFVNXBR",
+      "id": "01UNKQDSE7B5NC26OD6JA3YCQ3XALIRNQZ",
+      "name": "customer-export-TEST.csv",
+      "path": "SOC Lab Seed/customer-export-TEST.csv",
+      "webUrl": "https://contoso.sharepoint.com/sites/lab-site/_layouts/15/Doc.aspx?sourcedoc=%7B2D5A0F9F-C379-41F2-BC0A-1BB81688B619%7D&file=customer-export-TEST.csv&action=default&mobileredirect=true",
+      "size": 76,
+      "isFolder": false,
+      "childCount": null,
+      "mimeType": "application/vnd.ms-excel",
+      "createdDateTime": "2026-11-27T01:54:19Z",
+      "lastModifiedDateTime": "2026-11-27T01:54:19Z",
+      "createdBy": "SharePoint App",
+      "lastModifiedBy": "SharePoint App"
+    },
+    {
+      "id": "01UNKQDSCZFF6JZE3MUVDKGFCFWIU5S7KE",
       "name": "macro-invoice-TEST.txt",
       "path": "SOC Lab Seed/macro-invoice-TEST.txt",
       "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/SOC%20Lab%20Seed/macro-invoice-TEST.txt",
@@ -25,13 +39,13 @@
       "isFolder": false,
       "childCount": null,
       "mimeType": "text/plain",
-      "createdDateTime": "2026-11-27T01:49:06Z",
-      "lastModifiedDateTime": "2026-11-27T01:49:06Z",
+      "createdDateTime": "2026-11-27T01:54:25Z",
+      "lastModifiedDateTime": "2026-11-27T01:54:25Z",
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App"
     },
     {
-      "id": "01UNKQDSANNFRJ66MPGVDLWGEPX7EGAVUQ",
+      "id": "01UNKQDSFQYWHIM4YBQ5EZAFKLJRR4RL3C",
       "name": "payroll-draft-TEST.txt",
       "path": "SOC Lab Seed/payroll-draft-TEST.txt",
       "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/SOC%20Lab%20Seed/payroll-draft-TEST.txt",
@@ -39,13 +53,13 @@
       "isFolder": false,
       "childCount": null,
       "mimeType": "text/plain",
-      "createdDateTime": "2026-11-27T01:49:04Z",
-      "lastModifiedDateTime": "2026-11-27T01:49:04Z",
+      "createdDateTime": "2026-11-27T01:54:21Z",
+      "lastModifiedDateTime": "2026-11-27T01:54:21Z",
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App"
     },
     {
-      "id": "01UNKQDSEZBHU6WE6LL5GKO3M2JAFXFTQI",
+      "id": "01UNKQDSHY7NSLNQEUJFBJYAIAN3EIBQJ7",
       "name": "quarterly-report.txt",
       "path": "SOC Lab Seed/quarterly-report.txt",
       "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/SOC%20Lab%20Seed/quarterly-report.txt",
@@ -53,11 +67,11 @@
       "isFolder": false,
       "childCount": null,
       "mimeType": "text/plain",
-      "createdDateTime": "2026-11-27T01:49:01Z",
-      "lastModifiedDateTime": "2026-11-27T01:49:01Z",
+      "createdDateTime": "2026-11-27T01:54:18Z",
+      "lastModifiedDateTime": "2026-11-27T01:54:18Z",
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App"
     }
   ],
-  "count": 4
+  "count": 5
 }

@@ -2,9 +2,10 @@
   "file_path": "SOC Lab Seed/customer-export-TEST.csv",
   "name": "customer-export-TEST.csv",
   "size": 76,
+  "sha256": "f6e23a31fe4591297cd06e08304215f37ccb1af789c4bc1f8ccd882ceb21564a",
   "attachment": {
-    "@id": "/api/3/attachments/15b782ae-655d-45d4-9f2d-df8c017c7619",
-    "id": 394,
+    "@id": "/api/3/attachments/529b890f-6c81-543d-9a32-88727d5e00ce",
+    "id": 423,
     "name": "customer-export-TEST.csv"
   }
 }

@@ -1,0 +1,16 @@
+{
+  "method": "GET",
+  "endpoint": "/sites/contoso.sharepoint.com,site-guid,web-guid/lists",
+  "status_code": 200,
+  "ok": true,
+  "body": {
+    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#sites('contoso.sharepoint.com%2C3a07c0e4-a579-4049-a3c3-b960d3da3ce4%2C3aac2b68-8534-4444-83a2-ac971df1e458')/lists(id,displayName)",
+    "value": [
+      {
+        "@odata.etag": "\"e1ac76d3-3155-55eb-a5fd-8155c2ae6980,1\"",
+        "id": "e1ac76d3-3155-55eb-a5fd-8155c2ae6980",
+        "displayName": "Documents"
+      }
+    ]
+  }
+}

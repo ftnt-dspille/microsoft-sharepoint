@@ -1,0 +1,5 @@
+{
+  "op": "get_site_governance",
+  "source": "live",
+  "error": "group_id must be a Microsoft 365 group id (GUID)"
+}

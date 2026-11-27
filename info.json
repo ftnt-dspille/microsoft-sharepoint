@@ -1,8 +1,8 @@
 {
   "name": "microsoft-sharepoint",
   "label": "Microsoft SharePoint",
-  "version": "2.2.0",
-  "description": "Microsoft SharePoint Online on Microsoft Graph v1.0. Sites, document libraries, folders and files; download a file as a FortiSOAR attachment and upload one back; search a library; read who can reach a file and revoke or grant access; create sharing links; and audit a folder's sharing exposure for oversharing reviews. Application-only (client credentials): the app needs Sites.ReadWrite.All and Files.ReadWrite.All with admin consent. Replaces the legacy SharePoint ACS flow of 1.0.0.",
+  "version": "2.3.0",
+  "description": "Microsoft SharePoint Online on Microsoft Graph v1.0. Sites, document libraries, folders and files (create, move, copy, version history, chunked upload); list items; any Graph call; download a file as a FortiSOAR attachment and upload one back; search a library; read who can reach a file and revoke or grant access; create sharing links; and audit a folder's sharing exposure for oversharing reviews. Application-only (client credentials): the app needs Sites.ReadWrite.All and Files.ReadWrite.All with admin consent. Replaces the legacy SharePoint ACS flow of 1.0.0.",
   "publisher": "Fortinet",
   "cs_approved": false,
   "cs_compatible": true,
@@ -1065,6 +1065,533 @@
           },
           "findings": {
             "description": "array of exposed files"
+          }
+        }
+      }
+    },
+    {
+      "operation": "create_folder",
+      "title": "Create Folder",
+      "description": "Create a folder under a folder (or the library root). Conflict behaviour fail (default) or rename.",
+      "enabled": true,
+      "annotation": "create_folder",
+      "category": "remediation",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "Document Library",
+          "type": "text",
+          "name": "library",
+          "required": false,
+          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+        },
+        {
+          "title": "Folder Path",
+          "type": "text",
+          "name": "folder_path",
+          "required": false,
+          "description": "(Optional) Folder path inside the library. Default: library root."
+        },
+        {
+          "title": "Folder Name",
+          "type": "text",
+          "name": "folder_name",
+          "required": true,
+          "description": "Name of the new folder (no slashes)."
+        },
+        {
+          "title": "Conflict Behavior",
+          "type": "select",
+          "name": "conflict_behavior",
+          "required": false,
+          "options": [
+            "fail",
+            "rename"
+          ],
+          "description": "Default: fail."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "string"
+          },
+          "name": {
+            "description": "string"
+          },
+          "path": {
+            "description": "string"
+          },
+          "webUrl": {
+            "description": "string"
+          },
+          "driveId": {
+            "description": "string"
+          },
+          "isFolder": {
+            "description": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation": "move_item",
+      "title": "Move Item",
+      "description": "Move a file or folder to another folder of the library, optionally renaming it.",
+      "enabled": true,
+      "annotation": "move_item",
+      "category": "remediation",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "Document Library",
+          "type": "text",
+          "name": "library",
+          "required": false,
+          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+        },
+        {
+          "title": "File Path",
+          "type": "text",
+          "name": "file_path",
+          "required": true,
+          "description": "Path of the file inside the library, for example SOC Lab Seed/report.txt."
+        },
+        {
+          "title": "Destination Folder",
+          "type": "text",
+          "name": "destination_folder_path",
+          "required": false,
+          "description": "Drive-relative destination folder. Empty moves to the library root."
+        },
+        {
+          "title": "New Name",
+          "type": "text",
+          "name": "new_name",
+          "required": false,
+          "description": "Optional new name."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "description": "string"
+          },
+          "previous_path": {
+            "description": "string"
+          },
+          "name": {
+            "description": "string"
+          },
+          "webUrl": {
+            "description": "string"
+          },
+          "driveId": {
+            "description": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "copy_item",
+      "title": "Copy File",
+      "description": "Copy a file to another folder of the library. Graph copies asynchronously; with wait on (default) the connector polls until the copy completes.",
+      "enabled": true,
+      "annotation": "copy_item",
+      "category": "remediation",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "Document Library",
+          "type": "text",
+          "name": "library",
+          "required": false,
+          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+        },
+        {
+          "title": "File Path",
+          "type": "text",
+          "name": "file_path",
+          "required": true,
+          "description": "Path of the file inside the library, for example SOC Lab Seed/report.txt."
+        },
+        {
+          "title": "Destination Folder",
+          "type": "text",
+          "name": "destination_folder_path",
+          "required": false,
+          "description": "Drive-relative destination folder. Empty copies to the library root."
+        },
+        {
+          "title": "New Name",
+          "type": "text",
+          "name": "new_name",
+          "required": false,
+          "description": "Optional name for the copy."
+        },
+        {
+          "title": "Wait For Completion",
+          "type": "checkbox",
+          "name": "wait",
+          "required": false,
+          "description": "Poll the monitor until the copy finishes (default on)."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "description": "string"
+          },
+          "file_path": {
+            "description": "string"
+          },
+          "destination_path": {
+            "description": "string"
+          },
+          "new_item": {
+            "description": "object"
+          }
+        }
+      }
+    },
+    {
+      "operation": "list_versions",
+      "title": "List File Versions",
+      "description": "List the version history of a file (newest first, as Graph returns it).",
+      "enabled": true,
+      "annotation": "list_versions",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "Document Library",
+          "type": "text",
+          "name": "library",
+          "required": false,
+          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+        },
+        {
+          "title": "File Path",
+          "type": "text",
+          "name": "file_path",
+          "required": true,
+          "description": "Path of the file inside the library, for example SOC Lab Seed/report.txt."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "description": "array of versions"
+          },
+          "count": {
+            "description": "integer"
+          }
+        }
+      }
+    },
+    {
+      "operation": "get_list_item",
+      "title": "Get List Item",
+      "description": "Read one item of a SharePoint list with its fields.",
+      "enabled": true,
+      "annotation": "get_list_item",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "List",
+          "type": "text",
+          "name": "list_name",
+          "required": true,
+          "description": "List display name, internal name or id."
+        },
+        {
+          "title": "Item ID",
+          "type": "text",
+          "name": "item_id",
+          "required": true,
+          "description": "List item id."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "string"
+          },
+          "list_name": {
+            "description": "string"
+          },
+          "fields": {
+            "description": "object"
+          }
+        }
+      }
+    },
+    {
+      "operation": "create_list_item",
+      "title": "Create List Item",
+      "description": "Create an item in a SharePoint list from a JSON object of field values.",
+      "enabled": true,
+      "annotation": "create_list_item",
+      "category": "remediation",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "List",
+          "type": "text",
+          "name": "list_name",
+          "required": true,
+          "description": "List display name, internal name or id."
+        },
+        {
+          "title": "Fields (JSON)",
+          "type": "text",
+          "name": "fields",
+          "required": true,
+          "description": "JSON object: column internal name to value."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "string"
+          },
+          "list_name": {
+            "description": "string"
+          },
+          "fields": {
+            "description": "object"
+          }
+        }
+      }
+    },
+    {
+      "operation": "update_list_item",
+      "title": "Update List Item",
+      "description": "Update some fields of a SharePoint list item (only the keys given change).",
+      "enabled": true,
+      "annotation": "update_list_item",
+      "category": "remediation",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "List",
+          "type": "text",
+          "name": "list_name",
+          "required": true,
+          "description": "List display name, internal name or id."
+        },
+        {
+          "title": "Item ID",
+          "type": "text",
+          "name": "item_id",
+          "required": true,
+          "description": "List item id."
+        },
+        {
+          "title": "Fields (JSON)",
+          "type": "text",
+          "name": "fields",
+          "required": true,
+          "description": "JSON object of the fields to change."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "string"
+          },
+          "list_name": {
+            "description": "string"
+          },
+          "updated_fields": {
+            "description": "array"
+          },
+          "fields": {
+            "description": "object"
+          }
+        }
+      }
+    },
+    {
+      "operation": "upload_file_large",
+      "title": "Upload Large File",
+      "description": "Upload a FortiSOAR attachment in chunks through a Graph upload session (for files above about 4 MB). Replaces a file with the same name.",
+      "enabled": true,
+      "annotation": "upload_file_large",
+      "category": "remediation",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "Document Library",
+          "type": "text",
+          "name": "library",
+          "required": false,
+          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+        },
+        {
+          "title": "Folder Path",
+          "type": "text",
+          "name": "folder_path",
+          "required": false,
+          "description": "(Optional) Folder path inside the library. Default: library root."
+        },
+        {
+          "title": "File Name",
+          "type": "text",
+          "name": "file_name",
+          "required": true,
+          "description": "Name in SharePoint (no slashes)."
+        },
+        {
+          "title": "Attachment",
+          "type": "text",
+          "name": "attachment_id",
+          "required": true,
+          "description": "FortiSOAR attachment id, IRI or file IRI."
+        },
+        {
+          "title": "Chunk Size (KiB)",
+          "type": "integer",
+          "name": "chunk_size_kb",
+          "required": false,
+          "description": "Fragment size, a multiple of 320 (default 3200)."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "string"
+          },
+          "name": {
+            "description": "string"
+          },
+          "path": {
+            "description": "string"
+          },
+          "bytes": {
+            "description": "integer"
+          },
+          "chunks": {
+            "description": "integer"
+          },
+          "sha256": {
+            "description": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "execute_api_request",
+      "title": "Execute Graph Request",
+      "description": "Call any Microsoft Graph v1.0 endpoint (pass-through). Graph errors come back as data (status_code, body).",
+      "enabled": true,
+      "annotation": "execute_api_request",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Method",
+          "type": "select",
+          "name": "method",
+          "required": true,
+          "options": [
+            "GET",
+            "POST",
+            "PATCH",
+            "PUT",
+            "DELETE"
+          ],
+          "description": "HTTP method."
+        },
+        {
+          "title": "Endpoint",
+          "type": "text",
+          "name": "endpoint",
+          "required": true,
+          "description": "Path under /v1.0, for example /sites/{id}/lists. Full Graph URLs are accepted; other hosts are refused."
+        },
+        {
+          "title": "Query Parameters (JSON)",
+          "type": "text",
+          "name": "query_params",
+          "required": false,
+          "description": "JSON object of query parameters."
+        },
+        {
+          "title": "Payload (JSON)",
+          "type": "text",
+          "name": "payload",
+          "required": false,
+          "description": "JSON body for POST, PATCH or PUT."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "description": "integer"
+          },
+          "ok": {
+            "description": "boolean"
+          },
+          "body": {
+            "description": "object"
           }
         }
       }

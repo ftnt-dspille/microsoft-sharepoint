@@ -38,6 +38,12 @@ class State:
         self.counter = 0
         self.list_404 = 0  # answer this many group listings with 404 (replication lag)
         self.groups = {}   # group id -> {name, created, visibility, owners, members, labels, site, pending}
+        self.lists = {"list2": {"id": "list2", "name": "SOC_Tracker", "displayName": "SOC Tracker", "items": {}}}
+        self.copies = {}    # monitor id -> {"polls": n, "item": item id}
+        self.sessions = {}  # upload session id -> {"path", "drive", "buf": bytearray, "total"}
+        self.foreign_monitor = False  # copy answers with a monitor URL on another host
+        self.foreign_upload = False   # upload session answers with an upload URL on another host
+        self.fail_upload_at = None  # answer the fragment starting at this offset with 503 (non-retried 500)
         self.add_item(DRIVE_ID, "SOC Lab Seed", folder=True)
         self.add_item(DRIVE_ID, "SOC Lab Seed/quarterly-report.txt", content=b"quarterly")
         self.add_item(DRIVE_ID, "SOC Lab Seed/customer-export-TEST.csv", content=b"name,ssn\n")
@@ -76,6 +82,9 @@ class State:
                             "visibility": visibility, "owners": list(owners), "guests": guests,
                             "labels": [{"displayName": label}] if label else [], "site": site,
                             "pending": pending, "get_404": get_404}
+
+    def root_id(self, drive):
+        return "root-" + drive
 
     def find(self, drive, path):
         for item in self.items.values():
@@ -199,6 +208,61 @@ class Handler(BaseHTTPRequestHandler):
                 item["perms"].append(perm)
                 value.append(perm)
             return self._send(200, {"value": value})
+        m = re.fullmatch(r"/v1\.0/drives/([^/]+)/root:/(.+?):/children", url.path) or \
+            re.fullmatch(r"/v1\.0/drives/([^/]+)/root/children", url.path)
+        if m:
+            drive = m.group(1)
+            parent = unquote(m.group(2)) if m.lastindex == 2 else ""
+            spec = json.loads(body or b"{}")
+            name = spec["name"]
+            path = (parent + "/" + name) if parent else name
+            if parent and STATE.find(drive, parent) is None:
+                return self._err(404, "itemNotFound", "The resource could not be found.")
+            if STATE.find(drive, path) is not None:
+                if spec.get("@microsoft.graph.conflictBehavior") != "rename":
+                    return self._err(409, "nameAlreadyExists", "The specified object already exists.")
+                path = path + " (1)"
+            iid = STATE.add_item(drive, path, folder=True)
+            return self._send(201, STATE.item_json(STATE.items[iid]))
+        m = re.fullmatch(r"/v1\.0/drives/([^/]+)/items/([^/]+)/copy", url.path)
+        if m:
+            item = STATE.items.get(m.group(2))
+            if item is None:
+                return self._err(404, "itemNotFound", "The resource could not be found.")
+            spec = json.loads(body or b"{}")
+            ref = spec["parentReference"]
+            dest_id = ref["id"]
+            dest = STATE.items.get(dest_id) if not dest_id.startswith("root-") else None
+            dest_path = dest["path"] if dest else ""
+            name = spec.get("name", item["name"])
+            new_path = (dest_path + "/" + name) if dest_path else name
+            STATE.counter += 1
+            mon = "mon%d" % STATE.counter
+            new_id = STATE.add_item(ref.get("driveId", item["drive"]), new_path,
+                                    content=item["content"])
+            STATE.copies[mon] = {"polls": 0, "item": new_id}
+            where = "https://evil.example.test/v1.0/monitor/%s" % mon if STATE.foreign_monitor else \
+                "http://%s/v1.0/monitor/%s" % (self.headers.get("Host"), mon)
+            return self._send(202, {}, headers={"Location": where})
+        m = re.fullmatch(r"/v1\.0/drives/([^/]+)/root:/(.+?):/createUploadSession", url.path)
+        if m:
+            spec = json.loads(body or b"{}")
+            STATE.counter += 1
+            sid = "sess%d" % STATE.counter
+            STATE.sessions[sid] = {"path": unquote(m.group(2)), "drive": m.group(1), "buf": bytearray(),
+                                   "total": None, "name": spec.get("item", {}).get("name")}
+            where = "https://evil.example.test/upload/%s" % sid if STATE.foreign_upload else \
+                "http://%s/v1.0/upload-session/%s" % (self.headers.get("Host"), sid)
+            return self._send(200, {"uploadUrl": where, "expirationDateTime": "2026-12-31T00:00:00Z"})
+        m = re.fullmatch(r"/v1\.0/sites/([^/]+)/lists/([^/]+)/items", url.path)
+        if m and m.group(2) in STATE.lists:
+            lst = STATE.lists[m.group(2)]
+            spec = json.loads(body or b"{}")
+            STATE.counter += 1
+            iid = str(STATE.counter)
+            lst["items"][iid] = {"id": iid, "fields": {"Title": "", **spec.get("fields", {})}}
+            return self._send(201, {"id": iid, "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Lists/x/" + iid,
+                                    "createdDateTime": "2026-11-27T01:01:14Z"})
         return self._err(404, "itemNotFound", "no route for POST " + url.path)
 
     def do_PATCH(self):
@@ -206,6 +270,32 @@ class Handler(BaseHTTPRequestHandler):
         body = json.loads(self._body() or b"{}")
         if not self._auth_ok():
             return
+        m = re.fullmatch(r"/v1\.0/drives/([^/]+)/items/([^/]+)", url.path)
+        if m:
+            item = STATE.items.get(m.group(2))
+            if item is None:
+                return self._err(404, "itemNotFound", "The resource could not be found.")
+            parent_id = (body.get("parentReference") or {}).get("id")
+            parent_path = ""
+            if parent_id and not parent_id.startswith("root-"):
+                parent = STATE.items.get(parent_id)
+                if parent is None:
+                    return self._err(404, "itemNotFound", "destination not found")
+                parent_path = parent["path"]
+            name = body.get("name", item["name"])
+            if STATE.find(item["drive"], (parent_path + "/" + name) if parent_path else name):
+                return self._err(409, "nameAlreadyExists", "The specified object already exists.")
+            item["path"] = (parent_path + "/" + name) if parent_path else name
+            item["name"] = name
+            return self._send(200, STATE.item_json(item))
+        m = re.fullmatch(r"/v1\.0/sites/([^/]+)/lists/([^/]+)/items/([^/]+)/fields", url.path)
+        if m and m.group(2) in STATE.lists:
+            lst = STATE.lists[m.group(2)]
+            row = lst["items"].get(m.group(3))
+            if row is None:
+                return self._err(404, "itemNotFound", "The resource could not be found.")
+            row["fields"].update(body)
+            return self._send(200, dict(row["fields"], id=row["id"]))
         m = GROUP_RE.fullmatch(unquote(url.path))
         if not m or not m.group(1) or m.group(2):
             return self._err(404, "Request_ResourceNotFound", "not a group")
@@ -264,7 +354,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_PUT(self):
         url = urlparse(self.path)
         body = self._body()
-        if not self._auth_ok():
+        if not url.path.startswith('/v1.0/upload-session/') and not self._auth_ok():
             return
         m = re.fullmatch(r"/v1\.0/drives/([^/]+)/root:/(.+):/content", url.path)
         if m:
@@ -279,10 +369,37 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 item["content"] = body
             return self._send(200, STATE.item_json(item))
+        m = re.fullmatch(r"/v1\.0/upload-session/([^/]+)", url.path)
+        if m:
+            sess = STATE.sessions.get(m.group(1))
+            if sess is None:
+                return self._err(404, "itemNotFound", "upload session not found")
+            if self.headers.get("Authorization"):
+                return self._err(400, "invalidRequest", "upload sessions take no bearer token")
+            rng = re.fullmatch(r"bytes (\d+)-(\d+)/(\d+)", self.headers.get("Content-Range", ""))
+            if not rng:
+                return self._err(400, "invalidRange", "bad Content-Range")
+            start, end, total = int(rng.group(1)), int(rng.group(2)), int(rng.group(3))
+            if STATE.fail_upload_at == start:
+                STATE.fail_upload_at = None
+                return self._err(500, "generalException", "forced fragment failure")
+            if start != len(sess["buf"]) or len(body) != end - start + 1:
+                return self._err(416, "invalidRange", "fragment out of order")
+            sess["buf"].extend(body)
+            sess["total"] = total
+            if len(sess["buf"]) < total:
+                return self._send(202, {"nextExpectedRanges": ["%d-" % len(sess["buf"])]})
+            iid = STATE.add_item(sess["drive"], sess["path"], content=bytes(sess["buf"]))
+            del STATE.sessions[m.group(1)]
+            return self._send(201, STATE.item_json(STATE.items[iid]))
         return self._err(404, "itemNotFound", "no route for PUT " + url.path)
 
     def do_DELETE(self):
         url = urlparse(self.path)
+        m = re.fullmatch(r"/v1\.0/upload-session/([^/]+)", url.path)
+        if m:
+            STATE.sessions.pop(m.group(1), None)
+            return self._send(204)
         if not self._auth_ok():
             return
         m = re.fullmatch(r"/v1\.0/drives/([^/]+)/root:/(.+?)(?::/permissions/([^/]+))?", url.path)
@@ -303,6 +420,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         url = urlparse(self.path)
+        if url.path.startswith("/v1.0/monitor/"):  # copy monitors need no bearer token
+            return self._monitor(url.path)
         if not self._auth_ok():
             return
         path = unquote(url.path)
@@ -323,13 +442,44 @@ class Handler(BaseHTTPRequestHandler):
                                               {"id": LIB_DRIVE_ID, "name": "Archive"}]})
         if path == "/v1.0/sites/%s/lists" % SITE_ID:
             return self._send(200, {"value": [{"id": "list1", "name": "Documents", "displayName": "Documents",
-                                               "list": {"template": "documentLibrary", "hidden": False}}]})
+                                               "list": {"template": "documentLibrary", "hidden": False}}] +
+                                    [{"id": lst["id"], "name": lst["name"], "displayName": lst["displayName"],
+                                      "list": {"template": "genericList", "hidden": False}}
+                                     for lst in STATE.lists.values()]})
         m = re.fullmatch(r"/v1\.0/drives/([^/]+)/root/children", path)
         if m:
             return self._children(url, m.group(1), "")
         m = re.fullmatch(r"/v1\.0/drives/([^/]+)/root:/(.+?):/children", path)
         if m:
             return self._children(url, m.group(1), unquote(m.group(2)))
+        m = re.fullmatch(r"/v1\.0/drives/([^/]+)/root", path)
+        if m:
+            return self._send(200, {"id": STATE.root_id(m.group(1)), "name": "root", "folder": {"childCount": 0}})
+        m = re.fullmatch(r"/v1\.0/drives/([^/]+)/items/([^/]+)/versions", path)
+        if m:
+            item = STATE.items.get(m.group(2))
+            if item is None:
+                return self._err(404, "itemNotFound", "The resource could not be found.")
+            versions = [{"id": "2.0", "lastModifiedDateTime": "2026-11-27T02:00:00Z", "size": len(item["content"]),
+                         "lastModifiedBy": {"user": {"displayName": "Lab Admin"}}},
+                        {"id": "1.0", "lastModifiedDateTime": "2026-11-27T01:00:00Z", "size": 0,
+                         "lastModifiedBy": {"user": {"displayName": "Lab Admin"}}}]
+            return self._send(200, {"value": versions})
+        m = re.fullmatch(r"/v1\.0/drives/([^/]+)/items/([^/]+)", path)
+        if m:
+            item = STATE.items.get(m.group(2))
+            if item is None:
+                return self._err(404, "itemNotFound", "The resource could not be found.")
+            return self._send(200, STATE.item_json(item))
+        m = re.fullmatch(r"/v1\.0/sites/([^/]+)/lists/([^/]+)/items/([^/]+)", path)
+        if m and m.group(2) in STATE.lists:
+            row = STATE.lists[m.group(2)]["items"].get(m.group(3))
+            if row is None:
+                return self._err(404, "itemNotFound", "The resource could not be found.")
+            return self._send(200, {"id": row["id"], "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Lists/x/" + row["id"],
+                                    "createdDateTime": "2026-11-27T01:01:14Z",
+                                    "lastModifiedDateTime": "2026-11-27T01:01:14Z",
+                                    "fields": dict(row["fields"], id=row["id"])})
         m = re.fullmatch(r"/v1\.0/drives/([^/]+)/root:/(.+?):/permissions", path)
         if m:
             item = STATE.find(m.group(1), unquote(m.group(2)))
@@ -355,6 +505,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self._err(404, "itemNotFound", "The resource could not be found.")
             return self._send(200, STATE.item_json(item))
         return self._err(404, "itemNotFound", "no route for GET " + path)
+
+    def _monitor(self, path):
+        mon = STATE.copies.get(path.rsplit("/", 1)[-1])
+        if mon is None:
+            return self._err(404, "itemNotFound", "unknown monitor")
+        mon["polls"] += 1
+        if mon["polls"] < 2:
+            return self._send(202, {"status": "inProgress", "percentageComplete": 50.0})
+        return self._send(200, {"status": "completed", "resourceId": mon["item"]})
 
     def _children(self, url, drive, folder):
         if folder and STATE.find(drive, folder) is None:

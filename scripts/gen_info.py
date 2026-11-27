@@ -126,7 +126,58 @@ OPS = [
        "description": "Audit at most this many files (default 100, max 1000)."}],
      {"audited_count": "integer", "findings_count": "integer", "truncated": "boolean",
       "items": "array of audited files", "findings": "array of exposed files"}),
+    ("create_folder", "Create Folder", "Create a folder under a folder (or the library root). Conflict behaviour fail (default) or rename.",
+     "remediation", [P_SITE, P_LIB, P_FOLDER,
+                     {"title": "Folder Name", "type": "text", "name": "folder_name", "required": True,
+                      "description": "Name of the new folder (no slashes)."},
+                     {"title": "Conflict Behavior", "type": "select", "name": "conflict_behavior", "required": False,
+                      "options": ["fail", "rename"], "description": "Default: fail."}],
+     {"id": "string", "name": "string", "path": "string", "webUrl": "string", "driveId": "string", "isFolder": "boolean"}),
+    ("move_item", "Move Item", "Move a file or folder to another folder of the library, optionally renaming it.", "remediation",
+     [P_SITE, P_LIB, P_FILE,
+      {"title": "Destination Folder", "type": "text", "name": "destination_folder_path", "required": False,
+       "description": "Drive-relative destination folder. Empty moves to the library root."},
+      {"title": "New Name", "type": "text", "name": "new_name", "required": False, "description": "Optional new name."}],
+     {"path": "string", "previous_path": "string", "name": "string", "webUrl": "string", "driveId": "string"}),
+    ("copy_item", "Copy File", "Copy a file to another folder of the library. Graph copies asynchronously; with wait on (default) the connector polls until the copy completes.",
+     "remediation", [P_SITE, P_LIB, P_FILE,
+                     {"title": "Destination Folder", "type": "text", "name": "destination_folder_path", "required": False,
+                      "description": "Drive-relative destination folder. Empty copies to the library root."},
+                     {"title": "New Name", "type": "text", "name": "new_name", "required": False, "description": "Optional name for the copy."},
+                     {"title": "Wait For Completion", "type": "checkbox", "name": "wait", "required": False,
+                      "description": "Poll the monitor until the copy finishes (default on)."}],
+     {"status": "string", "file_path": "string", "destination_path": "string", "new_item": "object"}),
+    ("list_versions", "List File Versions", "List the version history of a file (newest first, as Graph returns it).", "investigation",
+     [P_SITE, P_LIB, P_FILE], {"items": "array of versions", "count": "integer"}),
+    ("get_list_item", "Get List Item", "Read one item of a SharePoint list with its fields.", "investigation",
+     [P_SITE, {"title": "List", "type": "text", "name": "list_name", "required": True, "description": "List display name, internal name or id."},
+      {"title": "Item ID", "type": "text", "name": "item_id", "required": True, "description": "List item id."}],
+     {"id": "string", "list_name": "string", "fields": "object"}),
+    ("create_list_item", "Create List Item", "Create an item in a SharePoint list from a JSON object of field values.", "remediation",
+     [P_SITE, {"title": "List", "type": "text", "name": "list_name", "required": True, "description": "List display name, internal name or id."},
+      {"title": "Fields (JSON)", "type": "text", "name": "fields", "required": True, "description": "JSON object: column internal name to value."}],
+     {"id": "string", "list_name": "string", "fields": "object"}),
+    ("update_list_item", "Update List Item", "Update some fields of a SharePoint list item (only the keys given change).", "remediation",
+     [P_SITE, {"title": "List", "type": "text", "name": "list_name", "required": True, "description": "List display name, internal name or id."},
+      {"title": "Item ID", "type": "text", "name": "item_id", "required": True, "description": "List item id."},
+      {"title": "Fields (JSON)", "type": "text", "name": "fields", "required": True, "description": "JSON object of the fields to change."}],
+     {"id": "string", "list_name": "string", "updated_fields": "array", "fields": "object"}),
+    ("upload_file_large", "Upload Large File", "Upload a FortiSOAR attachment in chunks through a Graph upload session (for files above about 4 MB). Replaces a file with the same name.",
+     "remediation", [P_SITE, P_LIB, P_FOLDER,
+                     {"title": "File Name", "type": "text", "name": "file_name", "required": True, "description": "Name in SharePoint (no slashes)."},
+                     {"title": "Attachment", "type": "text", "name": "attachment_id", "required": True, "description": "FortiSOAR attachment id, IRI or file IRI."},
+                     {"title": "Chunk Size (KiB)", "type": "integer", "name": "chunk_size_kb", "required": False,
+                      "description": "Fragment size, a multiple of 320 (default 3200)."}],
+     {"id": "string", "name": "string", "path": "string", "bytes": "integer", "chunks": "integer", "sha256": "string"}),
+    ("execute_api_request", "Execute Graph Request", "Call any Microsoft Graph v1.0 endpoint (pass-through). Graph errors come back as data (status_code, body).",
+     "investigation", [
+         {"title": "Method", "type": "select", "name": "method", "required": True, "options": ["GET", "POST", "PATCH", "PUT", "DELETE"], "description": "HTTP method."},
+         {"title": "Endpoint", "type": "text", "name": "endpoint", "required": True, "description": "Path under /v1.0, for example /sites/{id}/lists. Full Graph URLs are accepted; other hosts are refused."},
+         {"title": "Query Parameters (JSON)", "type": "text", "name": "query_params", "required": False, "description": "JSON object of query parameters."},
+         {"title": "Payload (JSON)", "type": "text", "name": "payload", "required": False, "description": "JSON body for POST, PATCH or PUT."}],
+     {"status_code": "integer", "ok": "boolean", "body": "object"}),
 ]
+
 
 
 def _schema(props):
@@ -135,10 +186,10 @@ def _schema(props):
 
 def build():
     info = json.loads((ROOT / "info.json").read_text())
-    info["version"] = "2.2.0"
+    info["version"] = "2.3.0"
     info["label"] = "Microsoft SharePoint"
     info["description"] = (
-        "Microsoft SharePoint Online on Microsoft Graph v1.0. Sites, document libraries, folders and files; "
+        "Microsoft SharePoint Online on Microsoft Graph v1.0. Sites, document libraries, folders and files (create, move, copy, version history, chunked upload); list items; any Graph call; "
         "download a file as a FortiSOAR attachment and upload one back; search a library; read who can reach a "
         "file and revoke or grant access; create sharing links; and audit a folder's sharing exposure for "
         "oversharing reviews. Application-only (client credentials): the app needs Sites.ReadWrite.All and "

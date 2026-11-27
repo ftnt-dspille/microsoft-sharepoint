@@ -1,0 +1,15 @@
+{
+  "id": "01UNKQDSHLIRYBJ52Z6BEYLPMOKBQIVTVG",
+  "name": "Capture Folder",
+  "path": "SOC Lab Seed/Capture Folder",
+  "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/SOC%20Lab%20Seed/Capture%20Folder",
+  "size": 0,
+  "isFolder": true,
+  "childCount": 0,
+  "mimeType": null,
+  "createdDateTime": "2026-11-27T17:48:03Z",
+  "lastModifiedDateTime": "2026-11-27T17:48:03Z",
+  "createdBy": "SharePoint App",
+  "lastModifiedBy": "SharePoint App",
+  "driveId": "b!driveFAKE"
+}

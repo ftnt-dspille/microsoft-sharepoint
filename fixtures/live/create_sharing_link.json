@@ -1,11 +1,11 @@
 {
-  "id": "f7d85609-e38e-47cf-9a31-55ecd2678daa",
+  "id": "e4deed27-f848-56be-8ec7-f4df6e0be997",
   "roles": [
     "read"
   ],
   "linkType": "view",
   "linkScope": "anonymous",
-  "webUrl": "https://contoso.sharepoint.com/:x:/s/Lab Site/IQCbWhL-VwHqS7xPIWH4iXoDAXzN9PiL17Wk4pkPUuvz4Ng",
+  "webUrl": "https://contoso.sharepoint.com/:x:/s/Lab Site/IQCfD1otecPyQbwKG7gWiLYZARzyUh00VR0g69UqgzDrLYo",
   "inherited": false,
   "grantees": [],
   "exposure": "anonymous_link",

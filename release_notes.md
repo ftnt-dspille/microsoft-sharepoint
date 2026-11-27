@@ -1,5 +1,32 @@
 # Microsoft SharePoint connector: release notes
 
+## 2.3.0
+
+Nine operations added, and every operation now has a typed output model, a live
+success mock, a live (or recorded) error mock and an offline test. A coverage test
+fails the build if any operation lacks one of them.
+
+- Folders and files: Create Folder, Move Item (move and rename), Copy File (asynchronous
+  copy, polled to completion, optional wait), List File Versions, and Upload Large File
+  (Graph upload session in 320 KiB multiples, default 3200 KiB; a failed fragment cancels
+  the session).
+- SharePoint lists: Get List Item, Create List Item, Update List Item (fields as JSON).
+- Execute Graph Request: generic Microsoft Graph v1.0 pass-through. Graph errors are
+  returned as data (status_code, ok, body). Foreign hosts are refused.
+- Upload File and Download File now report sha256 of the bytes sent or received, so a
+  round trip can be checked without a second download.
+- Fixed: Upload File and Upload Large File refuse a missing folder. Graph silently created
+  the missing folder on a path upload before.
+- Fixed: Create Folder refuses a missing parent (Graph silently created it before).
+- Fixed: Copy File accepts the monitor URL on the site host, not only on Graph.
+- Known limit: Create List Item and Update List Item are not proven live. The app cannot
+  create SharePoint lists (accessDenied with Sites.ReadWrite.All), so there is no writable
+  list on the lab site. Unblocking needs a tenant permission decision (Sites.Manage.All) or
+  a list created by hand. The offline suite covers both operations.
+
+Playbook: "SharePoint - File quarantine round trip" (upload to a quarantine folder, read
+back and compare SHA-256 with the expected hash, organisation link, revoke, delete).
+
 ## 2.2.0
 
 New-site governance. Four operations for Microsoft 365 groups (each carries a SharePoint

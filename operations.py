@@ -12,6 +12,7 @@ site's default document library.
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import re
 import time
@@ -31,6 +32,20 @@ ROLES_READ = ('read', 'write')
 LINK_TYPES = ('view', 'edit', 'embed')
 LINK_SCOPES = ('anonymous', 'organization', 'users')
 EXTERNAL_MARKER = '#ext#'
+
+
+CHUNK_UNIT = 320 * 1024          # Graph upload sessions: each chunk is a multiple of 320 KiB
+MIN_CHUNK = CHUNK_UNIT
+MAX_CHUNK = 60 * 1024 * 1024     # Graph's documented ceiling for one fragment
+DEFAULT_CHUNK_KB = 3200          # 10 x 320 KiB
+UPLOAD_MAX_ATTEMPTS = 3
+COPY_POLLS = 60
+COPY_POLL_SECONDS = 2
+EXECUTE_METHODS = ('GET', 'POST', 'PATCH', 'PUT', 'DELETE')
+
+
+def _sha256(content: bytes) -> str:
+    return hashlib.sha256(content).hexdigest()
 
 
 # --- argument helpers ---------------------------------------------------------
@@ -64,6 +79,29 @@ def _bool(params: dict, key: str, default: bool) -> bool:
     if isinstance(value, bool):
         return value
     return str(value).strip().lower() in ('true', '1', 'yes')
+
+
+def _json_object(params: dict, key: str) -> dict:
+    value = params.get(key)
+    if isinstance(value, dict):
+        return value
+    text = '' if value is None else str(value).strip()
+    if not text:
+        raise ConnectorError('{0} is required (a JSON object)'.format(key))
+    try:
+        parsed = json.loads(text)
+    except ValueError:
+        raise ConnectorError('{0} must be a JSON object'.format(key))
+    if not isinstance(parsed, dict):
+        raise ConnectorError('{0} must be a JSON object'.format(key))
+    return parsed
+
+
+def _name_part(params: dict, key: str, required: bool = True) -> str:
+    name = _text(params, key, required=required)
+    if name and ('/' in name or name in ('.', '..')):
+        raise ConnectorError('{0} must be a single name without "/"'.format(key))
+    return name
 
 
 def _choice(params: dict, key: str, allowed: tuple, default: str) -> str:
@@ -314,7 +352,17 @@ def read_file_content(config, params, **kwargs):
     content = client.download('/drives/{0}/items/{1}/content'.format(drive['id'], item['id']))
     attachment = store_attachment(item.get('name') or file_path.rsplit('/', 1)[-1], content)
     return {'file_path': file_path, 'name': item.get('name'), 'size': len(content),
-            'attachment': attachment}
+            'sha256': _sha256(content), 'attachment': attachment}
+
+
+def _require_folder(client: GraphClient, drive_id: str, folder: str) -> None:
+    """Refuse a missing destination. Graph creates missing parent folders on a path upload
+    (PUT content or an upload session) and would silently make the folder."""
+    if not folder:
+        return
+    item = client.request('GET', _item_url(drive_id, folder))
+    if 'folder' not in item:
+        raise ConnectorError('{0} is not a folder'.format(folder))
 
 
 def upload_file(config, params, **kwargs):
@@ -324,11 +372,12 @@ def upload_file(config, params, **kwargs):
         raise ConnectorError('file_name must not contain "/"')
     client, site, drive = _context(config, params, kwargs)
     folder = _text(params, 'folder_path')
+    _require_folder(client, drive['id'], folder)
     content = read_attachment(attachment_ref)
     path = (folder + '/' + file_name).strip('/') if folder else file_name
     item = client.request('PUT', _item_url(drive['id'], path) + ':/content', data=content,
                           headers={'Content-Type': 'application/octet-stream'})
-    return _item_out(item, folder) | {'path': path, 'bytes': len(content)}
+    return _item_out(item, folder) | {'path': path, 'bytes': len(content), 'sha256': _sha256(content)}
 
 
 def delete_file(config, params, **kwargs):
@@ -700,6 +749,255 @@ def set_group_visibility(config, params, **kwargs):
     return {'group_id': group_id, 'visibility': visibility}
 
 
+# --- 2.3.0: folders, move and copy, versions, list items, large upload, generic Graph call ---
+
+def _destination_id(client: GraphClient, drive_id: str, destination: str) -> str:
+    """Item id of a destination folder (drive-relative path), or of the library root when empty."""
+    if not destination:
+        return client.request('GET', '/drives/{0}/root'.format(drive_id))['id']
+    folder = client.request('GET', _item_url(drive_id, destination))
+    if 'folder' not in folder:
+        raise ConnectorError('{0} is not a folder'.format(destination))
+    return folder['id']
+
+
+def create_folder(config, params, **kwargs):
+    client, site, drive = _context(config, params, kwargs)
+    parent = _text(params, 'folder_path')
+    name = _name_part(params, 'folder_name')
+    behavior = _choice(params, 'conflict_behavior', ('fail', 'rename'), 'fail')
+    if parent:
+        parent_item = client.request('GET', _item_url(drive['id'], parent))
+        if 'folder' not in parent_item:
+            raise ConnectorError('{0} is not a folder'.format(parent))
+    body = {'name': name, 'folder': {}, '@microsoft.graph.conflictBehavior': behavior}
+    item = client.request('POST', _folder_children_url(drive['id'], parent), json_body=body)
+    path = '/'.join(p for p in (parent, item.get('name') or name) if p)
+    return _item_out(item, parent) | {'path': path, 'driveId': drive['id']}
+
+
+def move_item(config, params, **kwargs):
+    """Move a file or folder to another folder of the library, optionally renaming it."""
+    client, site, drive = _context(config, params, kwargs)
+    file_path = _text(params, 'file_path', required=True)
+    destination = _text(params, 'destination_folder_path')
+    new_name = _name_part(params, 'new_name', required=False)
+    item = client.request('GET', _item_url(drive['id'], file_path))
+    body = {'parentReference': {'id': _destination_id(client, drive['id'], destination)}}
+    if new_name:
+        body['name'] = new_name
+    moved = client.request('PATCH', '/drives/{0}/items/{1}'.format(drive['id'], item['id']), json_body=body)
+    path = '/'.join(p for p in (destination, moved.get('name') or '') if p)
+    return _item_out(moved, destination) | {'path': path, 'previous_path': file_path, 'driveId': drive['id']}
+
+
+def _monitor_result(client: GraphClient, drive_id: str, location: str, allowed: set) -> dict:
+    """Poll a copy monitor URL until the copy completes, fails or the poll budget is spent.
+
+    Graph may answer the monitor on the site host, so both hosts are allowed. A completed
+    copy names the new item by resourceId (read through Graph) or by a redirect location."""
+    for _ in range(COPY_POLLS):
+        result = client.monitor_get(location, allowed)
+        status = str(result.get('status') or '').lower()
+        if status == 'failed':
+            message = (result.get('error') or {}).get('message') or 'copy failed'
+            raise ConnectorError('Copy failed: {0}'.format(message))
+        if status == 'completed':
+            if result.get('resourceId'):
+                return client.request('GET', '/drives/{0}/items/{1}'.format(drive_id, result['resourceId']))
+            target = result.get('resourceLocation') or ''
+            if target.startswith(graph.graph_base()):
+                return client.request('GET', target)
+            return {}
+        time.sleep(COPY_POLL_SECONDS)
+    return {}
+
+
+def copy_item(config, params, **kwargs):
+    """Copy a file to another folder (Graph copy is asynchronous; wait polls the monitor URL)."""
+    client, site, drive = _context(config, params, kwargs)
+    file_path = _text(params, 'file_path', required=True)
+    destination = _text(params, 'destination_folder_path')
+    new_name = _name_part(params, 'new_name', required=False)
+    wait = _bool(params, 'wait', True)
+    item = client.request('GET', _item_url(drive['id'], file_path))
+    if 'folder' in item:
+        raise ConnectorError('{0} is a folder; copy_item copies one file'.format(file_path))
+    body = {'parentReference': {'driveId': drive['id'],
+                                'id': _destination_id(client, drive['id'], destination)}}
+    if new_name:
+        body['name'] = new_name
+    accepted = client.request('POST', '/drives/{0}/items/{1}/copy'.format(drive['id'], item['id']),
+                              json_body=body, expect_json=False)
+    location = accepted.headers.get('Location') or ''
+    if not location:
+        raise ConnectorError('Graph accepted the copy without a monitor URL')
+    new_item = None
+    status = 'accepted'
+    allowed = {urlparse(graph.graph_base()).netloc, urlparse(_text(params, 'site_url')).netloc}
+    if wait:
+        new_item = _monitor_result(client, drive['id'], location, allowed) or None
+        status = 'completed' if new_item else 'inProgress'
+    out = {'file_path': file_path, 'destination_path': destination, 'status': status, 'driveId': drive['id'],
+           'new_item': _item_out(new_item, destination) if new_item else None}
+    return out
+
+
+def list_versions(config, params, **kwargs):
+    client, site, drive = _context(config, params, kwargs)
+    file_path = _text(params, 'file_path', required=True)
+    item = client.request('GET', _item_url(drive['id'], file_path))
+    if 'folder' in item:
+        raise ConnectorError('{0} is a folder; only files have versions'.format(file_path))
+    versions = client.collect('/drives/{0}/items/{1}/versions'.format(drive['id'], item['id']))
+    rows = [{'id': v.get('id'), 'lastModifiedDateTime': v.get('lastModifiedDateTime'),
+             'size': v.get('size'), 'lastModifiedBy': _user_name(v.get('lastModifiedBy'))} for v in versions]
+    return {'file_path': file_path, 'driveId': drive['id'], 'items': rows, 'count': len(rows)}
+
+
+def _resolve_list(client: GraphClient, site_id: str, list_name: str) -> dict:
+    """A list by display name, internal name or id (case-insensitive for names)."""
+    wanted = list_name.lower()
+    for candidate in client.collect('/sites/{0}/lists'.format(site_id)):
+        names = {str(candidate.get('id') or '').lower(), str(candidate.get('name') or '').lower(),
+                 str(candidate.get('displayName') or '').lower()}
+        if wanted in names:
+            return candidate
+    raise ConnectorError('No list named {0!r} on this site'.format(list_name))
+
+
+def _list_item_out(client: GraphClient, site_id: str, list_id: str, item: dict) -> dict:
+    return {'id': item.get('id'), 'list_id': list_id, 'webUrl': item.get('webUrl'),
+            'createdDateTime': item.get('createdDateTime'),
+            'lastModifiedDateTime': item.get('lastModifiedDateTime'),
+            'fields': item.get('fields') or {}}
+
+
+def get_list_item(config, params, **kwargs):
+    client, site, _ = _context(config, params, kwargs)
+    item_id = _text(params, 'item_id', required=True)
+    lst = _resolve_list(client, site['id'], _text(params, 'list_name', required=True))
+    item = client.request('GET', '/sites/{0}/lists/{1}/items/{2}'.format(site['id'], lst['id'], encode_path(item_id)),
+                          params={'expand': 'fields'})
+    return _list_item_out(client, site['id'], lst['id'], item) | {'list_name': lst.get('displayName') or lst.get('name')}
+
+
+def create_list_item(config, params, **kwargs):
+    client, site, _ = _context(config, params, kwargs)
+    fields = _json_object(params, 'fields')
+    lst = _resolve_list(client, site['id'], _text(params, 'list_name', required=True))
+    created = client.request('POST', '/sites/{0}/lists/{1}/items'.format(site['id'], lst['id']),
+                             json_body={'fields': fields})
+    full = client.request('GET', '/sites/{0}/lists/{1}/items/{2}'.format(site['id'], lst['id'], created['id']),
+                          params={'expand': 'fields'})
+    return _list_item_out(client, site['id'], lst['id'], full) | {
+        'list_name': lst.get('displayName') or lst.get('name')}
+
+
+def update_list_item(config, params, **kwargs):
+    client, site, _ = _context(config, params, kwargs)
+    item_id = _text(params, 'item_id', required=True)
+    fields = _json_object(params, 'fields')
+    lst = _resolve_list(client, site['id'], _text(params, 'list_name', required=True))
+    base = '/sites/{0}/lists/{1}/items/{2}'.format(site['id'], lst['id'], encode_path(item_id))
+    client.request('PATCH', base + '/fields', json_body=fields)
+    full = client.request('GET', base, params={'expand': 'fields'})
+    return _list_item_out(client, site['id'], lst['id'], full) | {
+        'list_name': lst.get('displayName') or lst.get('name'), 'updated_fields': sorted(fields)}
+
+
+def upload_file_large(config, params, **kwargs):
+    """Upload a FortiSOAR attachment through a Graph upload session, in fragments.
+
+    Each fragment is a multiple of 320 KiB (default 3200 KiB). The session URL is used
+    without a bearer token. A failed fragment cancels the session and raises.
+    """
+    file_name = _name_part(params, 'file_name')
+    attachment_ref = _text(params, 'attachment_id', required=True)
+    chunk_kb = _int(params, 'chunk_size_kb', DEFAULT_CHUNK_KB, MAX_CHUNK // 1024)
+    chunk = chunk_kb * 1024
+    if chunk < MIN_CHUNK or chunk > MAX_CHUNK or chunk % CHUNK_UNIT:
+        raise ConnectorError('chunk_size_kb must be a multiple of 320 between 320 and 60000')
+    client, site, drive = _context(config, params, kwargs)
+    folder = _text(params, 'folder_path')
+    _require_folder(client, drive['id'], folder)
+    content = read_attachment(attachment_ref)
+    if not content:
+        raise ConnectorError('attachment is empty; nothing to upload')
+    path = (folder + '/' + file_name).strip('/') if folder else file_name
+    session = client.request('POST', _item_url(drive['id'], path) + ':/createUploadSession',
+                             json_body={'item': {'@microsoft.graph.conflictBehavior': 'replace',
+                                                 'name': file_name}})
+    upload_url = session.get('uploadUrl') or ''
+    if not upload_url:
+        raise ConnectorError('Graph did not return an upload URL')
+    allowed = {urlparse(graph.graph_base()).netloc, urlparse(_text(params, 'site_url')).netloc}
+    total, sent, final, chunks = len(content), 0, None, 0
+    try:
+        while sent < total:
+            end = min(sent + chunk, total)
+            response = client.upload_fragment(upload_url, content[sent:end],
+                                              'bytes {0}-{1}/{2}'.format(sent, end - 1, total), allowed)
+            chunks += 1
+            sent = end
+            if response.status_code in (200, 201):
+                final = response.json()
+    except ConnectorError:
+        client.cancel_upload_session(upload_url, allowed)
+        raise
+    if final is None:
+        raise ConnectorError('upload session ended without a file')
+    return _item_out(final, folder) | {'path': path, 'bytes': total, 'chunks': chunks,
+                                       'chunk_size_kb': chunk_kb, 'sha256': _sha256(content)}
+
+
+def execute_api_request(config, params, **kwargs):
+    """Generic Microsoft Graph v1.0 call (pass-through). Foreign hosts are refused.
+
+    A Graph error is returned as data (status_code and body) instead of failing the step,
+    so a playbook can branch on it.
+    """
+    method = _choice(params, 'method', EXECUTE_METHODS, 'GET')
+    target = _text(params, 'endpoint', required=True)
+    if '://' in target:
+        if not target.startswith(graph.graph_base() + '/'):
+            raise ConnectorError('endpoint must be a Graph v1.0 path (or a URL under the Graph base)')
+        target = target[len(graph.graph_base()):]
+    if not target.startswith('/'):
+        target = '/' + target
+    query = params.get('query_params')
+    if isinstance(query, str) and query.strip():
+        query = json.loads(query)
+    if query is not None and not isinstance(query, dict):
+        raise ConnectorError('query_params must be a JSON object')
+    body = params.get('payload')
+    if isinstance(body, str) and body.strip():
+        body = json.loads(body)
+    client = GraphClient(config, kwargs.get('connector_info'))
+    response = client.request(method, target, params=query or None,
+                              json_body=body if body not in (None, '') else None,
+                              expect_json=False, allow=tuple(range(400, 600)))
+    try:
+        parsed = response.json() if response.content else None
+    except ValueError:
+        parsed = response.text[:4000]
+    return {'method': method, 'endpoint': target, 'status_code': response.status_code,
+            'ok': response.status_code < 400, 'body': parsed}
+
+
+NEW_OPERATIONS = {
+    'create_folder': create_folder,
+    'move_item': move_item,
+    'copy_item': copy_item,
+    'list_versions': list_versions,
+    'get_list_item': get_list_item,
+    'create_list_item': create_list_item,
+    'update_list_item': update_list_item,
+    'upload_file_large': upload_file_large,
+    'execute_api_request': execute_api_request,
+}
+
+
 operations = {
     'health_check': health_check,
     'get_site': get_site,
@@ -722,3 +1020,4 @@ operations = {
     'add_group_owner': add_group_owner,
     'set_group_visibility': set_group_visibility,
 }
+operations.update(NEW_OPERATIONS)

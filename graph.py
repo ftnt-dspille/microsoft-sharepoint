@@ -115,6 +115,59 @@ class GraphClient:
                 break
         return items
 
+    def upload_fragment(self, upload_url: str, data: bytes, content_range: str,
+                        allowed_hosts: set) -> requests.Response:
+        """PUT one fragment of an upload session. The session URL is pre-authenticated, so no
+        bearer token is sent. Only URLs on the allowed hosts (Graph and the site host), with the Graph scheme, are used."""
+        self._assert_session_host(upload_url, allowed_hosts)
+        for attempt in range(MAX_RETRIES + 1):
+            try:
+                response = requests.put(upload_url, data=data, timeout=self.timeout, verify=self.verify,
+                                        headers={'Content-Range': content_range})
+            except requests.RequestException as error:
+                raise ConnectorError('Upload fragment failed: {0}'.format(error))
+            if response.status_code in (429, 503) and attempt < MAX_RETRIES:
+                time.sleep(min(int(response.headers.get('Retry-After', '2') or 2), 30))
+                continue
+            if response.status_code >= 400:
+                raise ConnectorError(self._error_text(response))
+            return response
+        raise ConnectorError('Upload fragment: retries exhausted')
+
+    def monitor_get(self, url: str, allowed_hosts: set) -> dict:
+        """Poll a copy monitor URL. Monitor URLs need no bearer token; they may sit on the site host.
+        Redirects are not followed: a 3xx means the copy finished and points at the new item."""
+        self._assert_session_host(url, allowed_hosts)
+        try:
+            response = requests.get(url, timeout=self.timeout, verify=self.verify, allow_redirects=False)
+        except requests.RequestException as error:
+            raise ConnectorError('Copy monitor failed: {0}'.format(error))
+        if response.status_code in (301, 302, 303, 307, 308):
+            return {'status': 'completed', 'resourceLocation': response.headers.get('Location', '')}
+        if response.status_code >= 400:
+            raise ConnectorError(self._error_text(response))
+        if not response.content:
+            return {}
+        try:
+            body = response.json()
+        except ValueError:
+            return {}
+        return body if isinstance(body, dict) else {}
+
+    def cancel_upload_session(self, upload_url: str, allowed_hosts: set) -> None:
+        """Best effort: release a session that failed part way (frees the server-side staging)."""
+        try:
+            self._assert_session_host(upload_url, allowed_hosts)
+            requests.delete(upload_url, timeout=self.timeout, verify=self.verify)
+        except (ConnectorError, requests.RequestException):
+            logger.info('upload session could not be cancelled; it expires on its own')
+
+    @staticmethod
+    def _assert_session_host(url: str, allowed_hosts: set) -> None:
+        parsed = urlparse(url)
+        if parsed.scheme != urlparse(graph_base()).scheme or parsed.netloc not in allowed_hosts:
+            raise ConnectorError('Refusing upload to a host outside Graph and the site ({0})'.format(parsed.netloc))
+
     def download(self, path: str) -> bytes:
         response = self.request('GET', path, expect_json=False)
         return response.content

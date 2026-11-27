@@ -92,11 +92,13 @@ class ReadFileOutput(_Out):
     file_path: str
     name: Optional[str] = None
     size: int
+    sha256: str
     attachment: Attachment
 
 
 class UploadOutput(DriveItem):
     bytes: int
+    sha256: str
 
 
 class DeleteOutput(_Out):
@@ -231,6 +233,69 @@ class VisibilitySet(_Out):
     visibility: str
 
 
+class CreatedFolder(DriveItem):
+    driveId: str
+    path: str
+
+
+class MovedItem(DriveItem):
+    path: str
+    previous_path: str
+    driveId: str
+
+
+class CopiedItem(_Out):
+    file_path: str
+    destination_path: str
+    status: str
+    driveId: str
+    new_item: Optional[DriveItem] = None
+
+
+class ItemVersion(_Out):
+    id: Optional[str] = None
+    lastModifiedDateTime: Optional[str] = None
+    size: Optional[int] = None
+    lastModifiedBy: Optional[str] = None
+
+
+class VersionList(_Out):
+    file_path: str
+    driveId: str
+    items: list[ItemVersion]
+    count: int
+
+
+class ListItem(_Out):
+    id: Optional[str] = None
+    list_id: str
+    list_name: Optional[str] = None
+    webUrl: Optional[str] = None
+    createdDateTime: Optional[str] = None
+    lastModifiedDateTime: Optional[str] = None
+    fields: dict[str, Any]
+
+
+class ListItemUpdated(ListItem):
+    updated_fields: list[str]
+
+
+class LargeUpload(DriveItem):
+    path: str
+    bytes: int
+    chunks: int
+    chunk_size_kb: int
+    sha256: str
+
+
+class ExecuteResult(_Out):
+    method: str
+    endpoint: str
+    status_code: int
+    ok: bool
+    body: Any = None
+
+
 OPERATION_MODELS: dict[str, type[BaseModel]] = {
     "health_check": Health,
     "get_site": Site,
@@ -252,4 +317,13 @@ OPERATION_MODELS: dict[str, type[BaseModel]] = {
     "get_site_governance": SiteGovernance,
     "add_group_owner": OwnerAdded,
     "set_group_visibility": VisibilitySet,
+    "create_folder": CreatedFolder,
+    "move_item": MovedItem,
+    "copy_item": CopiedItem,
+    "list_versions": VersionList,
+    "get_list_item": ListItem,
+    "create_list_item": ListItem,
+    "update_list_item": ListItemUpdated,
+    "upload_file_large": LargeUpload,
+    "execute_api_request": ExecuteResult,
 }

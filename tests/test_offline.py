@@ -26,7 +26,7 @@ def test_info_json_and_operations_agree(ops):
     info = json.loads((REPO / "info.json").read_text())
     declared = {o["operation"] for o in info["operations"]}
     assert declared == set(ops.operations), "info.json and operations.py disagree"
-    assert info["version"] == "2.2.0"
+    assert info["version"] == "2.3.0"
 
 
 def test_every_operation_has_a_typed_output_model():
@@ -66,7 +66,8 @@ def test_live_fixtures_are_sanitised():
         text = path.read_text().lower()
         for host in re.findall(r"([a-z0-9-]+)\.sharepoint\.com", text):
             assert host == "contoso", "{0} leaks a tenant host".format(path.name)
-        assert "/sites/lab-site" in text or "sites/" not in text
+        assert ("/sites/lab-site" in text or "/sites/contoso.sharepoint.com,site-guid,web-guid" in text
+                or "sites/" not in text)
         assert "onmicrosoft" not in text.replace("contoso.onmicrosoft.com", "")
 
 
@@ -134,7 +135,9 @@ def test_get_site_rejects_plain_http(config, ops):
 
 def test_get_lists(fake, config, ops):
     out = ops.get_lists(config, {"site_url": SITE, "limit": 5})
-    assert out["count"] == 1 and out["items"][0]["template"] == "documentLibrary"
+    assert out["count"] == 2
+    assert out["items"][0]["template"] == "documentLibrary"
+    assert {i["displayName"] for i in out["items"]} == {"Documents", "SOC Tracker"}
 
 
 def test_list_folder_follows_next_link(fake, config, ops):

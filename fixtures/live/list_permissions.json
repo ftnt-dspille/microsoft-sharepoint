@@ -78,7 +78,7 @@
           "kind": "grantedToV2",
           "displayName": "Alicia Archer",
           "email": "user@example.test",
-          "id": "d3cd8055-c157-47c6-a66e-25440d8eba48"
+          "id": "abfcbbb2-798c-5b04-adc9-400599e674f9"
         }
       ],
       "exposure": "direct_grant",
@@ -105,7 +105,7 @@
           "kind": "grantedTo",
           "displayName": "Lab Site Owners",
           "email": "Lab user@example.test",
-          "id": "e0de7347-49b3-4db1-be6b-214a5d44e9c0"
+          "id": "fec0b439-a60b-501a-9499-6a863dda0d62"
         }
       ],
       "exposure": "direct_grant",

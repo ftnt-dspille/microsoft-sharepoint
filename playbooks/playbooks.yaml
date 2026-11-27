@@ -360,6 +360,7 @@ playbooks:
         file_path: SOC Lab Seed/macro-invoice-TEST.txt
         name: macro-invoice-TEST.txt
         size: 33
+        sha256: 2f3a9c0e7b1d4a6e8f5c2b9d7e1a4c6f8b3d5e7a9c1f2b4d6e8a0c3f5b7d9e1a
         attachment:
           "@id": /api/3/attachments/evidence-1
           id: evidence-1
@@ -867,6 +868,185 @@ playbooks:
     fields:
       name: "New site governance run since {{ vars.input.params.created_after }} (nothing new)"
       description: "No Microsoft 365 groups were created in the window."
+    next: End
+
+  - name: End
+    type: end
+
+# ---------------------------------------------------------------------------
+# File quarantine round trip (2.3.0)
+# ---------------------------------------------------------------------------
+# An alert attachment is uploaded to a quarantine folder, read back, and its SHA-256
+# compared with the expected hash (the hash the alert carries). On a match a sharing link
+# is created (organisation scope) and then revoked, and the copy is deleted (recycle bin).
+# On a mismatch the copy is kept in the quarantine folder for an analyst, and no link is
+# made. If the upload fails, the run logs it and stops. The round trip proves the bytes
+# survived SharePoint, which the link and delete steps do not.
+- name: "SharePoint - File quarantine round trip"
+  description: >-
+    Upload an alert attachment to a quarantine folder, read it back and compare SHA-256
+    with the expected hash. Match: create an organisation link, revoke it and delete the
+    copy. Mismatch: keep the copy and log it. Upload failure: log it.
+  is_active: false
+  parameters:
+    site_url: string
+    folder_path: string
+    file_name: string
+    attachment_id: string
+    expected_sha256: string
+  steps:
+  - name: Start
+    type: start
+    module: alerts
+    requires_record: false
+    button_label: SharePoint - Quarantine round trip
+    inputVariables:
+      - {name: site_url}
+      - {name: folder_path}
+      - {name: file_name}
+      - {name: attachment_id}
+      - {name: expected_sha256}
+    next: Upload To Quarantine
+
+  - name: Upload To Quarantine
+    type: connector
+    connector: microsoft-sharepoint
+    operation: upload_file
+    config: ''
+    params:
+      site_url: "{{ vars.input.params.site_url }}"
+      folder_path: "{{ vars.input.params.folder_path }}"
+      file_name: "{{ vars.input.params.file_name }}"
+      attachment_id: "{{ vars.input.params.attachment_id }}"
+    ignore_errors: true
+    mock_result:
+      data:
+        id: 01UNKQDSDVN2YR4JMWYZA2BN2G37W5XYV7
+        name: suspect-attachment.csv
+        path: SOC Lab Seed/Quarantine/suspect-attachment.csv
+        webUrl: https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/SOC%20Lab%20Seed/Quarantine/suspect-attachment.csv
+        size: 76
+        isFolder: false
+        mimeType: text/csv
+        bytes: 76
+        sha256: f6e23a31fe4591297cd06e08304215f37ccb1af789c4bc1f8ccd882ceb21564a
+    next: Upload Ok
+
+  - name: Upload Ok
+    type: decision
+    conditions:
+      - display: upload succeeded
+        when: "{{ (vars.steps.Upload_To_Quarantine.data | default({})).id is defined }}"
+        next: Read Back
+    default: Log Upload Failed
+
+  - name: Read Back
+    type: connector
+    connector: microsoft-sharepoint
+    operation: read_file_content
+    config: ''
+    params:
+      site_url: "{{ vars.input.params.site_url }}"
+      file_path: "{{ vars.input.params.folder_path }}/{{ vars.input.params.file_name }}"
+    mock_result:
+      data:
+        file_path: SOC Lab Seed/Quarantine/suspect-attachment.csv
+        name: suspect-attachment.csv
+        size: 76
+        sha256: f6e23a31fe4591297cd06e08304215f37ccb1af789c4bc1f8ccd882ceb21564a
+        attachment:
+          "@id": /api/3/attachments/readback-1
+          id: readback-1
+          name: suspect-attachment.csv
+    next: Hash Match
+
+  - name: Hash Match
+    type: decision
+    conditions:
+      - display: read-back SHA-256 equals the expected hash
+        when: "{{ (vars.steps.Read_Back.data.sha256 | lower) == (vars.input.params.expected_sha256 | lower) }}"
+        next: Create Link
+    default: Log Mismatch
+
+  - name: Create Link
+    type: connector
+    connector: microsoft-sharepoint
+    operation: create_sharing_link
+    config: ''
+    params:
+      site_url: "{{ vars.input.params.site_url }}"
+      file_path: "{{ vars.input.params.folder_path }}/{{ vars.input.params.file_name }}"
+      link_type: view
+      scope: organization
+    mock_result:
+      data:
+        id: b50d630d-f5c7-5417-a0a7-ad63f0516c51
+        roles: [read]
+        linkType: view
+        linkScope: organization
+        webUrl: https://contoso.sharepoint.com/:x:/s/Lab%20Site/IQCfD1otecPyQbwKG7gWiLYZAQGPLn6TVkJOs26Nm5pgAK4
+        inherited: false
+        grantees: []
+        exposure: organization_link
+        externalGrantee: false
+        expirationDateTime: null
+        file_path: SOC Lab Seed/Quarantine/suspect-attachment.csv
+    next: Revoke Link
+
+  - name: Revoke Link
+    type: connector
+    connector: microsoft-sharepoint
+    operation: revoke_permission
+    config: ''
+    params:
+      site_url: "{{ vars.input.params.site_url }}"
+      file_path: "{{ vars.input.params.folder_path }}/{{ vars.input.params.file_name }}"
+      permission_id: "{{ vars.steps.Create_Link.data.id }}"
+    mock_result:
+      data:
+        revoked: true
+        file_path: SOC Lab Seed/Quarantine/suspect-attachment.csv
+        permission_id: b50d630d-f5c7-5417-a0a7-ad63f0516c51
+    next: Delete Copy
+
+  - name: Delete Copy
+    type: connector
+    connector: microsoft-sharepoint
+    operation: delete_file
+    config: ''
+    params:
+      site_url: "{{ vars.input.params.site_url }}"
+      file_path: "{{ vars.input.params.folder_path }}/{{ vars.input.params.file_name }}"
+    mock_result:
+      data:
+        deleted: true
+        file_path: SOC Lab Seed/Quarantine/suspect-attachment.csv
+        driveId: b!driveFAKE
+        note: Moved to the site recycle bin; restorable by a site owner.
+    next: Log Round Trip
+
+  - name: Log Round Trip
+    type: create_record
+    module: alerts
+    fields:
+      name: "SharePoint quarantine round trip verified: {{ vars.input.params.file_name }}"
+      description: "SHA-256 matched ({{ vars.steps.Read_Back.data.sha256 }}). Link {{ vars.steps.Create_Link.data.id }} created and revoked. Copy deleted to the site recycle bin."
+    next: End
+
+  - name: Log Mismatch
+    type: create_record
+    module: alerts
+    fields:
+      name: "SharePoint quarantine INTEGRITY MISMATCH: {{ vars.input.params.file_name }}"
+      description: "Read-back SHA-256 {{ vars.steps.Read_Back.data.sha256 }} does not match the expected {{ vars.input.params.expected_sha256 }}. The copy is kept in the quarantine folder for an analyst; no link was created."
+    next: End
+
+  - name: Log Upload Failed
+    type: create_record
+    module: alerts
+    fields:
+      name: "SharePoint quarantine upload failed: {{ vars.input.params.file_name }}"
+      description: "The attachment could not be uploaded to {{ vars.input.params.folder_path }}. Nothing was deleted or shared."
     next: End
 
   - name: End

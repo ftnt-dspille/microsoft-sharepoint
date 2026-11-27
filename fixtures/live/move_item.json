@@ -1,0 +1,16 @@
+{
+  "id": "01UNKQDSFAP4PARBUXJVC3POE7AY2QE2EC",
+  "name": "uploaded-by-soar.csv",
+  "path": "SOC Lab Seed/Capture Folder/uploaded-by-soar.csv",
+  "webUrl": "https://contoso.sharepoint.com/sites/lab-site/_layouts/15/Doc.aspx?sourcedoc=%7B081E7FA0-9786-454D-B7B8-9F0635026882%7D&file=uploaded-by-soar.csv&action=default&mobileredirect=true",
+  "size": 76,
+  "isFolder": false,
+  "childCount": null,
+  "mimeType": "application/vnd.ms-excel",
+  "createdDateTime": "2026-11-27T17:48:00Z",
+  "lastModifiedDateTime": "2026-11-27T17:48:00Z",
+  "createdBy": "SharePoint App",
+  "lastModifiedBy": "SharePoint App",
+  "previous_path": "SOC Lab Seed/uploaded-by-soar.csv",
+  "driveId": "b!driveFAKE"
+}

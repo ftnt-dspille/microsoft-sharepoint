@@ -1,23 +1,23 @@
 {
   "site": {
-    "id": "contoso.sharepoint.com,3a07c0e4-a579-4049-a3c3-b960d3da3ce4,3aac2b68-8534-4444-83a2-ac971df1e458",
+    "id": "contoso.sharepoint.com,site-guid,web-guid",
     "name": "Lab Site",
     "displayName": "Lab Site",
     "webUrl": "https://contoso.sharepoint.com/sites/lab-site",
     "description": "M365 trial program lab team",
     "createdDateTime": "2026-11-24T18:32:07.17Z",
-    "lastModifiedDateTime": "2026-11-27T01:49:07Z"
+    "lastModifiedDateTime": "2026-11-27T17:44:40Z"
   },
   "items": [
     {
-      "id": "b830c6c3-b81d-4fbe-82a5-afea76809e2e",
+      "id": "e1ac76d3-3155-55eb-a5fd-8155c2ae6980",
       "name": "Shared Documents",
       "displayName": "Documents",
       "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents",
       "template": "documentLibrary",
       "hidden": false,
       "createdDateTime": "2026-11-21T03:12:49Z",
-      "lastModifiedDateTime": "2026-11-27T01:49:06Z"
+      "lastModifiedDateTime": "2026-11-27T17:38:45Z"
     }
   ],
   "count": 1

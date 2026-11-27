@@ -1,0 +1,5 @@
+{
+  "op": "revoke_permission",
+  "source": "live",
+  "error": "Graph 400 invalidRequest: Failed to delete the permission"
+}

@@ -1,13 +1,13 @@
 {
   "sites": [
     {
-      "group_id": "b69b9273-3574-4175-82d5-418982273aa1",
+      "group_id": "87fe1d73-3747-57ea-be86-e8a7d2d040f7",
       "display_name": "SOAR-noowner fin TEST",
       "created": "2026-11-27T02:26:45Z",
       "visibility": "Private"
     },
     {
-      "group_id": "dabdc774-d621-49cc-bf7a-a66232e38aa2",
+      "group_id": "1f039830-d870-511e-aa81-52d1e41762c9",
       "display_name": "SOAR-compliant fin TEST",
       "created": "2026-11-27T02:26:16Z",
       "visibility": "Private"
