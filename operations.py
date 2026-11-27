@@ -24,7 +24,7 @@ from . import graph
 from .auth import GRAPH_BASE
 from .graph import GraphClient, encode_item_path, encode_path
 
-logger = get_logger('microsoft-sharepoint')
+logger = get_logger('microsoft-sharepoint-v2')
 
 MAX_AUDIT_ITEMS = 1000
 DEFAULT_LIMIT = 200

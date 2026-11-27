@@ -1,7 +1,7 @@
 {
-  "name": "microsoft-sharepoint",
-  "label": "Microsoft SharePoint",
-  "version": "2.3.1",
+  "name": "microsoft-sharepoint-v2",
+  "label": "Microsoft SharePoint v2",
+  "version": "3.0.0",
   "description": "Microsoft SharePoint Online on Microsoft Graph v1.0. Sites, document libraries, folders and files (create, move, copy, version history, chunked upload); list items; any Graph call; download a file as a FortiSOAR attachment and upload one back; search a library; read who can reach a file and revoke or grant access; create sharing links; and audit a folder's sharing exposure for oversharing reviews. Application-only (client credentials): the app needs Sites.ReadWrite.All and Files.ReadWrite.All with admin consent. Replaces the legacy SharePoint ACS flow of 1.0.0.",
   "publisher": "Fortinet",
   "cs_approved": false,

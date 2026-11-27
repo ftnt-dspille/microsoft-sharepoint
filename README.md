@@ -15,7 +15,7 @@ permissions only (client credentials). Replaces the ACS-based 1.0.0 connector.
 | `tools/capture_sharepoint.py` | Creates the lab configuration on a box and re-captures fixtures (`config`, `capture`, `sanitize-check`) |
 | `tests/` | Offline suite: a stateful loopback Graph fake served over real HTTP, plus model and playbook checks |
 | `reference/stock-1.0.0/` | Read-only copy of the stock 1.0.0 source, for diffing |
-| `scripts/package.sh` | Builds `dist/microsoft-sharepoint-<version>.tgz` |
+| `scripts/package.sh` | Builds `dist/microsoft-sharepoint-v2-<version>.tgz` |
 
 ## Use cases (playbooks)
 

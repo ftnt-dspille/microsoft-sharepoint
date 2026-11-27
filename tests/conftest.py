@@ -99,7 +99,7 @@ def ops():
 
 @pytest.fixture
 def connector_info():
-    return {"connector_name": "microsoft-sharepoint", "connector_version": "2.0.0", "config_id": "cfg-1"}
+    return {"connector_name": "microsoft-sharepoint-v2", "connector_version": "3.0.0", "config_id": "cfg-1"}
 
 
 SITE = "https://contoso.sharepoint.com/sites/lab-site"

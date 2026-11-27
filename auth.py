@@ -23,7 +23,7 @@ except ImportError:  # offline tests and local tooling
     def update_connnector_config(*args, **kwargs):
         raise ConnectorError('update_connnector_config is unavailable outside FortiSOAR')
 
-logger = get_logger('microsoft-sharepoint')
+logger = get_logger('microsoft-sharepoint-v2')
 
 LOGIN_HOST = 'https://login.microsoftonline.com'
 GRAPH_BASE = 'https://graph.microsoft.com/v1.0'

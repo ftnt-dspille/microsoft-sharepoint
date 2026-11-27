@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the connector bundle FortiSOAR installs:
-# dist/microsoft-sharepoint-<version>.tgz, unpacking to a single
-# microsoft-sharepoint/ directory.
+# dist/microsoft-sharepoint-v2-<version>.tgz, unpacking to a single
+# microsoft-sharepoint-v2/ directory.
 #
 # Prefers git-tracked files; before the first commit it falls back to the
 # working tree minus tests, packaging furniture and caches.

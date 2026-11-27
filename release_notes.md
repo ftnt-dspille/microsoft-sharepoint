@@ -1,5 +1,10 @@
 # Microsoft SharePoint connector: release notes
 
+## 3.0.0
+
+- Renamed the connector to `microsoft-sharepoint-v2` (label "Microsoft SharePoint v2"). It was `microsoft-sharepoint`. Install `microsoft-sharepoint-v2` alongside `microsoft-sharepoint`: this is a separate connector, not an upgrade in place, and `microsoft-sharepoint` and its configurations are left as they are.
+- Sample playbooks moved to the collection "SOC Use Cases - Microsoft SharePoint v2 connector (lab)", so they do not overwrite the `microsoft-sharepoint` playbooks.
+
 ## 2.3.1
 
 - Create List Item and Update List Item have live success mocks (captured on a scratch list

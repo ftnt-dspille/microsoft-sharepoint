@@ -2,7 +2,7 @@ from connectors.core.connector import Connector, get_logger
 
 from .operations import operations, health_check
 
-logger = get_logger('microsoft-sharepoint')
+logger = get_logger('microsoft-sharepoint-v2')
 
 
 class MicrosoftSharepoint(Connector):

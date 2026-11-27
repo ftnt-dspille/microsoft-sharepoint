@@ -28,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "fixtures" / "live"
-CONNECTOR = "microsoft-sharepoint"
+CONNECTOR = "microsoft-sharepoint-v2"
 CONFIG_NAME = "SharePoint v2 lab (SOAR Lab site)"
 VERSION = "2.3.0"
 FOLDER = "SOC Lab Seed"

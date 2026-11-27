@@ -186,8 +186,9 @@ def _schema(props):
 
 def build():
     info = json.loads((ROOT / "info.json").read_text())
-    info["version"] = "2.3.0"
-    info["label"] = "Microsoft SharePoint"
+    info["version"] = "3.0.0"
+    info["label"] = "Microsoft SharePoint v2"
+    info["name"] = "microsoft-sharepoint-v2"
     info["description"] = (
         "Microsoft SharePoint Online on Microsoft Graph v1.0. Sites, document libraries, folders and files (create, move, copy, version history, chunked upload); list items; any Graph call; "
         "download a file as a FortiSOAR attachment and upload one back; search a library; read who can reach a "

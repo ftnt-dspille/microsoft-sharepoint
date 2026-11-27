@@ -50,17 +50,17 @@ def test_every_connector_step_has_a_mock_and_a_known_operation():
     for name, step in _connector_steps():
         seen += 1
         assert "mock_result" in step, "{0} / {1} has no mock_result".format(name, step["name"])
-        if step["connector"] == "microsoft-graph-mail":
+        if step["connector"] == "microsoft-graph-mail-v2":
             assert step["operation"] == "send_email", step["operation"]
             continue
-        assert step["connector"] == "microsoft-sharepoint", name
+        assert step["connector"] == "microsoft-sharepoint-v2", name
         assert step["operation"] in OPERATION_MODELS, step["operation"]
     assert seen >= 7
 
 
 def test_mock_results_validate_against_the_typed_models():
     for name, step in _connector_steps():
-        if step["connector"] != "microsoft-sharepoint":
+        if step["connector"] != "microsoft-sharepoint-v2":
             continue
         model = OPERATION_MODELS[step["operation"]]
         data = step["mock_result"]["data"]

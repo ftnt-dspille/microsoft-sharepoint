@@ -26,7 +26,7 @@ def test_info_json_and_operations_agree(ops):
     info = json.loads((REPO / "info.json").read_text())
     declared = {o["operation"] for o in info["operations"]}
     assert declared == set(ops.operations), "info.json and operations.py disagree"
-    assert info["version"] == "2.3.1"
+    assert info["version"] == "3.0.0"
 
 
 def test_every_operation_has_a_typed_output_model():

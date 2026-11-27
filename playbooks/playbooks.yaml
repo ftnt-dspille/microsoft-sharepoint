@@ -10,9 +10,9 @@
 # operation's real output shape (tests/test_playbooks.py validates each one
 # against typed/models.py).
 #
-# connectors: microsoft-sharepoint (config: default configuration)
+# connectors: microsoft-sharepoint-v2 (config: default configuration)
 
-collection: SOC Use Cases - Microsoft SharePoint v2 (lab)
+collection: SOC Use Cases - Microsoft SharePoint v2 connector (lab)
 description: >-
   Use-case playbooks for the Microsoft SharePoint connector (2.0.0, Microsoft
   Graph): an oversharing review that revokes anonymous and organisation-wide
@@ -20,7 +20,7 @@ description: >-
   links and quarantines the file (to the recycle bin, restorable).
 visible: true
 tags:
-  - microsoft-sharepoint
+  - microsoft-sharepoint-v2
   - Microsoft
   - use-case
 playbooks:
@@ -53,7 +53,7 @@ playbooks:
 
   - name: Audit Sharing
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: audit_sharing
     config: ''
     params:
@@ -110,7 +110,7 @@ playbooks:
 
   - name: Revoke Exposures
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: revoke_permission
     config: ''
     params:
@@ -182,7 +182,7 @@ playbooks:
 
   - name: Audit Sharing
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: audit_sharing
     config: ''
     params:
@@ -239,7 +239,7 @@ playbooks:
 
   - name: Revoke Exposures
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: revoke_permission
     config: ''
     params:
@@ -314,7 +314,7 @@ playbooks:
 
   - name: Get Metadata
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: get_file_metadata
     config: ''
     params:
@@ -349,7 +349,7 @@ playbooks:
 
   - name: Preserve Evidence
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: read_file_content
     config: ''
     params:
@@ -369,7 +369,7 @@ playbooks:
 
   - name: Snapshot Permissions
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: list_permissions
     config: ''
     params:
@@ -400,7 +400,7 @@ playbooks:
 
   - name: Revoke Links
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: revoke_permission
     config: ''
     params:
@@ -420,7 +420,7 @@ playbooks:
 
   - name: Quarantine File
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: delete_file
     config: ''
     params:
@@ -476,7 +476,7 @@ playbooks:
 
   - name: Take Snapshot
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: sharing_snapshot
     config: ''
     params:
@@ -524,7 +524,7 @@ playbooks:
 
   - name: Diff Snapshot
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: diff_sharing_snapshot
     config: ''
     params:
@@ -579,7 +579,7 @@ playbooks:
 
   - name: Revoke Drift Links
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: revoke_permission
     config: ''
     params:
@@ -598,7 +598,7 @@ playbooks:
 
   - name: Resnapshot After Revoke
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: sharing_snapshot
     config: ''
     params:
@@ -661,7 +661,7 @@ playbooks:
 
   - name: Get Governance
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: get_site_governance
     config: ''
     params:
@@ -693,7 +693,7 @@ playbooks:
 
   - name: Add Owner
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: add_group_owner
     config: ''
     params:
@@ -735,7 +735,7 @@ playbooks:
 
   - name: Set Private
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: set_group_visibility
     config: ''
     params:
@@ -757,7 +757,7 @@ playbooks:
 
   - name: Notify Owner
     type: connector
-    connector: microsoft-graph-mail
+    connector: microsoft-graph-mail-v2
     operation: send_email
     config: ''
     params:
@@ -816,7 +816,7 @@ playbooks:
 
   - name: List Recent Sites
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: list_recent_sites
     config: ''
     params:
@@ -910,7 +910,7 @@ playbooks:
 
   - name: Upload To Quarantine
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: upload_file
     config: ''
     params:
@@ -942,7 +942,7 @@ playbooks:
 
   - name: Read Back
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: read_file_content
     config: ''
     params:
@@ -970,7 +970,7 @@ playbooks:
 
   - name: Create Link
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: create_sharing_link
     config: ''
     params:
@@ -995,7 +995,7 @@ playbooks:
 
   - name: Revoke Link
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: revoke_permission
     config: ''
     params:
@@ -1011,7 +1011,7 @@ playbooks:
 
   - name: Delete Copy
     type: connector
-    connector: microsoft-sharepoint
+    connector: microsoft-sharepoint-v2
     operation: delete_file
     config: ''
     params:

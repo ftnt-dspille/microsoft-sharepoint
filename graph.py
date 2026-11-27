@@ -16,7 +16,7 @@ from connectors.core.connector import ConnectorError, get_logger
 
 from . import auth
 
-logger = get_logger('microsoft-sharepoint')
+logger = get_logger('microsoft-sharepoint-v2')
 
 MAX_PAGES = 200
 MAX_RETRIES = 3
