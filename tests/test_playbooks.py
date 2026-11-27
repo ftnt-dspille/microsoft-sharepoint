@@ -34,6 +34,14 @@ def test_there_are_two_use_case_playbooks_with_inputs():
         assert start["type"] == "start" and start["module"] and start["inputVariables"]
 
 
+def test_notify_step_is_a_plain_send_email_on_the_findings_branch():
+    pb = _playbooks()[0]
+    steps = {s["name"]: s for s in pb["steps"]}
+    assert steps["Notify Owners"]["type"] == "send_email"
+    assert steps["Log Revocations"]["next"] == "Notify Owners"
+    assert steps["Notify Owners"]["next"] == "End"
+
+
 def test_every_connector_step_has_a_mock_and_a_known_operation():
     seen = 0
     for name, step in _connector_steps():

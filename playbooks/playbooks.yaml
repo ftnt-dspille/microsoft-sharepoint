@@ -38,6 +38,7 @@ playbooks:
   parameters:
     site_url: string
     folder_path: string
+    notify_to: string
   steps:
   - name: Start
     type: start
@@ -47,6 +48,7 @@ playbooks:
     inputVariables:
       - {name: site_url}
       - {name: folder_path}
+      - {name: notify_to}
     next: Audit Sharing
 
   - name: Audit Sharing
@@ -132,6 +134,17 @@ playbooks:
     fields:
       name: "SharePoint oversharing review: {{ vars.input.params.folder_path }}"
       description: "Audited {{ vars.steps.Audit_Sharing.data.audited_count }} files under {{ vars.input.params.folder_path }}; {{ vars.steps.Audit_Sharing.data.findings_count }} exposed; anonymous and organisation links revoked for those files."
+    next: Notify Owners
+
+  # Notify-owner half. A plain send_email step (not graph-mail): the recipient is the
+  # caller's notify_to, because the owner of a shared file is not always the
+  # address Graph reports. Sends only on the findings branch.
+  - name: Notify Owners
+    type: send_email
+    to:
+      - "{{ vars.input.params.notify_to }}"
+    subject: "Sharing links revoked in {{ vars.input.params.folder_path }}"
+    body: "The SharePoint oversharing review revoked anonymous and organisation links on: {{ vars.steps.Audit_Sharing.data.findings | map(attribute='path') | join(', ') }}. Files stay in place; re-share with a named audience if access is still needed."
     next: End
 
   - name: Log Clean Result

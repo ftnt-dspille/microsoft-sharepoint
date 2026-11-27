@@ -33,10 +33,11 @@
           "remoteExecutableFlag": 0,
           "parameters": [
             "site_url",
-            "folder_path"
+            "folder_path",
+            "notify_to"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795742020,
+          "lastModifyDate": 1795742870,
           "collection": "/api/3/workflow_collections/cddcd98c-d03d-5354-abfc-6c9ba443b9d8",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/679b86e7-8507-5ccf-8607-1a8a8eee59f4",
@@ -52,6 +53,9 @@
                   },
                   {
                     "name": "folder_path"
+                  },
+                  {
+                    "name": "notify_to"
                   }
                 ],
                 "title": "SharePoint - Oversharing review",
@@ -63,7 +67,8 @@
                   "input": {
                     "params": {
                       "site_url": "{{vars.request.data[\"site_url\"]}}",
-                      "folder_path": "{{vars.request.data[\"folder_path\"]}}"
+                      "folder_path": "{{vars.request.data[\"folder_path\"]}}",
+                      "notify_to": "{{vars.request.data[\"notify_to\"]}}"
                     },
                     "records": "{{vars.input.records}}"
                   }
@@ -201,6 +206,34 @@
             },
             {
               "@type": "WorkflowStep",
+              "name": "Notify Owners",
+              "description": null,
+              "arguments": {
+                "connector": "smtp",
+                "operation": "send_email",
+                "params": {
+                  "to": [
+                    "{{ vars.input.params.notify_to }}"
+                  ],
+                  "subject": "Sharing links revoked in {{ vars.input.params.folder_path }}",
+                  "body": "The SharePoint oversharing review revoked anonymous and organisation links on: {{ vars.steps.Audit_Sharing.data.findings | map(attribute='path') | join(', ') }}. Files stay in place; re-share with a named audience if access is still needed."
+                },
+                "version": "2.6.0",
+                "name": "SMTP",
+                "operationTitle": "Send Email",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": "88c3d39c-2fa9-4731-b00d-29815008f17c"
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/4c0019b2-055c-44d0-968c-678a0c2d762e",
+              "group": null,
+              "uuid": "a1ab555f-5852-5b53-aab4-d9a0831145d4"
+            },
+            {
+              "@type": "WorkflowStep",
               "name": "Log Clean Result",
               "description": null,
               "arguments": {
@@ -233,7 +266,7 @@
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "770",
+              "top": "900",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -293,13 +326,23 @@
             },
             {
               "@type": "WorkflowRoute",
-              "name": "Log Revocations -> End",
-              "targetStep": "/api/3/workflow_steps/02573e79-24bf-5073-b77f-470875d4df9c",
+              "name": "Log Revocations -> Notify Owners",
+              "targetStep": "/api/3/workflow_steps/a1ab555f-5852-5b53-aab4-d9a0831145d4",
               "sourceStep": "/api/3/workflow_steps/e678ee63-0a4b-53bc-a036-fc8573acc44b",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "835cf9e8-5a53-577b-b902-a18aa3e643cf"
+              "uuid": "0d4ccd9a-c097-5961-a8dd-96fa59f32c16"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Notify Owners -> End",
+              "targetStep": "/api/3/workflow_steps/02573e79-24bf-5073-b77f-470875d4df9c",
+              "sourceStep": "/api/3/workflow_steps/a1ab555f-5852-5b53-aab4-d9a0831145d4",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "51b6ec0d-ca68-5935-82dd-38cb0e2d885a"
             },
             {
               "@type": "WorkflowRoute",
@@ -336,7 +379,7 @@
             "file_path"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795742020,
+          "lastModifyDate": 1795742870,
           "collection": "/api/3/workflow_collections/cddcd98c-d03d-5354-abfc-6c9ba443b9d8",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/87675027-74fa-516b-8a95-3d520d0b3d16",
