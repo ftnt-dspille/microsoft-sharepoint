@@ -1,0 +1,487 @@
+{
+  "name": "microsoft-sharepoint",
+  "label": "Microsoft Sharepoint",
+  "version": "1.0.0",
+  "description": "Microsoft SharePoint is a collaboration, document management platform and content management system. This connector facilitates automated operations related to lists, files.",
+  "publisher": "Fortinet",
+  "cs_approved": true,
+  "cs_compatible": true,
+  "category": "Content Management",
+  "icon_small_name": "small.png",
+  "icon_large_name": "large.png",
+  "help_online": "https://docs.fortinet.com/document/fortisoar/1.0.0/microsoft-sharepoint/345/microsoft-sharepoint-v1-0-0",
+  "configuration": {
+    "fields": [
+      {
+        "title": "Sharepoint Site URL",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "type": "text",
+        "name": "site",
+        "value": "",
+        "placeholder": "https://[tenant].sharepoint.com/sites/siteName",
+        "description": "Specify the URL of the Sharepoint Site to which you will connect and perform the automated operations."
+      },
+      {
+        "title": "Client ID",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "type": "text",
+        "name": "client_id",
+        "value": "",
+        "tooltip": "Client ID used to access the Sharepoint APIs and perform automated operations.",
+        "description": "Specify the Client ID used to access the Sharepoint APIs and perform automated operations. For more information, the Creating a site-specific SharePoint REST API to work with or without Azure or Microsoft Graph. section. "
+      },
+      {
+        "title": "Client Secret",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "type": "password",
+        "name": "client_secret",
+        "tooltip": "Client Secret used to access the Sharepoint APIs and perform the automated operations.",
+        "description": "Specify the Client Secret used to access the Sharepoint APIs and perform the automated operations.  For more information, the Creating a site-specific SharePoint REST API to work with or without Azure or Microsoft Graph. section."
+      },
+      {
+        "title": "Tenant ID",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "type": "text",
+        "name": "tenant_id",
+        "value": "",
+        "tooltip": "Specify the ID of the tenant that you have been provided for your Sharepoint.",
+        "description": "ID of the tenant that you have been provided for your Sharepoint."
+      },
+      {
+        "title": "Verify SSL",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "type": "checkbox",
+        "name": "verify_ssl",
+        "value": true,
+        "description": "Specifies whether the SSL certificate for the server is to be verified or not. By default, this option is set as True."
+      }
+    ]
+  },
+  "operations": [
+    {
+      "operation": "get_list",
+      "title": "Get Lists",
+      "description": "Retrieves all lists or specific lists based on the list title you have specified from a SharePoint site.",
+      "category": "investigation",
+      "annotation": "get_list",
+      "enabled": true,
+      "output_schema": {
+        "value": [
+          {
+            "AllowContentTypes": "",
+            "BaseTemplate": "",
+            "BaseType": "",
+            "ContentTypesEnabled": "",
+            "CrawlNonDefaultViews": "",
+            "Created": "",
+            "CurrentChangeToken": {
+              "StringValue": ""
+            },
+            "DefaultContentApprovalWorkflowId": "",
+            "DefaultItemOpenUseListSetting": "",
+            "Description": "",
+            "Direction": "",
+            "DisableCommenting": "",
+            "DisableGridEditing": "",
+            "DocumentTemplateUrl": "",
+            "DraftVersionVisibility": "",
+            "EnableAttachments": "",
+            "EnableFolderCreation": "",
+            "EnableMinorVersions": "",
+            "EnableModeration": "",
+            "EnableRequestSignOff": "",
+            "EnableVersioning": "",
+            "EntityTypeName": "",
+            "ExemptFromBlockDownloadOfNonViewableFiles": "",
+            "FileSavePostProcessingEnabled": "",
+            "ForceCheckout": "",
+            "HasExternalDataSource": "",
+            "Hidden": "",
+            "Id": "",
+            "ImagePath": {
+              "DecodedUrl": ""
+            },
+            "ImageUrl": "",
+            "DefaultSensitivityLabelForLibrary": "",
+            "IrmEnabled": "",
+            "IrmExpire": "",
+            "IrmReject": "",
+            "IsApplicationList": "",
+            "IsCatalog": "",
+            "IsPrivate": "",
+            "ItemCount": "",
+            "LastItemDeletedDate": "",
+            "LastItemModifiedDate": "",
+            "LastItemUserModifiedDate": "",
+            "ListExperienceOptions": "",
+            "ListItemEntityTypeFullName": "",
+            "MajorVersionLimit": "",
+            "MajorWithMinorVersionsLimit": "",
+            "MultipleDataList": false,
+            "NoCrawl": true,
+            "ParentWebPath": {
+              "DecodedUrl": ""
+            },
+            "ParentWebUrl": "",
+            "ParserDisabled": "",
+            "ServerTemplateCanCreateFolders": "",
+            "TemplateFeatureId": "",
+            "Title": ""
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "title": "List Title",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "list_title",
+          "value": "",
+          "tooltip": "Title of the list to retrieve",
+          "description": "Specify the title of the list to retrieve the specific list from a Sharepoint site."
+        }
+      ]
+    },
+    {
+      "operation": "upload_file",
+      "title": "Upload File",
+      "description": "Uploads a specific file to a Sharepoint site based on the folder path and file IRI you have specified.",
+      "category": "investigation",
+      "annotation": "upload_file",
+      "enabled": true,
+      "output_schema": {
+        "result": ""
+      },
+      "parameters": [
+        {
+          "title": "Attachment/File IRI",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "attachment_id",
+          "value": "",
+          "placeholder": "e.g /api/3/attachments/31e05bcc-f4b3-4dac-b1f8-3c5aa81d04d2",
+          "tooltip": "IRI of the file that you want to upload to Sharepoint.",
+          "description": "Specify the IRI of the file or attachment that you want to upload to the Sharepoint site. for example, /api/3/attachments/31e05bcc-f4b3-4dac-b1f8-3c5aa81d04d2 or /api/3/files/99f68471-548e-4d57-b703-e595231cc8c8"
+        },
+        {
+          "title": "Folder Path",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "folder_url",
+          "tooltip": "Folder path on site",
+          "placeholder": "e.g. /sites/site_name/Shared Documents/folder_name",
+          "value": "",
+          "description": "Specify the path of the folder on the Sharepoint site to which you want to upload the specified file."
+        }
+      ]
+    },
+    {
+      "operation": "get_folder_file_list",
+      "title": "Get Folders or File Lists",
+      "description": "Retrieves a list of folders and files from the specified folder on the Sharepoint site based on the folder path you have specified. \nNote: This operation retrieves files or folders three levels deep.",
+      "category": "investigation",
+      "annotation": "get_folder_file_list",
+      "enabled": true,
+      "output_schema": {
+        "Name": "",
+        "Files": [
+          {
+            "ETag": "",
+            "Name": "",
+            "Level": "",
+            "Title": "",
+            "Exists": "",
+            "Length": "",
+            "UniqueId": "",
+            "UIVersion": "",
+            "ContentTag": "",
+            "IrmEnabled": "",
+            "LinkingUri": "",
+            "LinkingUrl": "",
+            "TimeCreated": "",
+            "CheckOutType": "",
+            "MajorVersion": "",
+            "MinorVersion": "",
+            "CheckInComment": "",
+            "UIVersionLabel": "",
+            "TimeLastModified": "",
+            "ServerRelativeUrl": "",
+            "CustomizedPageStatus": ""
+          }
+        ],
+        "Exists": "",
+        "ProgID": "",
+        "Folders": [
+          {
+            "Name": "",
+            "Files": [
+              {
+                "ETag": "",
+                "Name": "",
+                "Level": "",
+                "Title": "",
+                "Exists": "",
+                "Length": "",
+                "UniqueId": "",
+                "UIVersion": "",
+                "ContentTag": "",
+                "IrmEnabled": "",
+                "LinkingUri": "",
+                "LinkingUrl": "",
+                "TimeCreated": "",
+                "CheckOutType": "",
+                "MajorVersion": "",
+                "MinorVersion": "",
+                "CheckInComment": "",
+                "UIVersionLabel": "",
+                "TimeLastModified": "",
+                "ServerRelativeUrl": "",
+                "CustomizedPageStatus": ""
+              }
+            ],
+            "Exists": "",
+            "ProgID": "",
+            "Folders": [],
+            "UniqueId": "",
+            "ItemCount": "",
+            "TimeCreated": "",
+            "WelcomePage": "",
+            "IsWOPIEnabled": "]",
+            "TimeLastModified": "",
+            "ServerRelativeUrl": ""
+          }
+        ],
+        "UniqueId": "",
+        "ItemCount": "",
+        "TimeCreated": "",
+        "WelcomePage": "",
+        "IsWOPIEnabled": "",
+        "TimeLastModified": "",
+        "ServerRelativeUrl": ""
+      },
+      "parameters": [
+        {
+          "title": "Folder Path",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "folder_url",
+          "value": "",
+          "placeholder": "e.g. /sites/site_name/Shared Documents/folder_name",
+          "description": "Specify the path of the folder on the Sharepoint site from which you want to retrieve folders and files."
+        }
+      ]
+    },
+    {
+      "operation": "read_file_content",
+      "title": "Download File",
+      "description": "Retrieves a file from a SharePoint site based on the file name and folder path you have specified. The retrieved file is then added as a FortiSOAR attachment.",
+      "category": "investigation",
+      "annotation": "get_file",
+      "enabled": true,
+      "output_schema": {
+        "id": "",
+        "@id": "",
+        "file": {
+          "id": "",
+          "@id": "",
+          "size": "",
+          "uuid": "",
+          "@type": "",
+          "assignee": "",
+          "filename": "",
+          "metadata": [],
+          "mimeType": "",
+          "thumbnail": "",
+          "uploadDate": ""
+        },
+        "name": "",
+        "type": "",
+        "uuid": "",
+        "@type": "",
+        "tasks": [],
+        "alerts": [],
+        "assets": [],
+        "owners": [],
+        "people": [],
+        "@context": "",
+        "assignee": "",
+        "comments": [],
+        "warrooms": [],
+        "incidents": [],
+        "createDate": "",
+        "createUser": {
+          "id": "",
+          "@id": "",
+          "name": "",
+          "uuid": "",
+          "@type": "",
+          "avatar": "",
+          "userId": "",
+          "userType": "",
+          "createDate": "",
+          "createUser": "",
+          "modifyDate": "",
+          "modifyUser": ""
+        },
+        "indicators": [],
+        "modifyDate": "",
+        "modifyUser": {
+          "id": "",
+          "@id": "",
+          "name": "",
+          "uuid": "",
+          "@type": "",
+          "avatar": "",
+          "userId": "",
+          "userType": "",
+          "createDate": "",
+          "createUser": "",
+          "modifyDate": "",
+          "modifyUser": ""
+        },
+        "recordTags": [],
+        "userOwners": [],
+        "workspaces": [],
+        "description": ""
+      },
+      "parameters": [
+        {
+          "title": "File Name",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "file_name",
+          "value": "",
+          "placeholder": "e.g.Demo.txt",
+          "description": "Specify the name of the file that you want to download from the Sharepoint site."
+        },
+        {
+          "title": "Folder Path",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "folder_url",
+          "tooltip": "Folder path on site",
+          "placeholder": "e.g. /sites/site_name/Shared Documents/folder_name",
+          "value": "",
+          "description": "Specify the path of the folder on the Sharepoint site from which you want to download the specified file."
+        }
+      ]
+    },
+    {
+      "operation": "edit_file",
+      "title": "Update File Content",
+      "description": "Updates the specified file content on the SharePoint site based on the file name, file contents, folder path, and other input parameters you have specified. \nNote: This action supports only the .txt file format, and also overwrites the file content (if any exists on the Sharepoint site).",
+      "category": "investigation",
+      "annotation": "edit_file",
+      "enabled": true,
+      "output_schema": {
+        "result": ""
+      },
+      "parameters": [
+        {
+          "title": "File Name",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "file_name",
+          "value": "",
+          "tooltip": "Only the .txt file format is supported, and also overwrites the file content.",
+          "placeholder": "e.g.Demo.txt",
+          "description": "Specify the name of the file on the Sharepoint site whose contents you want to update."
+        },
+        {
+          "title": "Folder Path",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "folder_url",
+          "tooltip": "Folder path on site",
+          "placeholder": "e.g. /sites/site_name/Shared Documents/folder_name",
+          "value": "",
+          "description": "Specify the path of the folder on the Sharepoint site that contains the file whose contents you want to update."
+        },
+        {
+          "title": "File Content",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "textarea",
+          "name": "file_content",
+          "tooltip": "File content to be updated in file.",
+          "value": "",
+          "description": "Specify the content that you want to update in the specified file on the Sharepoint site."
+        },
+        {
+          "title": "Check in Comment",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "comment",
+          "tooltip": "Specify the file check in comment.",
+          "description": "Specify the check-in comment to be added when the file contents are updated."
+        }
+      ]
+    },
+    {
+      "operation": "delete_file",
+      "title": "Delete File",
+      "description": "Removes the specified file from a SharePoint Site based on the file name and folder path you have specified.",
+      "category": "investigation",
+      "annotation": "delete_file",
+      "enabled": true,
+      "output_schema": {
+        "result": ""
+      },
+      "parameters": [
+        {
+          "title": "File Name",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "file_name",
+          "value": "",
+          "tooltip": "File name to remove",
+          "placeholder": "e.g.Demo.txt",
+          "description": "Specify the name of the file that you want to remove from the Sharepoint site."
+        },
+        {
+          "title": "Folder Path",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "name": "folder_url",
+          "tooltip": "Folder path on site",
+          "placeholder": "e.g. /sites/site_name/Shared Documents/folder_name",
+          "value": "",
+          "type": "text",
+          "description": "Specify the path of the folder on the Sharepoint site that contains the file you want to remove from the Sharepoint site."
+        }
+      ]
+    }
+  ]
+}

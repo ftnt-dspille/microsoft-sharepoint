@@ -1,0 +1,187 @@
+"""Pydantic models for every operation's output.
+
+Used by tests (fixtures captured from the live tenant must validate) and by
+playbook mock_result checks. The connector itself returns plain dicts; these
+models are the contract, and extra keys are allowed so a Graph field added
+later does not break a playbook.
+"""
+from __future__ import annotations
+
+from typing import Any, Optional
+
+from pydantic import BaseModel, ConfigDict
+
+
+class _Out(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+
+class Site(_Out):
+    id: Optional[str] = None
+    name: Optional[str] = None
+    displayName: Optional[str] = None
+    webUrl: Optional[str] = None
+    description: Optional[str] = None
+    createdDateTime: Optional[str] = None
+    lastModifiedDateTime: Optional[str] = None
+
+
+class Health(_Out):
+    status: str
+    tenant_site: Optional[str] = None
+    site_id: Optional[str] = None
+
+
+class SharePointList(_Out):
+    id: Optional[str] = None
+    name: Optional[str] = None
+    displayName: Optional[str] = None
+    webUrl: Optional[str] = None
+    template: Optional[str] = None
+    hidden: Optional[bool] = None
+    createdDateTime: Optional[str] = None
+    lastModifiedDateTime: Optional[str] = None
+
+
+class GetListsOutput(_Out):
+    site: Site
+    items: list[SharePointList]
+    count: int
+
+
+class DriveItem(_Out):
+    id: Optional[str] = None
+    name: str = ""
+    path: str = ""
+    webUrl: Optional[str] = None
+    size: Optional[int] = None
+    isFolder: bool = False
+    childCount: Optional[int] = None
+    mimeType: Optional[str] = None
+    createdDateTime: Optional[str] = None
+    lastModifiedDateTime: Optional[str] = None
+    createdBy: Optional[str] = None
+    lastModifiedBy: Optional[str] = None
+
+
+class FolderListing(_Out):
+    drive_id: str
+    folder_path: str
+    items: list[DriveItem]
+    count: int
+
+
+class SearchOutput(_Out):
+    drive_id: str
+    query: str
+    items: list[DriveItem]
+    count: int
+
+
+class FileMetadata(DriveItem):
+    driveId: str
+
+
+class Attachment(_Out):
+    id: Optional[Any] = None
+    name: Optional[str] = None
+    model_config = ConfigDict(extra="allow", populate_by_name=True)
+
+
+class ReadFileOutput(_Out):
+    file_path: str
+    name: Optional[str] = None
+    size: int
+    attachment: Attachment
+
+
+class UploadOutput(DriveItem):
+    bytes: int
+
+
+class DeleteOutput(_Out):
+    deleted: bool
+    file_path: str
+    driveId: str
+    note: str
+
+
+class Grantee(_Out):
+    kind: str
+    displayName: Optional[str] = None
+    email: Optional[str] = None
+    id: Optional[str] = None
+
+
+class Permission(_Out):
+    id: Optional[str] = None
+    roles: list[str] = []
+    linkType: Optional[str] = None
+    linkScope: Optional[str] = None
+    webUrl: Optional[str] = None
+    inherited: bool = False
+    grantees: list[Grantee] = []
+    exposure: str
+    externalGrantee: bool = False
+    expirationDateTime: Optional[str] = None
+
+
+class PermissionsOutput(_Out):
+    file_path: str
+    items: list[Permission]
+    count: int
+    exposed: bool
+
+
+class SharingLinkOutput(Permission):
+    file_path: str
+
+
+class RevokeOutput(_Out):
+    revoked: bool
+    file_path: str
+    permission_id: str
+
+
+class InviteOutput(_Out):
+    file_path: str
+    email: str
+    items: list[Permission]
+    count: int
+
+
+class AuditedFile(DriveItem):
+    permissions: list[Permission]
+
+
+class AuditFinding(AuditedFile):
+    exposures: list[Permission]
+
+
+class AuditOutput(_Out):
+    folder_path: str
+    drive_id: str
+    audited_count: int
+    findings_count: int
+    truncated: bool
+    folders_pending: int
+    items: list[AuditedFile]
+    findings: list[AuditFinding]
+
+
+OPERATION_MODELS: dict[str, type[BaseModel]] = {
+    "health_check": Health,
+    "get_site": Site,
+    "get_lists": GetListsOutput,
+    "list_folder": FolderListing,
+    "search_files": SearchOutput,
+    "get_file_metadata": FileMetadata,
+    "read_file_content": ReadFileOutput,
+    "upload_file": UploadOutput,
+    "delete_file": DeleteOutput,
+    "list_permissions": PermissionsOutput,
+    "create_sharing_link": SharingLinkOutput,
+    "revoke_permission": RevokeOutput,
+    "invite_user": InviteOutput,
+    "audit_sharing": AuditOutput,
+}

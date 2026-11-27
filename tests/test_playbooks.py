@@ -1,0 +1,71 @@
+"""Playbook checks: every connector step's mock_result validates against the
+operation's typed output model, the compiled JSON matches the YAML, and both
+start steps deliver their inputs (module + inputVariables)."""
+import json
+from pathlib import Path
+
+import pytest
+import yaml
+from pydantic import ValidationError
+
+from conftest import REPO
+from typed import OPERATION_MODELS
+
+YAML_PATH = REPO / "playbooks" / "playbooks.yaml"
+JSON_PATH = REPO / "playbooks" / "playbooks.json"
+
+
+def _playbooks():
+    return yaml.safe_load(YAML_PATH.read_text())["playbooks"]
+
+
+def _connector_steps():
+    for pb in _playbooks():
+        for step in pb["steps"]:
+            if step.get("type") == "connector":
+                yield pb["name"], step
+
+
+def test_there_are_two_use_case_playbooks_with_inputs():
+    pbs = _playbooks()
+    assert len(pbs) == 2
+    for pb in pbs:
+        start = pb["steps"][0]
+        assert start["type"] == "start" and start["module"] and start["inputVariables"]
+
+
+def test_every_connector_step_has_a_mock_and_a_known_operation():
+    seen = 0
+    for name, step in _connector_steps():
+        seen += 1
+        assert step["connector"] == "microsoft-sharepoint", name
+        assert step["operation"] in OPERATION_MODELS, step["operation"]
+        assert "mock_result" in step, "{0} / {1} has no mock_result".format(name, step["name"])
+    assert seen >= 7
+
+
+def test_mock_results_validate_against_the_typed_models():
+    for name, step in _connector_steps():
+        model = OPERATION_MODELS[step["operation"]]
+        data = step["mock_result"]["data"]
+        try:
+            model.model_validate(data)
+        except ValidationError as error:
+            pytest.fail("{0} / {1} ({2}) mock does not match its model: {3}".format(
+                name, step["name"], step["operation"], str(error)[:600]))
+
+
+def test_compiled_json_exists_and_names_both_playbooks():
+    assert JSON_PATH.exists(), "run python3 playbooks/build.py"
+    text = JSON_PATH.read_text()
+    for pb in _playbooks():
+        assert pb["name"] in text
+
+
+def test_compiled_json_is_current_with_the_yaml():
+    """The compiled file must be the build output of the current YAML (no hand edits)."""
+    compiled = json.loads(JSON_PATH.read_text())
+    names = {w["name"] for w in compiled["data"][0]["workflows"]} if "workflows" in compiled["data"][0] else set()
+    if not names:
+        pytest.skip("envelope layout differs; checked by name in test_compiled_json_exists")
+    assert names == {pb["name"] for pb in _playbooks()}

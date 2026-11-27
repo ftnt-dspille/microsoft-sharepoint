@@ -1,0 +1,729 @@
+{
+  "type": "workflow_collections",
+  "macros": [],
+  "exported_tags": [
+    "Microsoft",
+    "microsoft-sharepoint",
+    "use-case"
+  ],
+  "data": [
+    {
+      "@type": "WorkflowCollection",
+      "name": "SOC Use Cases - Microsoft SharePoint v2 (lab)",
+      "description": "Use-case playbooks for the Microsoft SharePoint connector (2.0.0, Microsoft Graph): an oversharing review that revokes anonymous and organisation-wide links, and a malicious-document response that preserves evidence, revokes links and quarantines the file (to the recycle bin, restorable).",
+      "visible": true,
+      "image": null,
+      "uuid": "cddcd98c-d03d-5354-abfc-6c9ba443b9d8",
+      "recordTags": [
+        "microsoft-sharepoint",
+        "Microsoft",
+        "use-case"
+      ],
+      "workflows": [
+        {
+          "@type": "Workflow",
+          "name": "SharePoint - Oversharing review and revoke",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Audit every file under a folder for sharing exposure (anonymous links, organisation-wide links, guest grantees). For each file with an anonymous or organisation link, revoke that link. Guest grants are reported, not removed, so the owner can decide. Logs one alert record with the result.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "site_url",
+            "folder_path"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1795742020,
+          "collection": "/api/3/workflow_collections/cddcd98c-d03d-5354-abfc-6c9ba443b9d8",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/679b86e7-8507-5ccf-8607-1a8a8eee59f4",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "site_url"
+                  },
+                  {
+                    "name": "folder_path"
+                  }
+                ],
+                "title": "SharePoint - Oversharing review",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "1403d14d-afcc-5cdd-9422-865e9c24a38d",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "site_url": "{{vars.request.data[\"site_url\"]}}",
+                      "folder_path": "{{vars.request.data[\"folder_path\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "679b86e7-8507-5ccf-8607-1a8a8eee59f4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Audit Sharing",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sharepoint",
+                "operation": "audit_sharing",
+                "config": "b9cf690f-015d-48ec-9ba2-ca9cf937fe07",
+                "params": {
+                  "site_url": "{{ vars.input.params.site_url }}",
+                  "folder_path": "{{ vars.input.params.folder_path }}",
+                  "recursive": true,
+                  "max_items": 200
+                },
+                "mock_result": "{\n  \"data\": {\n    \"folder_path\": \"SOC Lab Seed\",\n    \"drive_id\": \"b!driveFAKE\",\n    \"audited_count\": 2,\n    \"findings_count\": 1,\n    \"truncated\": false,\n    \"folders_pending\": 0,\n    \"items\": [\n      {\n        \"id\": \"01FAKE000001\",\n        \"name\": \"quarterly-report.txt\",\n        \"path\": \"SOC Lab Seed/quarterly-report.txt\",\n        \"webUrl\": \"https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/quarterly-report.txt\",\n        \"size\": 9,\n        \"isFolder\": false,\n        \"mimeType\": \"text/plain\",\n        \"permissions\": [\n          {\n            \"id\": \"perm-link-1\",\n            \"roles\": [\n              \"read\"\n            ],\n            \"linkType\": \"view\",\n            \"linkScope\": \"organization\",\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"organization_link\",\n            \"externalGrantee\": false\n          }\n        ]\n      },\n      {\n        \"id\": \"01FAKE000002\",\n        \"name\": \"internal-note.txt\",\n        \"path\": \"SOC Lab Seed/internal-note.txt\",\n        \"isFolder\": false,\n        \"permissions\": [\n          {\n            \"id\": \"perm-owner-1\",\n            \"roles\": [\n              \"owner\"\n            ],\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"direct_grant\",\n            \"externalGrantee\": false\n          }\n        ]\n      }\n    ],\n    \"findings\": [\n      {\n        \"id\": \"01FAKE000001\",\n        \"name\": \"quarterly-report.txt\",\n        \"path\": \"SOC Lab Seed/quarterly-report.txt\",\n        \"isFolder\": false,\n        \"permissions\": [\n          {\n            \"id\": \"perm-link-1\",\n            \"roles\": [\n              \"read\"\n            ],\n            \"linkType\": \"view\",\n            \"linkScope\": \"organization\",\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"organization_link\",\n            \"externalGrantee\": false\n          }\n        ],\n        \"exposures\": [\n          {\n            \"id\": \"perm-link-1\",\n            \"roles\": [\n              \"read\"\n            ],\n            \"linkType\": \"view\",\n            \"linkScope\": \"organization\",\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"organization_link\",\n            \"externalGrantee\": false\n          }\n        ]\n      }\n    ]\n  }\n}",
+                "version": "2.0.0",
+                "name": "Microsoft SharePoint",
+                "operationTitle": "Audit Sharing",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "c71c1f54-cadd-56d5-9ab0-4d42e0aa2011"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Any Exposure",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "exposed files found",
+                    "condition": "{{ vars.steps.Audit_Sharing.data.findings_count | int > 0 }}",
+                    "step_iri": "/api/3/workflow_steps/d02a35f2-6723-5944-9867-317902995a4e",
+                    "step_name": "Revoke Exposures"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/e2ce2840-e5e5-50ef-97a0-ec31c04a243b",
+                    "step_name": "Log Clean Result"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "fd299710-2ec2-57f9-ab08-4d0fd6c68cce"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Revoke Exposures",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sharepoint",
+                "operation": "revoke_permission",
+                "config": "b9cf690f-015d-48ec-9ba2-ca9cf937fe07",
+                "params": {
+                  "site_url": "{{ vars.input.params.site_url }}",
+                  "file_path": "{{ vars.item.path }}",
+                  "permission_id": "{{ (vars.item.exposures | selectattr('exposure', 'in', ['anonymous_link', 'organization_link']) | first).id }}"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"revoked\": true,\n    \"file_path\": \"SOC Lab Seed/quarterly-report.txt\",\n    \"permission_id\": \"perm-link-1\"\n  }\n}",
+                "version": "2.0.0",
+                "name": "Microsoft SharePoint",
+                "operationTitle": "Revoke Permission",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "for_each": {
+                  "item": "{{ vars.steps.Audit_Sharing.data.findings }}",
+                  "parallel": false,
+                  "condition": "{{ vars.item.exposures | selectattr('exposure', 'in', ['anonymous_link', 'organization_link']) | list | length > 0 }}"
+                }
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "d02a35f2-6723-5944-9867-317902995a4e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Log Revocations",
+              "description": null,
+              "arguments": {
+                "resource": {
+                  "name": "SharePoint oversharing review: {{ vars.input.params.folder_path }}",
+                  "description": "Audited {{ vars.steps.Audit_Sharing.data.audited_count }} files under {{ vars.input.params.folder_path }}; {{ vars.steps.Audit_Sharing.data.findings_count }} exposed; anonymous and organisation links revoked for those files."
+                },
+                "collection": "/api/3/alerts"
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/2597053c-e718-44b4-8394-4d40fe26d357",
+              "group": null,
+              "uuid": "e678ee63-0a4b-53bc-a036-fc8573acc44b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Log Clean Result",
+              "description": null,
+              "arguments": {
+                "resource": {
+                  "name": "SharePoint oversharing review: {{ vars.input.params.folder_path }} (clean)",
+                  "description": "Audited {{ vars.steps.Audit_Sharing.data.audited_count }} files under {{ vars.input.params.folder_path }}; nothing exposed."
+                },
+                "collection": "/api/3/alerts"
+              },
+              "status": null,
+              "top": "510",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/2597053c-e718-44b4-8394-4d40fe26d357",
+              "group": null,
+              "uuid": "e2ce2840-e5e5-50ef-97a0-ec31c04a243b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "770",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "02573e79-24bf-5073-b77f-470875d4df9c"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Audit Sharing",
+              "targetStep": "/api/3/workflow_steps/c71c1f54-cadd-56d5-9ab0-4d42e0aa2011",
+              "sourceStep": "/api/3/workflow_steps/679b86e7-8507-5ccf-8607-1a8a8eee59f4",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "153d3868-6953-5c62-8b53-7ae00a34a1ce"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Audit Sharing -> Any Exposure",
+              "targetStep": "/api/3/workflow_steps/fd299710-2ec2-57f9-ab08-4d0fd6c68cce",
+              "sourceStep": "/api/3/workflow_steps/c71c1f54-cadd-56d5-9ab0-4d42e0aa2011",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d42062cd-8964-5393-be44-16b5514dd092"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Any Exposure -> Revoke Exposures",
+              "targetStep": "/api/3/workflow_steps/d02a35f2-6723-5944-9867-317902995a4e",
+              "sourceStep": "/api/3/workflow_steps/fd299710-2ec2-57f9-ab08-4d0fd6c68cce",
+              "label": "exposed files found",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3143501b-c52c-5351-b6e2-df184178a1e4"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Any Exposure -> Log Clean Result",
+              "targetStep": "/api/3/workflow_steps/e2ce2840-e5e5-50ef-97a0-ec31c04a243b",
+              "sourceStep": "/api/3/workflow_steps/fd299710-2ec2-57f9-ab08-4d0fd6c68cce",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "95e4f3c1-dd4a-59cd-8616-c2394f6f2465"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Revoke Exposures -> Log Revocations",
+              "targetStep": "/api/3/workflow_steps/e678ee63-0a4b-53bc-a036-fc8573acc44b",
+              "sourceStep": "/api/3/workflow_steps/d02a35f2-6723-5944-9867-317902995a4e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "895be930-a68a-542f-bfed-a8dbb0e6ed88"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Log Revocations -> End",
+              "targetStep": "/api/3/workflow_steps/02573e79-24bf-5073-b77f-470875d4df9c",
+              "sourceStep": "/api/3/workflow_steps/e678ee63-0a4b-53bc-a036-fc8573acc44b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "835cf9e8-5a53-577b-b902-a18aa3e643cf"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Log Clean Result -> End",
+              "targetStep": "/api/3/workflow_steps/02573e79-24bf-5073-b77f-470875d4df9c",
+              "sourceStep": "/api/3/workflow_steps/e2ce2840-e5e5-50ef-97a0-ec31c04a243b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1b12be15-64ff-507c-a784-05af96d6f509"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "457e8810-682d-5fba-8887-97b2f7e79634",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "SharePoint - Malicious document quarantine",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "For a document reported as malicious: confirm it exists, save a copy to FortiSOAR as evidence, snapshot who could reach it, revoke every anonymous or organisation link, then delete it (it goes to the site recycle bin, so a site owner can restore it). Logs one alert record.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "site_url",
+            "file_path"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1795742020,
+          "collection": "/api/3/workflow_collections/cddcd98c-d03d-5354-abfc-6c9ba443b9d8",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/87675027-74fa-516b-8a95-3d520d0b3d16",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "site_url"
+                  },
+                  {
+                    "name": "file_path"
+                  }
+                ],
+                "title": "SharePoint - Quarantine document",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "5a0e6829-cacb-5e62-a225-5dd1f6a9a03a",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "site_url": "{{vars.request.data[\"site_url\"]}}",
+                      "file_path": "{{vars.request.data[\"file_path\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "87675027-74fa-516b-8a95-3d520d0b3d16"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Metadata",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sharepoint",
+                "operation": "get_file_metadata",
+                "config": "b9cf690f-015d-48ec-9ba2-ca9cf937fe07",
+                "params": {
+                  "site_url": "{{ vars.input.params.site_url }}",
+                  "file_path": "{{ vars.input.params.file_path }}"
+                },
+                "ignore_errors": true,
+                "mock_result": "{\n  \"data\": {\n    \"id\": \"01FAKE000003\",\n    \"name\": \"macro-invoice-TEST.txt\",\n    \"path\": \"SOC Lab Seed/macro-invoice-TEST.txt\",\n    \"webUrl\": \"https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/macro-invoice-TEST.txt\",\n    \"size\": 33,\n    \"isFolder\": false,\n    \"mimeType\": \"text/plain\",\n    \"driveId\": \"b!driveFAKE\"\n  }\n}",
+                "version": "2.0.0",
+                "name": "Microsoft SharePoint",
+                "operationTitle": "Get File Metadata",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "07217c32-b81e-5dff-9fb3-f9ca94808461"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Is Present",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "file found",
+                    "condition": "{{ (vars.steps.Get_Metadata.data | default({})).id is defined }}",
+                    "step_iri": "/api/3/workflow_steps/3aded1a1-f9fe-5d9a-b0ff-1c2bd51cead7",
+                    "step_name": "Preserve Evidence"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/244e90a9-55e8-5d69-bdaf-f8cb69e3ca39",
+                    "step_name": "Record Not Found"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "ab64eb35-ef02-5d98-bbfa-b167c6f63807"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Record Not Found",
+              "description": null,
+              "arguments": {
+                "outcome": "not_found"
+              },
+              "status": null,
+              "top": "510",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "244e90a9-55e8-5d69-bdaf-f8cb69e3ca39"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Preserve Evidence",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sharepoint",
+                "operation": "read_file_content",
+                "config": "b9cf690f-015d-48ec-9ba2-ca9cf937fe07",
+                "params": {
+                  "site_url": "{{ vars.input.params.site_url }}",
+                  "file_path": "{{ vars.input.params.file_path }}"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"file_path\": \"SOC Lab Seed/macro-invoice-TEST.txt\",\n    \"name\": \"macro-invoice-TEST.txt\",\n    \"size\": 33,\n    \"attachment\": {\n      \"@id\": \"/api/3/attachments/evidence-1\",\n      \"id\": \"evidence-1\",\n      \"name\": \"macro-invoice-TEST.txt\"\n    }\n  }\n}",
+                "version": "2.0.0",
+                "name": "Microsoft SharePoint",
+                "operationTitle": "Download File",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "3aded1a1-f9fe-5d9a-b0ff-1c2bd51cead7"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Snapshot Permissions",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sharepoint",
+                "operation": "list_permissions",
+                "config": "b9cf690f-015d-48ec-9ba2-ca9cf937fe07",
+                "params": {
+                  "site_url": "{{ vars.input.params.site_url }}",
+                  "file_path": "{{ vars.input.params.file_path }}"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"file_path\": \"SOC Lab Seed/macro-invoice-TEST.txt\",\n    \"count\": 2,\n    \"exposed\": true,\n    \"items\": [\n      {\n        \"id\": \"perm-link-2\",\n        \"roles\": [\n          \"read\"\n        ],\n        \"linkType\": \"view\",\n        \"linkScope\": \"organization\",\n        \"inherited\": false,\n        \"grantees\": [],\n        \"exposure\": \"organization_link\",\n        \"externalGrantee\": false\n      },\n      {\n        \"id\": \"perm-inv-7\",\n        \"roles\": [\n          \"read\"\n        ],\n        \"inherited\": false,\n        \"grantees\": [\n          {\n            \"kind\": \"grantedToIdentitiesV2\",\n            \"displayName\": \"Outside Partner\",\n            \"email\": \"partner@example.test\",\n            \"id\": \"x\"\n          }\n        ],\n        \"exposure\": \"direct_grant\",\n        \"externalGrantee\": true\n      }\n    ]\n  }\n}",
+                "version": "2.0.0",
+                "name": "Microsoft SharePoint",
+                "operationTitle": "List Permissions",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "8b31d07a-d0b5-5a79-81b0-3367cf308d55"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Revoke Links",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sharepoint",
+                "operation": "revoke_permission",
+                "config": "b9cf690f-015d-48ec-9ba2-ca9cf937fe07",
+                "params": {
+                  "site_url": "{{ vars.input.params.site_url }}",
+                  "file_path": "{{ vars.input.params.file_path }}",
+                  "permission_id": "{{ vars.item.id }}"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"revoked\": true,\n    \"file_path\": \"SOC Lab Seed/macro-invoice-TEST.txt\",\n    \"permission_id\": \"perm-link-2\"\n  }\n}",
+                "version": "2.0.0",
+                "name": "Microsoft SharePoint",
+                "operationTitle": "Revoke Permission",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "for_each": {
+                  "item": "{{ vars.steps.Snapshot_Permissions.data['items'] }}",
+                  "parallel": false,
+                  "condition": "{{ vars.item.exposure in ['anonymous_link', 'organization_link'] }}"
+                }
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "36be2874-8f9f-5e5a-a639-1f32b52eaf19"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Quarantine File",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sharepoint",
+                "operation": "delete_file",
+                "config": "b9cf690f-015d-48ec-9ba2-ca9cf937fe07",
+                "params": {
+                  "site_url": "{{ vars.input.params.site_url }}",
+                  "file_path": "{{ vars.input.params.file_path }}"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"deleted\": true,\n    \"file_path\": \"SOC Lab Seed/macro-invoice-TEST.txt\",\n    \"driveId\": \"b!driveFAKE\",\n    \"note\": \"Moved to the site recycle bin; restorable by a site owner.\"\n  }\n}",
+                "version": "2.0.0",
+                "name": "Microsoft SharePoint",
+                "operationTitle": "Delete File",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "900",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "62f048db-6422-5556-91bd-e18d43250cd7"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Log Quarantine",
+              "description": null,
+              "arguments": {
+                "resource": {
+                  "name": "SharePoint quarantine: {{ vars.input.params.file_path }}",
+                  "description": "Evidence copy: {{ vars.steps.Preserve_Evidence.data.attachment.name }}. Permissions before quarantine: {{ vars.steps.Snapshot_Permissions.data.count }}. File moved to the site recycle bin."
+                },
+                "collection": "/api/3/alerts"
+              },
+              "status": null,
+              "top": "1030",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/2597053c-e718-44b4-8394-4d40fe26d357",
+              "group": null,
+              "uuid": "3d25573b-810c-58ee-9831-450e3c050af9"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1160",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "be016c49-ee7d-5f85-b023-8f949830cd1b"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get Metadata",
+              "targetStep": "/api/3/workflow_steps/07217c32-b81e-5dff-9fb3-f9ca94808461",
+              "sourceStep": "/api/3/workflow_steps/87675027-74fa-516b-8a95-3d520d0b3d16",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "4ecaa1cf-4c80-5f32-858f-db9ea892afc6"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Metadata -> Is Present",
+              "targetStep": "/api/3/workflow_steps/ab64eb35-ef02-5d98-bbfa-b167c6f63807",
+              "sourceStep": "/api/3/workflow_steps/07217c32-b81e-5dff-9fb3-f9ca94808461",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "852e8c8d-dc2e-5631-bf43-04742d1f9e33"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Is Present -> Preserve Evidence",
+              "targetStep": "/api/3/workflow_steps/3aded1a1-f9fe-5d9a-b0ff-1c2bd51cead7",
+              "sourceStep": "/api/3/workflow_steps/ab64eb35-ef02-5d98-bbfa-b167c6f63807",
+              "label": "file found",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "63d5747f-9000-57e7-8642-e78c1e96a81e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Is Present -> Record Not Found",
+              "targetStep": "/api/3/workflow_steps/244e90a9-55e8-5d69-bdaf-f8cb69e3ca39",
+              "sourceStep": "/api/3/workflow_steps/ab64eb35-ef02-5d98-bbfa-b167c6f63807",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "5155cde6-6c38-5df3-b0df-13cc9ba990bf"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Record Not Found -> End",
+              "targetStep": "/api/3/workflow_steps/be016c49-ee7d-5f85-b023-8f949830cd1b",
+              "sourceStep": "/api/3/workflow_steps/244e90a9-55e8-5d69-bdaf-f8cb69e3ca39",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a8de3451-fa62-5084-ac38-5f77d6cab71e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Preserve Evidence -> Snapshot Permissions",
+              "targetStep": "/api/3/workflow_steps/8b31d07a-d0b5-5a79-81b0-3367cf308d55",
+              "sourceStep": "/api/3/workflow_steps/3aded1a1-f9fe-5d9a-b0ff-1c2bd51cead7",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6447e0c4-d173-527c-af12-16d592eb2c58"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Snapshot Permissions -> Revoke Links",
+              "targetStep": "/api/3/workflow_steps/36be2874-8f9f-5e5a-a639-1f32b52eaf19",
+              "sourceStep": "/api/3/workflow_steps/8b31d07a-d0b5-5a79-81b0-3367cf308d55",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f3e9cf5a-985d-547a-a33e-cc25335423e3"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Revoke Links -> Quarantine File",
+              "targetStep": "/api/3/workflow_steps/62f048db-6422-5556-91bd-e18d43250cd7",
+              "sourceStep": "/api/3/workflow_steps/36be2874-8f9f-5e5a-a639-1f32b52eaf19",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "138bcf0a-0e2d-5560-a687-710dc65b0536"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Quarantine File -> Log Quarantine",
+              "targetStep": "/api/3/workflow_steps/3d25573b-810c-58ee-9831-450e3c050af9",
+              "sourceStep": "/api/3/workflow_steps/62f048db-6422-5556-91bd-e18d43250cd7",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a291a8f0-f63c-54e1-bc3f-85aa9550cbfa"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Log Quarantine -> End",
+              "targetStep": "/api/3/workflow_steps/be016c49-ee7d-5f85-b023-8f949830cd1b",
+              "sourceStep": "/api/3/workflow_steps/3d25573b-810c-58ee-9831-450e3c050af9",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f2ad7416-a9d7-53ba-9706-a4be7033139e"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "7718439b-f926-5bcc-8dcb-1e15bdbfe9ef",
+          "owners": [],
+          "isPrivate": false
+        }
+      ]
+    }
+  ]
+}

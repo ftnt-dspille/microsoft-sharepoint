@@ -1,0 +1,15 @@
+{
+  "id": "4eb08641-4069-42a6-941f-92f49577b43d",
+  "roles": [
+    "read"
+  ],
+  "linkType": "view",
+  "linkScope": "organization",
+  "webUrl": "https://contoso.sharepoint.com/:t:/s/lab-site/IQA3DSx3bfTBR5abfmTQijN_AfZoTl8EDkqKdaFAw6RfvtY",
+  "inherited": false,
+  "grantees": [],
+  "exposure": "organization_link",
+  "externalGrantee": false,
+  "expirationDateTime": null,
+  "file_path": "SOC Lab Seed/macro-invoice-TEST.txt"
+}

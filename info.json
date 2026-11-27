@@ -1,0 +1,771 @@
+{
+  "name": "microsoft-sharepoint",
+  "label": "Microsoft SharePoint",
+  "version": "2.0.0",
+  "description": "Microsoft SharePoint Online on Microsoft Graph v1.0. Sites, document libraries, folders and files; download a file as a FortiSOAR attachment and upload one back; search a library; read who can reach a file and revoke or grant access; create sharing links; and audit a folder's sharing exposure for oversharing reviews. Application-only (client credentials): the app needs Sites.ReadWrite.All and Files.ReadWrite.All with admin consent. Replaces the legacy SharePoint ACS flow of 1.0.0.",
+  "publisher": "Fortinet",
+  "cs_approved": false,
+  "cs_compatible": true,
+  "category": "Content Management",
+  "icon_small_name": "small.png",
+  "icon_large_name": "large.png",
+  "configuration": {
+    "fields": [
+      {
+        "name": "tenant_id",
+        "title": "Tenant ID",
+        "type": "text",
+        "required": true,
+        "placeholder": "e.g. contoso.onmicrosoft.com",
+        "description": "Microsoft Entra ID tenant (directory) ID or domain."
+      },
+      {
+        "name": "client_id",
+        "title": "Client ID",
+        "type": "text",
+        "required": true,
+        "description": "Application (client) ID of the Entra ID app registration."
+      },
+      {
+        "name": "client_secret",
+        "title": "Client Secret",
+        "type": "password",
+        "required": true,
+        "description": "Client secret of the app registration (Certificates & secrets)."
+      },
+      {
+        "name": "site_url",
+        "title": "Default Site URL",
+        "type": "text",
+        "required": false,
+        "placeholder": "https://contoso.sharepoint.com/sites/soc",
+        "description": "Optional default site. Operations take site_url as a parameter, which overrides this."
+      },
+      {
+        "name": "internal_domains",
+        "title": "Internal Domains",
+        "type": "text",
+        "required": false,
+        "placeholder": "contoso.com,contoso.onmicrosoft.com",
+        "description": "(Optional) Comma-separated domains of your organisation. A grantee outside them is reported as an external grantee. Without this, only guest identities (#EXT#) are external."
+      },
+      {
+        "name": "verify_ssl",
+        "title": "Verify SSL",
+        "type": "checkbox",
+        "required": false,
+        "value": true,
+        "description": "Specifies whether SSL certificates are to be verified."
+      },
+      {
+        "name": "search_region",
+        "title": "Search Region",
+        "type": "text",
+        "required": false,
+        "value": "NAM",
+        "description": "Microsoft Search region for application permissions: NAM, EUR, APC, etc. Default NAM."
+      },
+      {
+        "name": "timeout",
+        "title": "Timeout (seconds)",
+        "type": "integer",
+        "required": false,
+        "value": 60,
+        "description": "Timeout for each Graph request."
+      }
+    ]
+  },
+  "operations": [
+    {
+      "operation": "health_check",
+      "title": "Health Check",
+      "description": "Acquire a Graph token and read the root site.",
+      "enabled": true,
+      "annotation": "health_check",
+      "category": "health_check",
+      "parameters": [],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "description": "string"
+          },
+          "tenant_site": {
+            "description": "string"
+          },
+          "site_id": {
+            "description": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "get_site",
+      "title": "Get Site",
+      "description": "Read one SharePoint site by URL.",
+      "enabled": true,
+      "annotation": "get_site",
+      "category": "get_site",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "string"
+          },
+          "name": {
+            "description": "string"
+          },
+          "displayName": {
+            "description": "string"
+          },
+          "webUrl": {
+            "description": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "get_lists",
+      "title": "Get Lists",
+      "description": "List the lists and libraries of a site.",
+      "enabled": true,
+      "annotation": "get_lists",
+      "category": "get_lists",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "Limit",
+          "type": "integer",
+          "name": "limit",
+          "required": false,
+          "description": "(Optional) Stop after this many items."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "description": "array of lists"
+          },
+          "count": {
+            "description": "integer"
+          }
+        }
+      }
+    },
+    {
+      "operation": "list_folder",
+      "title": "List Folder",
+      "description": "List the children of a folder (or the library root).",
+      "enabled": true,
+      "annotation": "list_folder",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "Document Library",
+          "type": "text",
+          "name": "library",
+          "required": false,
+          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+        },
+        {
+          "title": "Folder Path",
+          "type": "text",
+          "name": "folder_path",
+          "required": false,
+          "description": "(Optional) Folder path inside the library. Default: library root."
+        },
+        {
+          "title": "Limit",
+          "type": "integer",
+          "name": "limit",
+          "required": false,
+          "description": "(Optional) Stop after this many items."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "description": "array of drive items"
+          },
+          "count": {
+            "description": "integer"
+          }
+        }
+      }
+    },
+    {
+      "operation": "search_files",
+      "title": "Search Files",
+      "description": "Search a library by name and content (Graph drive search).",
+      "enabled": true,
+      "annotation": "search_files",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "Document Library",
+          "type": "text",
+          "name": "library",
+          "required": false,
+          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+        },
+        {
+          "title": "Query",
+          "type": "text",
+          "name": "query",
+          "required": true,
+          "description": "Search text. Graph matches file names and content."
+        },
+        {
+          "title": "Limit",
+          "type": "integer",
+          "name": "limit",
+          "required": false,
+          "description": "(Optional) Stop after this many items."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "description": "array of drive items"
+          },
+          "count": {
+            "description": "integer"
+          }
+        }
+      }
+    },
+    {
+      "operation": "get_file_metadata",
+      "title": "Get File Metadata",
+      "description": "Read one file or folder by path.",
+      "enabled": true,
+      "annotation": "get_file_metadata",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "Document Library",
+          "type": "text",
+          "name": "library",
+          "required": false,
+          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+        },
+        {
+          "title": "File Path",
+          "type": "text",
+          "name": "file_path",
+          "required": true,
+          "description": "Path of the file inside the library, for example SOC Lab Seed/report.txt."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "string"
+          },
+          "name": {
+            "description": "string"
+          },
+          "path": {
+            "description": "string"
+          },
+          "webUrl": {
+            "description": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "read_file_content",
+      "title": "Download File",
+      "description": "Download a file and store it as a FortiSOAR attachment.",
+      "enabled": true,
+      "annotation": "read_file_content",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "Document Library",
+          "type": "text",
+          "name": "library",
+          "required": false,
+          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+        },
+        {
+          "title": "File Path",
+          "type": "text",
+          "name": "file_path",
+          "required": true,
+          "description": "Path of the file inside the library, for example SOC Lab Seed/report.txt."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "attachment": {
+            "description": "object"
+          },
+          "size": {
+            "description": "integer"
+          },
+          "name": {
+            "description": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "upload_file",
+      "title": "Upload File",
+      "description": "Upload a FortiSOAR attachment into a library, replacing a file with the same name.",
+      "enabled": true,
+      "annotation": "upload_file",
+      "category": "remediation",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "Document Library",
+          "type": "text",
+          "name": "library",
+          "required": false,
+          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+        },
+        {
+          "title": "Folder Path",
+          "type": "text",
+          "name": "folder_path",
+          "required": false,
+          "description": "(Optional) Folder path inside the library. Default: library root."
+        },
+        {
+          "title": "File Name",
+          "type": "text",
+          "name": "file_name",
+          "required": true,
+          "description": "Name of the file in SharePoint (no slashes)."
+        },
+        {
+          "title": "Attachment",
+          "type": "text",
+          "name": "attachment_id",
+          "required": true,
+          "description": "FortiSOAR attachment id, IRI or file IRI."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "string"
+          },
+          "name": {
+            "description": "string"
+          },
+          "path": {
+            "description": "string"
+          },
+          "bytes": {
+            "description": "integer"
+          }
+        }
+      }
+    },
+    {
+      "operation": "delete_file",
+      "title": "Delete File",
+      "description": "Delete a file (it moves to the site recycle bin).",
+      "enabled": true,
+      "annotation": "delete_file",
+      "category": "remediation",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "Document Library",
+          "type": "text",
+          "name": "library",
+          "required": false,
+          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+        },
+        {
+          "title": "File Path",
+          "type": "text",
+          "name": "file_path",
+          "required": true,
+          "description": "Path of the file inside the library, for example SOC Lab Seed/report.txt."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "description": "boolean"
+          },
+          "file_path": {
+            "description": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "list_permissions",
+      "title": "List Permissions",
+      "description": "List who can reach a file and how (links and grants), with exposure flags.",
+      "enabled": true,
+      "annotation": "list_permissions",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "Document Library",
+          "type": "text",
+          "name": "library",
+          "required": false,
+          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+        },
+        {
+          "title": "File Path",
+          "type": "text",
+          "name": "file_path",
+          "required": true,
+          "description": "Path of the file inside the library, for example SOC Lab Seed/report.txt."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "description": "array of permissions"
+          },
+          "count": {
+            "description": "integer"
+          },
+          "exposed": {
+            "description": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation": "create_sharing_link",
+      "title": "Create Sharing Link",
+      "description": "Create a view or edit link for a file (anonymous, organization or users).",
+      "enabled": true,
+      "annotation": "create_sharing_link",
+      "category": "remediation",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "Document Library",
+          "type": "text",
+          "name": "library",
+          "required": false,
+          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+        },
+        {
+          "title": "File Path",
+          "type": "text",
+          "name": "file_path",
+          "required": true,
+          "description": "Path of the file inside the library, for example SOC Lab Seed/report.txt."
+        },
+        {
+          "title": "Link Type",
+          "type": "select",
+          "name": "link_type",
+          "required": false,
+          "options": [
+            "view",
+            "edit",
+            "embed"
+          ],
+          "description": "Default: view."
+        },
+        {
+          "title": "Scope",
+          "type": "select",
+          "name": "scope",
+          "required": false,
+          "options": [
+            "anonymous",
+            "organization",
+            "users"
+          ],
+          "description": "Default: organization."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "string"
+          },
+          "linkScope": {
+            "description": "string"
+          },
+          "webUrl": {
+            "description": "string"
+          },
+          "exposure": {
+            "description": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "revoke_permission",
+      "title": "Revoke Permission",
+      "description": "Remove one permission (a link or a grant) from a file.",
+      "enabled": true,
+      "annotation": "revoke_permission",
+      "category": "remediation",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "Document Library",
+          "type": "text",
+          "name": "library",
+          "required": false,
+          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+        },
+        {
+          "title": "File Path",
+          "type": "text",
+          "name": "file_path",
+          "required": true,
+          "description": "Path of the file inside the library, for example SOC Lab Seed/report.txt."
+        },
+        {
+          "title": "Permission ID",
+          "type": "text",
+          "name": "permission_id",
+          "required": true,
+          "description": "Permission id from List Permissions or Audit Sharing."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "revoked": {
+            "description": "boolean"
+          },
+          "file_path": {
+            "description": "string"
+          },
+          "permission_id": {
+            "description": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "invite_user",
+      "title": "Grant File Access",
+      "description": "Grant one user read or write access to a file.",
+      "enabled": true,
+      "annotation": "invite_user",
+      "category": "remediation",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "Document Library",
+          "type": "text",
+          "name": "library",
+          "required": false,
+          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+        },
+        {
+          "title": "File Path",
+          "type": "text",
+          "name": "file_path",
+          "required": true,
+          "description": "Path of the file inside the library, for example SOC Lab Seed/report.txt."
+        },
+        {
+          "title": "Email",
+          "type": "text",
+          "name": "email",
+          "required": true,
+          "description": "Guest or member address."
+        },
+        {
+          "title": "Role",
+          "type": "select",
+          "name": "role",
+          "required": false,
+          "options": [
+            "read",
+            "write"
+          ],
+          "description": "Default: read."
+        },
+        {
+          "title": "Send Invitation",
+          "type": "checkbox",
+          "name": "send_invitation",
+          "required": false,
+          "description": "Email the invitation (default off)."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "description": "array of permissions"
+          },
+          "count": {
+            "description": "integer"
+          },
+          "email": {
+            "description": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "audit_sharing",
+      "title": "Audit Sharing",
+      "description": "Walk a folder and report every file's sharing exposure. Findings are files with an anonymous or organisation link, a user link, or any guest grantee.",
+      "enabled": true,
+      "annotation": "audit_sharing",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "Document Library",
+          "type": "text",
+          "name": "library",
+          "required": false,
+          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+        },
+        {
+          "title": "Folder Path",
+          "type": "text",
+          "name": "folder_path",
+          "required": false,
+          "description": "(Optional) Folder path inside the library. Default: library root."
+        },
+        {
+          "title": "Recursive",
+          "type": "checkbox",
+          "name": "recursive",
+          "required": false,
+          "description": "Descend into sub-folders (default on)."
+        },
+        {
+          "title": "Max Files",
+          "type": "integer",
+          "name": "max_items",
+          "required": false,
+          "description": "Audit at most this many files (default 100, max 1000)."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "audited_count": {
+            "description": "integer"
+          },
+          "findings_count": {
+            "description": "integer"
+          },
+          "truncated": {
+            "description": "boolean"
+          },
+          "items": {
+            "description": "array of audited files"
+          },
+          "findings": {
+            "description": "array of exposed files"
+          }
+        }
+      }
+    }
+  ]
+}

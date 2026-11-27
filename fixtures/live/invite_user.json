@@ -1,0 +1,28 @@
+{
+  "file_path": "SOC Lab Seed/macro-invoice-TEST.txt",
+  "email": "user@example.test",
+  "items": [
+    {
+      "id": "aTowIy5mfG1lbWJlcnNoaXB8YWxpY2lhQGNzZWZvcnRpc29hcjE4Ny5vbm1pY3Jvc29mdC5jb20",
+      "roles": [
+        "read"
+      ],
+      "linkType": null,
+      "linkScope": null,
+      "webUrl": null,
+      "inherited": false,
+      "grantees": [
+        {
+          "kind": "grantedToV2",
+          "displayName": "Alicia Archer",
+          "email": "user@example.test",
+          "id": "d3cd8055-c157-47c6-a66e-25440d8eba48"
+        }
+      ],
+      "exposure": "direct_grant",
+      "externalGrantee": false,
+      "expirationDateTime": null
+    }
+  ],
+  "count": 1
+}

@@ -1,0 +1,118 @@
+{
+  "file_path": "SOC Lab Seed/payroll-draft-TEST.txt",
+  "items": [
+    {
+      "id": "U09BUiBMYWIgT3duZXJz",
+      "roles": [
+        "owner"
+      ],
+      "linkType": null,
+      "linkScope": null,
+      "webUrl": null,
+      "inherited": false,
+      "grantees": [
+        {
+          "kind": "grantedTo",
+          "displayName": "Lab Site Owners",
+          "email": null,
+          "id": null
+        }
+      ],
+      "exposure": "direct_grant",
+      "externalGrantee": false,
+      "expirationDateTime": null
+    },
+    {
+      "id": "U09BUiBMYWIgVmlzaXRvcnM",
+      "roles": [
+        "read"
+      ],
+      "linkType": null,
+      "linkScope": null,
+      "webUrl": null,
+      "inherited": false,
+      "grantees": [
+        {
+          "kind": "grantedTo",
+          "displayName": "Lab Site Visitors",
+          "email": null,
+          "id": null
+        }
+      ],
+      "exposure": "direct_grant",
+      "externalGrantee": false,
+      "expirationDateTime": null
+    },
+    {
+      "id": "U09BUiBMYWIgTWVtYmVycw",
+      "roles": [
+        "write"
+      ],
+      "linkType": null,
+      "linkScope": null,
+      "webUrl": null,
+      "inherited": false,
+      "grantees": [
+        {
+          "kind": "grantedTo",
+          "displayName": "Lab Site Members",
+          "email": null,
+          "id": null
+        }
+      ],
+      "exposure": "direct_grant",
+      "externalGrantee": false,
+      "expirationDateTime": null
+    },
+    {
+      "id": "aTowIy5mfG1lbWJlcnNoaXB8YWxpY2lhQGNzZWZvcnRpc29hcjE4Ny5vbm1pY3Jvc29mdC5jb20",
+      "roles": [
+        "read"
+      ],
+      "linkType": null,
+      "linkScope": null,
+      "webUrl": null,
+      "inherited": false,
+      "grantees": [
+        {
+          "kind": "grantedToV2",
+          "displayName": "Alicia Archer",
+          "email": "user@example.test",
+          "id": "d3cd8055-c157-47c6-a66e-25440d8eba48"
+        }
+      ],
+      "exposure": "direct_grant",
+      "externalGrantee": false,
+      "expirationDateTime": null
+    },
+    {
+      "id": "Yzowby5jfGZlZGVyYXRlZGRpcmVjdG9yeWNsYWltcHJvdmlkZXJ8ZTBkZTczNDctNDliMy00ZGIxLWJlNmItMjE0YTVkNDRlOWMwX28",
+      "roles": [
+        "owner"
+      ],
+      "linkType": null,
+      "linkScope": null,
+      "webUrl": null,
+      "inherited": false,
+      "grantees": [
+        {
+          "kind": "grantedToV2",
+          "displayName": "Lab Site Owners",
+          "email": "user@example.test",
+          "id": "6"
+        },
+        {
+          "kind": "grantedTo",
+          "displayName": "Lab Site Owners",
+          "email": "user@example.test",
+          "id": "e0de7347-49b3-4db1-be6b-214a5d44e9c0"
+        }
+      ],
+      "exposure": "direct_grant",
+      "externalGrantee": false,
+      "expirationDateTime": null
+    }
+  ],
+  "count": 5,
+  "exposed": false
+}
