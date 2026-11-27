@@ -15,13 +15,9 @@ from typed import OPERATION_MODELS
 FIX = REPO / "fixtures" / "live"
 OPS = [o["operation"] for o in json.loads((REPO / "info.json").read_text())["operations"]]
 
-# Documented live exceptions for SUCCESS mocks only. The app cannot create SharePoint lists (POST /sites/{id}/lists returns
-# accessDenied with Sites.ReadWrite.All), so the list writes have no live mock. Each entry needs a
-# reason; unblocking is a tenant permission decision (Sites.Manage.All) or a list created by hand.
-BLOCKED_LIVE = {
-    "create_list_item": "needs a writable list; list creation is accessDenied for the app (Sites.ReadWrite.All)",
-    "update_list_item": "needs a writable list; list creation is accessDenied for the app (Sites.ReadWrite.All)",
-}
+# Documented live exceptions for SUCCESS mocks only. Empty since 2.3.1: the list writes were captured live
+# on a scratch list created with Sites.Manage.All. Add an entry only with a documented reason.
+BLOCKED_LIVE = {}
 
 
 def _test_text() -> str:

@@ -1,0 +1,33 @@
+{
+  "id": "1",
+  "list_id": "00000000-0000-0000-0000-000000000001",
+  "webUrl": "https://contoso.sharepoint.example/sites/lab-site/Lists/ScratchList/1_.000",
+  "createdDateTime": "2000-01-01T00:00:00Z",
+  "lastModifiedDateTime": "2000-01-01T00:00:00Z",
+  "fields": {
+    "@odata.etag": "\"00000000-0000-0000-0000-000000000002,1\"",
+    "Title": "FS scratch item",
+    "Status": "New",
+    "Priority": 1.0,
+    "id": "1",
+    "ContentType": "Item",
+    "Modified": "2000-01-01T00:00:00Z",
+    "Created": "2000-01-01T00:00:00Z",
+    "AuthorLookupId": "1073741822",
+    "EditorLookupId": "1073741822",
+    "_UIVersionString": "1.0",
+    "Attachments": false,
+    "Edit": "",
+    "LinkTitleNoMenu": "FS scratch item",
+    "LinkTitle": "FS scratch item",
+    "ItemChildCount": "0",
+    "FolderChildCount": "0",
+    "_ComplianceFlags": "",
+    "_ComplianceTag": "",
+    "_ComplianceTagWrittenTime": "",
+    "_ComplianceTagUserId": "",
+    "AppAuthorLookupId": "1",
+    "AppEditorLookupId": "1"
+  },
+  "list_name": "Scratch list"
+}

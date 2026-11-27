@@ -1,5 +1,10 @@
 # Microsoft SharePoint connector: release notes
 
+## 2.3.1
+
+- Create List Item and Update List Item have live success mocks (captured on a scratch list
+  created with Sites.Manage.All, then removed). Both are off the live exception list.
+
 ## 2.3.0
 
 Nine operations added, and every operation now has a typed output model, a live
