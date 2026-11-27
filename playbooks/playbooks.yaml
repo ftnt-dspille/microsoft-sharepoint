@@ -313,3 +313,194 @@ playbooks:
 
   - name: End
     type: end
+
+# ---------------------------------------------------------------------------
+# UC-3 Permission drift: baseline, diff, analyst gate, remediate
+# ---------------------------------------------------------------------------
+# The baseline is a JSON snapshot stored in the description of one alert record per
+# folder, named "SharePoint sharing baseline: <folder>". No custom module is needed:
+# a snapshot is only ever read back whole (for one folder), so there is nothing to query
+# across rows. Remediation revokes only link permissions that were added since the
+# baseline; guest grants are reported for the analyst and never removed here.
+- name: "SharePoint - Permission drift baseline and remediation"
+  description: >-
+    Snapshot a folder's sharing. First run stores the baseline. Later runs diff against
+    it: no drift refreshes the baseline; drift pauses at an analyst gate. Approve revokes
+    the added link permissions, re-snapshots and refreshes the baseline. Reject records
+    the drift and keeps the old baseline.
+  is_active: false
+  parameters:
+    site_url: string
+    folder_path: string
+  steps:
+  - name: Start
+    type: start
+    module: alerts
+    requires_record: false
+    button_label: SharePoint - Permission drift check
+    inputVariables:
+      - {name: site_url}
+      - {name: folder_path}
+    next: Take Snapshot
+
+  - name: Take Snapshot
+    type: connector
+    connector: microsoft-sharepoint
+    operation: sharing_snapshot
+    config: ''
+    params:
+      site_url: "{{ vars.input.params.site_url }}"
+      folder_path: "{{ vars.input.params.folder_path }}"
+      recursive: true
+      max_items: 200
+    mock_result:
+      data:
+        folder_path: SOC Lab Seed
+        drive_id: b!driveFAKE
+        file_count: 2
+        exposed_count: 1
+        truncated: false
+        snapshot: '{"SOC Lab Seed/quarterly-report.txt":["organization_link|perm-link-1|0","direct_grant|perm-owner-1|0"],"SOC Lab Seed/internal-note.txt":["direct_grant|perm-owner-2|0"]}'
+        snapshot_b64: eyJTT0MgTGFiIFNlZWQvcXVhcnRlcmx5LXJlcG9ydC50eHQiOlsib3JnYW5pemF0aW9uX2xpbmt8cGVybS1saW5rLTF8MCIsImRpcmVjdF9ncmFudHxwZXJtLW93bmVyLTF8MCJdLCJTT0MgTGFiIFNlZWQvaW50ZXJuYWwtbm90ZS50eHQiOlsiZGlyZWN0X2dyYW50fHBlcm0tb3duZXItMnwwIl19
+    next: Find Baseline
+
+  - name: Find Baseline
+    type: find_record
+    module: alerts
+    filters:
+      - field: name
+        operator: eq
+        value: "SharePoint sharing baseline: {{ vars.input.params.folder_path }}"
+    limit: 5
+    logic: AND
+    next: Has Baseline
+
+  - name: Has Baseline
+    type: decision
+    conditions:
+      - display: baseline exists
+        when: "{{ vars.steps.Find_Baseline | length > 0 }}"
+        next: Diff Snapshot
+    default: Create Baseline
+
+  - name: Create Baseline
+    type: create_record
+    module: alerts
+    fields:
+      name: "SharePoint sharing baseline: {{ vars.input.params.folder_path }}"
+      description: "{{ vars.steps.Take_Snapshot.data.snapshot_b64 }}"
+    next: End
+
+  - name: Diff Snapshot
+    type: connector
+    connector: microsoft-sharepoint
+    operation: diff_sharing_snapshot
+    config: ''
+    params:
+      previous: "{{ vars.steps.Find_Baseline[0].description }}"
+      current: "{{ vars.steps.Take_Snapshot.data.snapshot_b64 }}"
+    mock_result:
+      data:
+        drift_count: 1
+        added:
+          - {path: SOC Lab Seed/internal-note.txt, exposure: organization_link, permission_id: perm-link-9, guest: false}
+        removed: []
+        new_files: []
+        removed_files: []
+        remediable:
+          - {path: SOC Lab Seed/internal-note.txt, permission_id: perm-link-9, exposure: organization_link}
+        guest_added: []
+        remediable_count: 1
+    next: Any Drift
+
+  - name: Any Drift
+    type: decision
+    conditions:
+      - display: drift found
+        when: "{{ vars.steps.Diff_Snapshot.data.drift_count > 0 }}"
+        next: Analyst Gate
+    default: Refresh Baseline
+
+  - name: Refresh Baseline
+    type: update_record
+    record: "{{ vars.steps.Find_Baseline[0]['@id'] }}"
+    module: alerts
+    fields:
+      description: "{{ vars.steps.Take_Snapshot.data.snapshot_b64 }}"
+    next: End
+
+  - name: Analyst Gate
+    type: manual_input
+    is_approval: true
+    title: "Sharing drift in {{ vars.input.params.folder_path }}"
+    description: "{{ vars.steps.Diff_Snapshot.data.remediable_count }} new link permission(s) can be revoked; {{ vars.steps.Diff_Snapshot.data.guest_added | length }} file(s) gained a guest grant (reported only, not removed). Approve revokes the new links."
+    inputs:
+      - name: comment
+        kind: textarea
+        label: "Comment"
+        required: false
+    options:
+      - display: Approve revocation
+        primary: true
+        next: Revoke Drift Links
+      - display: Reject, keep baseline
+        next: Log Drift Report
+
+  - name: Revoke Drift Links
+    type: connector
+    connector: microsoft-sharepoint
+    operation: revoke_permission
+    config: ''
+    params:
+      site_url: "{{ vars.input.params.site_url }}"
+      file_path: "{{ vars.item.path }}"
+      permission_id: "{{ vars.item.permission_id }}"
+    for_each:
+      item: "{{ vars.steps.Diff_Snapshot.data['remediable'] }}"
+      parallel: false
+    mock_result:
+      data:
+        revoked: true
+        file_path: SOC Lab Seed/internal-note.txt
+        permission_id: perm-link-9
+    next: Resnapshot After Revoke
+
+  - name: Resnapshot After Revoke
+    type: connector
+    connector: microsoft-sharepoint
+    operation: sharing_snapshot
+    config: ''
+    params:
+      site_url: "{{ vars.input.params.site_url }}"
+      folder_path: "{{ vars.input.params.folder_path }}"
+      recursive: true
+      max_items: 200
+    mock_result:
+      data:
+        folder_path: SOC Lab Seed
+        drive_id: b!driveFAKE
+        file_count: 2
+        exposed_count: 1
+        truncated: false
+        snapshot: '{"SOC Lab Seed/quarterly-report.txt":["organization_link|perm-link-1|0","direct_grant|perm-owner-1|0"],"SOC Lab Seed/internal-note.txt":["direct_grant|perm-owner-2|0"]}'
+        snapshot_b64: eyJTT0MgTGFiIFNlZWQvcXVhcnRlcmx5LXJlcG9ydC50eHQiOlsib3JnYW5pemF0aW9uX2xpbmt8cGVybS1saW5rLTF8MCIsImRpcmVjdF9ncmFudHxwZXJtLW93bmVyLTF8MCJdLCJTT0MgTGFiIFNlZWQvaW50ZXJuYWwtbm90ZS50eHQiOlsiZGlyZWN0X2dyYW50fHBlcm0tb3duZXItMnwwIl19
+    next: Refresh Baseline After Revoke
+
+  - name: Refresh Baseline After Revoke
+    type: update_record
+    record: "{{ vars.steps.Find_Baseline[0]['@id'] }}"
+    module: alerts
+    fields:
+      description: "{{ vars.steps.Resnapshot_After_Revoke.data.snapshot_b64 }}"
+    next: Log Drift Report
+
+  - name: Log Drift Report
+    type: create_record
+    module: alerts
+    fields:
+      name: "SharePoint drift report: {{ vars.input.params.folder_path }}"
+      description: "Drift count {{ vars.steps.Diff_Snapshot.data.drift_count }}; remediable {{ vars.steps.Diff_Snapshot.data.remediable_count }}; guest grants added {{ vars.steps.Diff_Snapshot.data.guest_added | length }}. Analyst gate result recorded on the playbook run."
+    next: End
+
+  - name: End
+    type: end

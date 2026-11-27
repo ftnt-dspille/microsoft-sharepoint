@@ -37,7 +37,7 @@
             "notify_to"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795742870,
+          "lastModifyDate": 1795744212,
           "collection": "/api/3/workflow_collections/cddcd98c-d03d-5354-abfc-6c9ba443b9d8",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/679b86e7-8507-5ccf-8607-1a8a8eee59f4",
@@ -114,7 +114,7 @@
                   "max_items": 200
                 },
                 "mock_result": "{\n  \"data\": {\n    \"folder_path\": \"SOC Lab Seed\",\n    \"drive_id\": \"b!driveFAKE\",\n    \"audited_count\": 2,\n    \"findings_count\": 1,\n    \"truncated\": false,\n    \"folders_pending\": 0,\n    \"items\": [\n      {\n        \"id\": \"01FAKE000001\",\n        \"name\": \"quarterly-report.txt\",\n        \"path\": \"SOC Lab Seed/quarterly-report.txt\",\n        \"webUrl\": \"https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/quarterly-report.txt\",\n        \"size\": 9,\n        \"isFolder\": false,\n        \"mimeType\": \"text/plain\",\n        \"permissions\": [\n          {\n            \"id\": \"perm-link-1\",\n            \"roles\": [\n              \"read\"\n            ],\n            \"linkType\": \"view\",\n            \"linkScope\": \"organization\",\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"organization_link\",\n            \"externalGrantee\": false\n          }\n        ]\n      },\n      {\n        \"id\": \"01FAKE000002\",\n        \"name\": \"internal-note.txt\",\n        \"path\": \"SOC Lab Seed/internal-note.txt\",\n        \"isFolder\": false,\n        \"permissions\": [\n          {\n            \"id\": \"perm-owner-1\",\n            \"roles\": [\n              \"owner\"\n            ],\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"direct_grant\",\n            \"externalGrantee\": false\n          }\n        ]\n      }\n    ],\n    \"findings\": [\n      {\n        \"id\": \"01FAKE000001\",\n        \"name\": \"quarterly-report.txt\",\n        \"path\": \"SOC Lab Seed/quarterly-report.txt\",\n        \"isFolder\": false,\n        \"permissions\": [\n          {\n            \"id\": \"perm-link-1\",\n            \"roles\": [\n              \"read\"\n            ],\n            \"linkType\": \"view\",\n            \"linkScope\": \"organization\",\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"organization_link\",\n            \"externalGrantee\": false\n          }\n        ],\n        \"exposures\": [\n          {\n            \"id\": \"perm-link-1\",\n            \"roles\": [\n              \"read\"\n            ],\n            \"linkType\": \"view\",\n            \"linkScope\": \"organization\",\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"organization_link\",\n            \"externalGrantee\": false\n          }\n        ]\n      }\n    ]\n  }\n}",
-                "version": "2.0.0",
+                "version": "2.1.0",
                 "name": "Microsoft SharePoint",
                 "operationTitle": "Audit Sharing",
                 "step_variables": [],
@@ -168,7 +168,7 @@
                   "permission_id": "{{ (vars.item.exposures | selectattr('exposure', 'in', ['anonymous_link', 'organization_link']) | first).id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"revoked\": true,\n    \"file_path\": \"SOC Lab Seed/quarterly-report.txt\",\n    \"permission_id\": \"perm-link-1\"\n  }\n}",
-                "version": "2.0.0",
+                "version": "2.1.0",
                 "name": "Microsoft SharePoint",
                 "operationTitle": "Revoke Permission",
                 "step_variables": [],
@@ -379,7 +379,7 @@
             "file_path"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795742870,
+          "lastModifyDate": 1795744212,
           "collection": "/api/3/workflow_collections/cddcd98c-d03d-5354-abfc-6c9ba443b9d8",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/87675027-74fa-516b-8a95-3d520d0b3d16",
@@ -451,7 +451,7 @@
                 },
                 "ignore_errors": true,
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"01FAKE000003\",\n    \"name\": \"macro-invoice-TEST.txt\",\n    \"path\": \"SOC Lab Seed/macro-invoice-TEST.txt\",\n    \"webUrl\": \"https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/macro-invoice-TEST.txt\",\n    \"size\": 33,\n    \"isFolder\": false,\n    \"mimeType\": \"text/plain\",\n    \"driveId\": \"b!driveFAKE\"\n  }\n}",
-                "version": "2.0.0",
+                "version": "2.1.0",
                 "name": "Microsoft SharePoint",
                 "operationTitle": "Get File Metadata",
                 "step_variables": [],
@@ -518,7 +518,7 @@
                   "file_path": "{{ vars.input.params.file_path }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"file_path\": \"SOC Lab Seed/macro-invoice-TEST.txt\",\n    \"name\": \"macro-invoice-TEST.txt\",\n    \"size\": 33,\n    \"attachment\": {\n      \"@id\": \"/api/3/attachments/evidence-1\",\n      \"id\": \"evidence-1\",\n      \"name\": \"macro-invoice-TEST.txt\"\n    }\n  }\n}",
-                "version": "2.0.0",
+                "version": "2.1.0",
                 "name": "Microsoft SharePoint",
                 "operationTitle": "Download File",
                 "step_variables": [],
@@ -544,7 +544,7 @@
                   "file_path": "{{ vars.input.params.file_path }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"file_path\": \"SOC Lab Seed/macro-invoice-TEST.txt\",\n    \"count\": 2,\n    \"exposed\": true,\n    \"items\": [\n      {\n        \"id\": \"perm-link-2\",\n        \"roles\": [\n          \"read\"\n        ],\n        \"linkType\": \"view\",\n        \"linkScope\": \"organization\",\n        \"inherited\": false,\n        \"grantees\": [],\n        \"exposure\": \"organization_link\",\n        \"externalGrantee\": false\n      },\n      {\n        \"id\": \"perm-inv-7\",\n        \"roles\": [\n          \"read\"\n        ],\n        \"inherited\": false,\n        \"grantees\": [\n          {\n            \"kind\": \"grantedToIdentitiesV2\",\n            \"displayName\": \"Outside Partner\",\n            \"email\": \"partner@example.test\",\n            \"id\": \"x\"\n          }\n        ],\n        \"exposure\": \"direct_grant\",\n        \"externalGrantee\": true\n      }\n    ]\n  }\n}",
-                "version": "2.0.0",
+                "version": "2.1.0",
                 "name": "Microsoft SharePoint",
                 "operationTitle": "List Permissions",
                 "step_variables": [],
@@ -571,7 +571,7 @@
                   "permission_id": "{{ vars.item.id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"revoked\": true,\n    \"file_path\": \"SOC Lab Seed/macro-invoice-TEST.txt\",\n    \"permission_id\": \"perm-link-2\"\n  }\n}",
-                "version": "2.0.0",
+                "version": "2.1.0",
                 "name": "Microsoft SharePoint",
                 "operationTitle": "Revoke Permission",
                 "step_variables": [],
@@ -602,7 +602,7 @@
                   "file_path": "{{ vars.input.params.file_path }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"deleted\": true,\n    \"file_path\": \"SOC Lab Seed/macro-invoice-TEST.txt\",\n    \"driveId\": \"b!driveFAKE\",\n    \"note\": \"Moved to the site recycle bin; restorable by a site owner.\"\n  }\n}",
-                "version": "2.0.0",
+                "version": "2.1.0",
                 "name": "Microsoft SharePoint",
                 "operationTitle": "Delete File",
                 "step_variables": [],
@@ -763,6 +763,613 @@
           "playbookOrigin": null,
           "isEditable": true,
           "uuid": "7718439b-f926-5bcc-8dcb-1e15bdbfe9ef",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "SharePoint - Permission drift baseline and remediation",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Snapshot a folder's sharing. First run stores the baseline. Later runs diff against it: no drift refreshes the baseline; drift pauses at an analyst gate. Approve revokes the added link permissions, re-snapshots and refreshes the baseline. Reject records the drift and keeps the old baseline.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "site_url",
+            "folder_path"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1795744212,
+          "collection": "/api/3/workflow_collections/cddcd98c-d03d-5354-abfc-6c9ba443b9d8",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/e7ea47d0-1634-509c-924a-70d4c9c1a12a",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "site_url"
+                  },
+                  {
+                    "name": "folder_path"
+                  }
+                ],
+                "title": "SharePoint - Permission drift check",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "3d81ae15-86cc-5550-a005-9b033618049d",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "site_url": "{{vars.request.data[\"site_url\"]}}",
+                      "folder_path": "{{vars.request.data[\"folder_path\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "e7ea47d0-1634-509c-924a-70d4c9c1a12a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Take Snapshot",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sharepoint",
+                "operation": "sharing_snapshot",
+                "config": "b9cf690f-015d-48ec-9ba2-ca9cf937fe07",
+                "params": {
+                  "site_url": "{{ vars.input.params.site_url }}",
+                  "folder_path": "{{ vars.input.params.folder_path }}",
+                  "recursive": true,
+                  "max_items": 200
+                },
+                "mock_result": "{\n  \"data\": {\n    \"folder_path\": \"SOC Lab Seed\",\n    \"drive_id\": \"b!driveFAKE\",\n    \"file_count\": 2,\n    \"exposed_count\": 1,\n    \"truncated\": false,\n    \"snapshot\": \"{\\\"SOC Lab Seed/quarterly-report.txt\\\":[\\\"organization_link|perm-link-1|0\\\",\\\"direct_grant|perm-owner-1|0\\\"],\\\"SOC Lab Seed/internal-note.txt\\\":[\\\"direct_grant|perm-owner-2|0\\\"]}\",\n    \"snapshot_b64\": \"eyJTT0MgTGFiIFNlZWQvcXVhcnRlcmx5LXJlcG9ydC50eHQiOlsib3JnYW5pemF0aW9uX2xpbmt8cGVybS1saW5rLTF8MCIsImRpcmVjdF9ncmFudHxwZXJtLW93bmVyLTF8MCJdLCJTT0MgTGFiIFNlZWQvaW50ZXJuYWwtbm90ZS50eHQiOlsiZGlyZWN0X2dyYW50fHBlcm0tb3duZXItMnwwIl19\"\n  }\n}",
+                "version": "2.1.0",
+                "name": "Microsoft SharePoint",
+                "operationTitle": "Sharing Snapshot",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "ce6f8f3e-e9ca-54d7-ae7e-15d4b091f220"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Find Baseline",
+              "description": null,
+              "arguments": {
+                "module": "alerts?$limit=5",
+                "query": {
+                  "sort": [],
+                  "limit": 5,
+                  "logic": "AND",
+                  "filters": [
+                    {
+                      "type": "primitive",
+                      "field": "name",
+                      "value": "SharePoint sharing baseline: {{ vars.input.params.folder_path }}",
+                      "operator": "eq",
+                      "_operator": "eq"
+                    }
+                  ]
+                },
+                "checkboxFields": false
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/b593663d-7d13-40ce-a3a3-96dece928770",
+              "group": null,
+              "uuid": "a61861fc-1d6b-53b6-944e-88fdbe6a5ab2"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Has Baseline",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "baseline exists",
+                    "condition": "{{ vars.steps.Find_Baseline | length > 0 }}",
+                    "step_iri": "/api/3/workflow_steps/8b97d3a0-cf46-5989-b908-90c930b60dc6",
+                    "step_name": "Diff Snapshot"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/fc37b111-2a13-593f-853c-d3d1b292a359",
+                    "step_name": "Create Baseline"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "c08640ae-8942-5b67-9a9e-0069405746e0"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Create Baseline",
+              "description": null,
+              "arguments": {
+                "resource": {
+                  "name": "SharePoint sharing baseline: {{ vars.input.params.folder_path }}",
+                  "description": "{{ vars.steps.Take_Snapshot.data.snapshot_b64 }}"
+                },
+                "collection": "/api/3/alerts"
+              },
+              "status": null,
+              "top": "640",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/2597053c-e718-44b4-8394-4d40fe26d357",
+              "group": null,
+              "uuid": "fc37b111-2a13-593f-853c-d3d1b292a359"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Diff Snapshot",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sharepoint",
+                "operation": "diff_sharing_snapshot",
+                "config": "b9cf690f-015d-48ec-9ba2-ca9cf937fe07",
+                "params": {
+                  "previous": "{{ vars.steps.Find_Baseline[0].description }}",
+                  "current": "{{ vars.steps.Take_Snapshot.data.snapshot_b64 }}"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"drift_count\": 1,\n    \"added\": [\n      {\n        \"path\": \"SOC Lab Seed/internal-note.txt\",\n        \"exposure\": \"organization_link\",\n        \"permission_id\": \"perm-link-9\",\n        \"guest\": false\n      }\n    ],\n    \"removed\": [],\n    \"new_files\": [],\n    \"removed_files\": [],\n    \"remediable\": [\n      {\n        \"path\": \"SOC Lab Seed/internal-note.txt\",\n        \"permission_id\": \"perm-link-9\",\n        \"exposure\": \"organization_link\"\n      }\n    ],\n    \"guest_added\": [],\n    \"remediable_count\": 1\n  }\n}",
+                "version": "2.1.0",
+                "name": "Microsoft SharePoint",
+                "operationTitle": "Diff Sharing Snapshot",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "8b97d3a0-cf46-5989-b908-90c930b60dc6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Any Drift",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "drift found",
+                    "condition": "{{ vars.steps.Diff_Snapshot.data.drift_count > 0 }}",
+                    "step_iri": "/api/3/workflow_steps/3daba22e-162c-5341-898a-fe8c7436d3a6",
+                    "step_name": "Analyst Gate"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/20556ec9-1ce3-510d-b644-cefed0ac9d42",
+                    "step_name": "Refresh Baseline"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "66205055-827d-5b72-96ce-6a9482661c45"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Refresh Baseline",
+              "description": null,
+              "arguments": {
+                "resource": {
+                  "description": "{{ vars.steps.Take_Snapshot.data.snapshot_b64 }}"
+                },
+                "collectionType": "/api/3/alerts",
+                "collection": "{{ vars.steps.Find_Baseline[0]['@id'] }}"
+              },
+              "status": null,
+              "top": "900",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/b593663d-7d13-40ce-a3a3-96dece928722",
+              "group": null,
+              "uuid": "20556ec9-1ce3-510d-b644-cefed0ac9d42"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Analyst Gate",
+              "description": "{{ vars.steps.Diff_Snapshot.data.remediable_count }} new link permission(s) can be revoked; {{ vars.steps.Diff_Snapshot.data.guest_added | length }} file(s) gained a guest grant (reported only, not removed). Approve revokes the new links.",
+              "arguments": {
+                "is_approval": true,
+                "type": "InputBased",
+                "input": {
+                  "schema": {
+                    "title": "Sharing drift in {{ vars.input.params.folder_path }}",
+                    "description": "{{ vars.steps.Diff_Snapshot.data.remediable_count }} new link permission(s) can be revoked; {{ vars.steps.Diff_Snapshot.data.guest_added | length }} file(s) gained a guest grant (reported only, not removed). Approve revokes the new links.",
+                    "inputVariables": [
+                      {
+                        "name": "comment",
+                        "type": "string",
+                        "label": "Comment",
+                        "title": "Text Area",
+                        "usable": true,
+                        "tooltip": "",
+                        "dataType": "text",
+                        "formType": "textarea",
+                        "required": false,
+                        "_expanded": true,
+                        "templateUrl": "app/components/form/fields/textarea.html",
+                        "defaultValue": null,
+                        "_previousName": "",
+                        "playbookField": true,
+                        "jinjaExpressionView": true,
+                        "useRecordFieldDefault": false,
+                        "requiredCondition": "notrequired",
+                        "_addRequiredConditions": true
+                      }
+                    ]
+                  }
+                },
+                "record": "",
+                "isRecordLinked": false,
+                "owner_detail": {
+                  "isAssigned": false
+                },
+                "step_variables": [],
+                "response_mapping": {
+                  "options": [
+                    {
+                      "option": "Approve revocation",
+                      "primary": true,
+                      "step_iri": "/api/3/workflow_steps/cae0880f-cd00-53a9-95e0-25139927ba09"
+                    },
+                    {
+                      "option": "Reject, keep baseline",
+                      "step_iri": "/api/3/workflow_steps/7c4a85a7-5794-5cca-9140-c5d43827c944"
+                    }
+                  ],
+                  "duplicateOption": false,
+                  "customSuccessMessage": "Awaiting Playbook resumed successfully."
+                },
+                "email_notification": {
+                  "enabled": false,
+                  "smtpParameters": []
+                },
+                "inline_channel_list": [],
+                "external_channel_list": [],
+                "unauthenticated_input": false
+              },
+              "status": null,
+              "top": "900",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/a19333c2-c822-11ed-afa1-0242ac120002",
+              "group": null,
+              "uuid": "3daba22e-162c-5341-898a-fe8c7436d3a6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Revoke Drift Links",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sharepoint",
+                "operation": "revoke_permission",
+                "config": "b9cf690f-015d-48ec-9ba2-ca9cf937fe07",
+                "params": {
+                  "site_url": "{{ vars.input.params.site_url }}",
+                  "file_path": "{{ vars.item.path }}",
+                  "permission_id": "{{ vars.item.permission_id }}"
+                },
+                "mock_result": "{\n  \"data\": {\n    \"revoked\": true,\n    \"file_path\": \"SOC Lab Seed/internal-note.txt\",\n    \"permission_id\": \"perm-link-9\"\n  }\n}",
+                "version": "2.1.0",
+                "name": "Microsoft SharePoint",
+                "operationTitle": "Revoke Permission",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "for_each": {
+                  "item": "{{ vars.steps.Diff_Snapshot.data['remediable'] }}",
+                  "parallel": false,
+                  "condition": ""
+                }
+              },
+              "status": null,
+              "top": "1030",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "cae0880f-cd00-53a9-95e0-25139927ba09"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Resnapshot After Revoke",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sharepoint",
+                "operation": "sharing_snapshot",
+                "config": "b9cf690f-015d-48ec-9ba2-ca9cf937fe07",
+                "params": {
+                  "site_url": "{{ vars.input.params.site_url }}",
+                  "folder_path": "{{ vars.input.params.folder_path }}",
+                  "recursive": true,
+                  "max_items": 200
+                },
+                "mock_result": "{\n  \"data\": {\n    \"folder_path\": \"SOC Lab Seed\",\n    \"drive_id\": \"b!driveFAKE\",\n    \"file_count\": 2,\n    \"exposed_count\": 1,\n    \"truncated\": false,\n    \"snapshot\": \"{\\\"SOC Lab Seed/quarterly-report.txt\\\":[\\\"organization_link|perm-link-1|0\\\",\\\"direct_grant|perm-owner-1|0\\\"],\\\"SOC Lab Seed/internal-note.txt\\\":[\\\"direct_grant|perm-owner-2|0\\\"]}\",\n    \"snapshot_b64\": \"eyJTT0MgTGFiIFNlZWQvcXVhcnRlcmx5LXJlcG9ydC50eHQiOlsib3JnYW5pemF0aW9uX2xpbmt8cGVybS1saW5rLTF8MCIsImRpcmVjdF9ncmFudHxwZXJtLW93bmVyLTF8MCJdLCJTT0MgTGFiIFNlZWQvaW50ZXJuYWwtbm90ZS50eHQiOlsiZGlyZWN0X2dyYW50fHBlcm0tb3duZXItMnwwIl19\"\n  }\n}",
+                "version": "2.1.0",
+                "name": "Microsoft SharePoint",
+                "operationTitle": "Sharing Snapshot",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1160",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "364e3bb8-2a2a-5ce5-8973-fc6ff240806b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Refresh Baseline After Revoke",
+              "description": null,
+              "arguments": {
+                "resource": {
+                  "description": "{{ vars.steps.Resnapshot_After_Revoke.data.snapshot_b64 }}"
+                },
+                "collectionType": "/api/3/alerts",
+                "collection": "{{ vars.steps.Find_Baseline[0]['@id'] }}"
+              },
+              "status": null,
+              "top": "1290",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/b593663d-7d13-40ce-a3a3-96dece928722",
+              "group": null,
+              "uuid": "10bd12d1-efee-5d7e-8ded-19e1a3a0e474"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Log Drift Report",
+              "description": null,
+              "arguments": {
+                "resource": {
+                  "name": "SharePoint drift report: {{ vars.input.params.folder_path }}",
+                  "description": "Drift count {{ vars.steps.Diff_Snapshot.data.drift_count }}; remediable {{ vars.steps.Diff_Snapshot.data.remediable_count }}; guest grants added {{ vars.steps.Diff_Snapshot.data.guest_added | length }}. Analyst gate result recorded on the playbook run."
+                },
+                "collection": "/api/3/alerts"
+              },
+              "status": null,
+              "top": "1420",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/2597053c-e718-44b4-8394-4d40fe26d357",
+              "group": null,
+              "uuid": "7c4a85a7-5794-5cca-9140-c5d43827c944"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1550",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "ba6e80c2-0c41-5937-9815-8ce10e6640dc"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Take Snapshot",
+              "targetStep": "/api/3/workflow_steps/ce6f8f3e-e9ca-54d7-ae7e-15d4b091f220",
+              "sourceStep": "/api/3/workflow_steps/e7ea47d0-1634-509c-924a-70d4c9c1a12a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "47e8bfc3-b345-575e-b2b8-d697cfd328e4"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Take Snapshot -> Find Baseline",
+              "targetStep": "/api/3/workflow_steps/a61861fc-1d6b-53b6-944e-88fdbe6a5ab2",
+              "sourceStep": "/api/3/workflow_steps/ce6f8f3e-e9ca-54d7-ae7e-15d4b091f220",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ab049bc0-2ec9-5130-9cdf-18957ccd814a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Find Baseline -> Has Baseline",
+              "targetStep": "/api/3/workflow_steps/c08640ae-8942-5b67-9a9e-0069405746e0",
+              "sourceStep": "/api/3/workflow_steps/a61861fc-1d6b-53b6-944e-88fdbe6a5ab2",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f9ed4c7a-38ee-5ffd-b340-dba102c4015c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Has Baseline -> Diff Snapshot",
+              "targetStep": "/api/3/workflow_steps/8b97d3a0-cf46-5989-b908-90c930b60dc6",
+              "sourceStep": "/api/3/workflow_steps/c08640ae-8942-5b67-9a9e-0069405746e0",
+              "label": "baseline exists",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2f32ffc9-db09-5c95-8422-66f11a8e3867"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Has Baseline -> Create Baseline",
+              "targetStep": "/api/3/workflow_steps/fc37b111-2a13-593f-853c-d3d1b292a359",
+              "sourceStep": "/api/3/workflow_steps/c08640ae-8942-5b67-9a9e-0069405746e0",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6ca8a9be-a9c6-5cd2-a19a-1dd8e0454dfc"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Create Baseline -> End",
+              "targetStep": "/api/3/workflow_steps/ba6e80c2-0c41-5937-9815-8ce10e6640dc",
+              "sourceStep": "/api/3/workflow_steps/fc37b111-2a13-593f-853c-d3d1b292a359",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "dc287186-2b4d-5d32-985e-da86674e03ed"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Diff Snapshot -> Any Drift",
+              "targetStep": "/api/3/workflow_steps/66205055-827d-5b72-96ce-6a9482661c45",
+              "sourceStep": "/api/3/workflow_steps/8b97d3a0-cf46-5989-b908-90c930b60dc6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b6d4e7a1-cf2a-5154-afc2-cf64d96797d2"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Any Drift -> Analyst Gate",
+              "targetStep": "/api/3/workflow_steps/3daba22e-162c-5341-898a-fe8c7436d3a6",
+              "sourceStep": "/api/3/workflow_steps/66205055-827d-5b72-96ce-6a9482661c45",
+              "label": "drift found",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7d21ff2e-8988-5456-b228-2b13ae2844fb"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Any Drift -> Refresh Baseline",
+              "targetStep": "/api/3/workflow_steps/20556ec9-1ce3-510d-b644-cefed0ac9d42",
+              "sourceStep": "/api/3/workflow_steps/66205055-827d-5b72-96ce-6a9482661c45",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e732582d-1156-5cb2-9d6c-c51133770d75"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Refresh Baseline -> End",
+              "targetStep": "/api/3/workflow_steps/ba6e80c2-0c41-5937-9815-8ce10e6640dc",
+              "sourceStep": "/api/3/workflow_steps/20556ec9-1ce3-510d-b644-cefed0ac9d42",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "350d9ab2-03ed-5aa7-b4d6-e06dae00e709"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Analyst Gate -> Revoke Drift Links",
+              "targetStep": "/api/3/workflow_steps/cae0880f-cd00-53a9-95e0-25139927ba09",
+              "sourceStep": "/api/3/workflow_steps/3daba22e-162c-5341-898a-fe8c7436d3a6",
+              "label": "Approve revocation",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f65cfe94-f9c5-5f2c-9fc3-ac341b4afcb8"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Analyst Gate -> Log Drift Report",
+              "targetStep": "/api/3/workflow_steps/7c4a85a7-5794-5cca-9140-c5d43827c944",
+              "sourceStep": "/api/3/workflow_steps/3daba22e-162c-5341-898a-fe8c7436d3a6",
+              "label": "Reject, keep baseline",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3c8607e2-d3a3-5cc4-ab6f-f37b0a25b00a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Revoke Drift Links -> Resnapshot After Revoke",
+              "targetStep": "/api/3/workflow_steps/364e3bb8-2a2a-5ce5-8973-fc6ff240806b",
+              "sourceStep": "/api/3/workflow_steps/cae0880f-cd00-53a9-95e0-25139927ba09",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "8f558e9a-4cc2-57ac-8a97-a2a154722af6"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Resnapshot After Revoke -> Refresh Baseline After Revoke",
+              "targetStep": "/api/3/workflow_steps/10bd12d1-efee-5d7e-8ded-19e1a3a0e474",
+              "sourceStep": "/api/3/workflow_steps/364e3bb8-2a2a-5ce5-8973-fc6ff240806b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f8e09a30-7d63-5598-b4a9-5a66c3ff2424"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Refresh Baseline After Revoke -> Log Drift Report",
+              "targetStep": "/api/3/workflow_steps/7c4a85a7-5794-5cca-9140-c5d43827c944",
+              "sourceStep": "/api/3/workflow_steps/10bd12d1-efee-5d7e-8ded-19e1a3a0e474",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "abbdcbd1-77ab-58ba-be3f-94eeb64f2458"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Log Drift Report -> End",
+              "targetStep": "/api/3/workflow_steps/ba6e80c2-0c41-5937-9815-8ce10e6640dc",
+              "sourceStep": "/api/3/workflow_steps/7c4a85a7-5794-5cca-9140-c5d43827c944",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2d55a772-3e03-556e-a36d-3c1291114e31"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "95ffe966-b24a-50f2-87db-8bd168ed64b2",
           "owners": [],
           "isPrivate": false
         }

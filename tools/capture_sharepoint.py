@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "fixtures" / "live"
 CONNECTOR = "microsoft-sharepoint"
 CONFIG_NAME = "SharePoint v2 lab (SOAR Lab site)"
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 FOLDER = "SOC Lab Seed"
 PLACEHOLDER_HOST = "contoso"
 
@@ -111,6 +111,7 @@ def _run(c, op, params, errors):
 def cmd_capture(env_path: str):
     env = load_env(env_path)
     test_upn = env.get("M365_TEST_USER_UPN", "")
+    SITE_URL = site_url(env)
     SITE = site_url(env)
     labels = [x for x in re.findall(r"https?://([^./]+)\.sharepoint\.com", SITE)]
     c = client()
@@ -152,13 +153,21 @@ def cmd_capture(env_path: str):
                             "file_name": "uploaded-by-soar.csv", "attachment_id": att["@id"]})
     run("list_permissions", {"site_url": SITE_URL, "file_path": f_report})
     run("list_permissions", {"site_url": SITE_URL, "file_path": f_payroll})
-    run("create_sharing_link", {"site_url": SITE_URL, "file_path": f_macro,
-                                "link_type": "view", "scope": "organization"})
-    run("create_sharing_link", {"site_url": SITE_URL, "file_path": f_export,
-                                "link_type": "view", "scope": "anonymous"})  # expected: sharingDisabled
-    link = json.loads((FIXTURES / "create_sharing_link.json").read_text()) if (FIXTURES / "create_sharing_link.json").exists() else {}
-    if link.get("id"):
-        run("revoke_permission", {"site_url": SITE_URL, "file_path": f_macro, "permission_id": link["id"]})
+    org = run("create_sharing_link", {"site_url": SITE_URL, "file_path": f_macro,
+                                      "link_type": "view", "scope": "organization"})
+    if org["ok"]:
+        run("revoke_permission", {"site_url": SITE_URL, "file_path": f_macro,
+                                  "permission_id": org["data"]["id"]})
+    # drift pair: snapshot, add an anonymous link, snapshot again, diff, then revoke the link
+    before = run("sharing_snapshot", {"site_url": SITE_URL, "folder_path": FOLDER, "recursive": True, "max_items": 50})
+    anon = run("create_sharing_link", {"site_url": SITE_URL, "file_path": f_export,
+                                       "link_type": "view", "scope": "anonymous"})
+    after = run("sharing_snapshot", {"site_url": SITE_URL, "folder_path": FOLDER, "recursive": True, "max_items": 50})
+    if before["ok"] and after["ok"]:
+        run("diff_sharing_snapshot", {"previous": before["data"]["snapshot_b64"], "current": after["data"]["snapshot_b64"]})
+    if anon["ok"]:
+        run("revoke_permission", {"site_url": SITE_URL, "file_path": f_export,
+                                  "permission_id": anon["data"]["id"]})
     if test_upn:
         run("invite_user", {"site_url": SITE_URL, "file_path": f_macro, "email": test_upn, "role": "read"})
     run("audit_sharing", {"site_url": SITE_URL, "folder_path": FOLDER, "recursive": True, "max_items": 50})

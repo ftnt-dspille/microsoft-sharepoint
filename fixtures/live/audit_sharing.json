@@ -7,16 +7,16 @@
   "folders_pending": 0,
   "items": [
     {
-      "id": "01UNKQDSCEL72QI3ZHPBFLQYW3ZWM6SKAR",
+      "id": "01UNKQDSE3LIJP4VYB5JF3YTZBMH4IS6QD",
       "name": "customer-export-TEST.csv",
       "path": "SOC Lab Seed/customer-export-TEST.csv",
-      "webUrl": "https://contoso.sharepoint.com/sites/lab-site/_layouts/15/Doc.aspx?sourcedoc=%7B04F55F44-276F-4A78-B862-DBCD99E92811%7D&file=customer-export-TEST.csv&action=default&mobileredirect=true",
+      "webUrl": "https://contoso.sharepoint.com/sites/lab-site/_layouts/15/Doc.aspx?sourcedoc=%7BFE125A9B-0157-4BEA-BC4F-2161F8897A03%7D&file=customer-export-TEST.csv&action=default&mobileredirect=true",
       "size": 76,
       "isFolder": false,
       "childCount": null,
       "mimeType": "application/vnd.ms-excel",
-      "createdDateTime": "2026-11-27T01:19:38Z",
-      "lastModifiedDateTime": "2026-11-27T01:19:38Z",
+      "createdDateTime": "2026-11-27T01:49:02Z",
+      "lastModifiedDateTime": "2026-11-27T01:49:02Z",
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App",
       "permissions": [
@@ -96,13 +96,13 @@
             {
               "kind": "grantedToV2",
               "displayName": "Lab Site Owners",
-              "email": "user@example.test",
+              "email": "Lab user@example.test",
               "id": "6"
             },
             {
               "kind": "grantedTo",
               "displayName": "Lab Site Owners",
-              "email": "user@example.test",
+              "email": "Lab user@example.test",
               "id": "e0de7347-49b3-4db1-be6b-214a5d44e9c0"
             }
           ],
@@ -113,7 +113,7 @@
       ]
     },
     {
-      "id": "01UNKQDSBXBUWHO3PUYFDZNG36MTIIUM37",
+      "id": "01UNKQDSDUBJNK5GV7RBHKRNN3DHFVNXBR",
       "name": "macro-invoice-TEST.txt",
       "path": "SOC Lab Seed/macro-invoice-TEST.txt",
       "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/SOC%20Lab%20Seed/macro-invoice-TEST.txt",
@@ -121,8 +121,8 @@
       "isFolder": false,
       "childCount": null,
       "mimeType": "text/plain",
-      "createdDateTime": "2026-11-27T01:19:41Z",
-      "lastModifiedDateTime": "2026-11-27T01:19:41Z",
+      "createdDateTime": "2026-11-27T01:49:06Z",
+      "lastModifiedDateTime": "2026-11-27T01:49:06Z",
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App",
       "permissions": [
@@ -223,13 +223,13 @@
             {
               "kind": "grantedToV2",
               "displayName": "Lab Site Owners",
-              "email": "user@example.test",
+              "email": "Lab user@example.test",
               "id": "6"
             },
             {
               "kind": "grantedTo",
               "displayName": "Lab Site Owners",
-              "email": "user@example.test",
+              "email": "Lab user@example.test",
               "id": "e0de7347-49b3-4db1-be6b-214a5d44e9c0"
             }
           ],
@@ -240,7 +240,7 @@
       ]
     },
     {
-      "id": "01UNKQDSB2BZD5VTQA7RH2WG467UWMC7RX",
+      "id": "01UNKQDSANNFRJ66MPGVDLWGEPX7EGAVUQ",
       "name": "payroll-draft-TEST.txt",
       "path": "SOC Lab Seed/payroll-draft-TEST.txt",
       "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/SOC%20Lab%20Seed/payroll-draft-TEST.txt",
@@ -248,8 +248,8 @@
       "isFolder": false,
       "childCount": null,
       "mimeType": "text/plain",
-      "createdDateTime": "2026-11-27T01:19:39Z",
-      "lastModifiedDateTime": "2026-11-27T01:19:39Z",
+      "createdDateTime": "2026-11-27T01:49:04Z",
+      "lastModifiedDateTime": "2026-11-27T01:49:04Z",
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App",
       "permissions": [
@@ -350,13 +350,13 @@
             {
               "kind": "grantedToV2",
               "displayName": "Lab Site Owners",
-              "email": "user@example.test",
+              "email": "Lab user@example.test",
               "id": "6"
             },
             {
               "kind": "grantedTo",
               "displayName": "Lab Site Owners",
-              "email": "user@example.test",
+              "email": "Lab user@example.test",
               "id": "e0de7347-49b3-4db1-be6b-214a5d44e9c0"
             }
           ],
@@ -367,7 +367,7 @@
       ]
     },
     {
-      "id": "01UNKQDSCADF7LNEGL75FZKX2LUFZSNCMR",
+      "id": "01UNKQDSEZBHU6WE6LL5GKO3M2JAFXFTQI",
       "name": "quarterly-report.txt",
       "path": "SOC Lab Seed/quarterly-report.txt",
       "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/SOC%20Lab%20Seed/quarterly-report.txt",
@@ -375,13 +375,13 @@
       "isFolder": false,
       "childCount": null,
       "mimeType": "text/plain",
-      "createdDateTime": "2026-11-27T01:19:36Z",
-      "lastModifiedDateTime": "2026-11-27T01:19:36Z",
+      "createdDateTime": "2026-11-27T01:49:01Z",
+      "lastModifiedDateTime": "2026-11-27T01:49:01Z",
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App",
       "permissions": [
         {
-          "id": "1f459759-8e2b-42e9-8aa9-2636124584cc",
+          "id": "871488cd-bb0d-4e73-a9ed-4c63e6c28bfc",
           "roles": [
             "read"
           ],
@@ -470,13 +470,13 @@
             {
               "kind": "grantedToV2",
               "displayName": "Lab Site Owners",
-              "email": "user@example.test",
+              "email": "Lab user@example.test",
               "id": "6"
             },
             {
               "kind": "grantedTo",
               "displayName": "Lab Site Owners",
-              "email": "user@example.test",
+              "email": "Lab user@example.test",
               "id": "e0de7347-49b3-4db1-be6b-214a5d44e9c0"
             }
           ],
@@ -487,16 +487,16 @@
       ]
     },
     {
-      "id": "01UNKQDSEDKVN46RKXINHZYGBIBCSVZ7EI",
+      "id": "01UNKQDSAPPZDSDJMEVJGLTY3T6MA4IWY7",
       "name": "uploaded-by-soar.csv",
       "path": "SOC Lab Seed/uploaded-by-soar.csv",
-      "webUrl": "https://contoso.sharepoint.com/sites/lab-site/_layouts/15/Doc.aspx?sourcedoc=%7BCF5B5583-5745-4F43-9C18-2808A55CFC88%7D&file=uploaded-by-soar.csv&action=default&mobileredirect=true",
+      "webUrl": "https://contoso.sharepoint.com/sites/lab-site/_layouts/15/Doc.aspx?sourcedoc=%7B21477E0F-84A5-4CAA-B9E3-73F301C45B1F%7D&file=uploaded-by-soar.csv&action=default&mobileredirect=true",
       "size": 76,
       "isFolder": false,
       "childCount": null,
       "mimeType": "application/vnd.ms-excel",
-      "createdDateTime": "2026-11-27T01:20:04Z",
-      "lastModifiedDateTime": "2026-11-27T01:20:04Z",
+      "createdDateTime": "2026-11-27T01:49:29Z",
+      "lastModifiedDateTime": "2026-11-27T01:49:29Z",
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App",
       "permissions": [
@@ -576,13 +576,13 @@
             {
               "kind": "grantedToV2",
               "displayName": "Lab Site Owners",
-              "email": "user@example.test",
+              "email": "Lab user@example.test",
               "id": "6"
             },
             {
               "kind": "grantedTo",
               "displayName": "Lab Site Owners",
-              "email": "user@example.test",
+              "email": "Lab user@example.test",
               "id": "e0de7347-49b3-4db1-be6b-214a5d44e9c0"
             }
           ],
@@ -595,7 +595,7 @@
   ],
   "findings": [
     {
-      "id": "01UNKQDSCADF7LNEGL75FZKX2LUFZSNCMR",
+      "id": "01UNKQDSEZBHU6WE6LL5GKO3M2JAFXFTQI",
       "name": "quarterly-report.txt",
       "path": "SOC Lab Seed/quarterly-report.txt",
       "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/SOC%20Lab%20Seed/quarterly-report.txt",
@@ -603,13 +603,13 @@
       "isFolder": false,
       "childCount": null,
       "mimeType": "text/plain",
-      "createdDateTime": "2026-11-27T01:19:36Z",
-      "lastModifiedDateTime": "2026-11-27T01:19:36Z",
+      "createdDateTime": "2026-11-27T01:49:01Z",
+      "lastModifiedDateTime": "2026-11-27T01:49:01Z",
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App",
       "permissions": [
         {
-          "id": "1f459759-8e2b-42e9-8aa9-2636124584cc",
+          "id": "871488cd-bb0d-4e73-a9ed-4c63e6c28bfc",
           "roles": [
             "read"
           ],
@@ -698,13 +698,13 @@
             {
               "kind": "grantedToV2",
               "displayName": "Lab Site Owners",
-              "email": "user@example.test",
+              "email": "Lab user@example.test",
               "id": "6"
             },
             {
               "kind": "grantedTo",
               "displayName": "Lab Site Owners",
-              "email": "user@example.test",
+              "email": "Lab user@example.test",
               "id": "e0de7347-49b3-4db1-be6b-214a5d44e9c0"
             }
           ],
@@ -715,7 +715,7 @@
       ],
       "exposures": [
         {
-          "id": "1f459759-8e2b-42e9-8aa9-2636124584cc",
+          "id": "871488cd-bb0d-4e73-a9ed-4c63e6c28bfc",
           "roles": [
             "read"
           ],

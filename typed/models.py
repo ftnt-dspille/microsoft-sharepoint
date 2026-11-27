@@ -169,6 +169,27 @@ class AuditOutput(_Out):
     findings: list[AuditFinding]
 
 
+class SharingSnapshot(_Out):
+    folder_path: str
+    drive_id: str
+    file_count: int
+    exposed_count: int
+    truncated: bool
+    snapshot: str
+    snapshot_b64: str
+
+
+class SnapshotDiff(_Out):
+    drift_count: int
+    added: list[dict]
+    removed: list[dict]
+    new_files: list[str]
+    removed_files: list[str]
+    remediable: list[dict]
+    guest_added: list[str]
+    remediable_count: int
+
+
 OPERATION_MODELS: dict[str, type[BaseModel]] = {
     "health_check": Health,
     "get_site": Site,
@@ -184,4 +205,6 @@ OPERATION_MODELS: dict[str, type[BaseModel]] = {
     "revoke_permission": RevokeOutput,
     "invite_user": InviteOutput,
     "audit_sharing": AuditOutput,
+    "sharing_snapshot": SharingSnapshot,
+    "diff_sharing_snapshot": SnapshotDiff,
 }

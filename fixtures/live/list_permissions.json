@@ -98,13 +98,13 @@
         {
           "kind": "grantedToV2",
           "displayName": "Lab Site Owners",
-          "email": "user@example.test",
+          "email": "Lab user@example.test",
           "id": "6"
         },
         {
           "kind": "grantedTo",
           "displayName": "Lab Site Owners",
-          "email": "user@example.test",
+          "email": "Lab user@example.test",
           "id": "e0de7347-49b3-4db1-be6b-214a5d44e9c0"
         }
       ],

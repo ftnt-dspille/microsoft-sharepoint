@@ -26,7 +26,7 @@ def test_info_json_and_operations_agree(ops):
     info = json.loads((REPO / "info.json").read_text())
     declared = {o["operation"] for o in info["operations"]}
     assert declared == set(ops.operations), "info.json and operations.py disagree"
-    assert info["version"] == "2.0.0"
+    assert info["version"] == "2.1.0"
 
 
 def test_every_operation_has_a_typed_output_model():
@@ -360,3 +360,55 @@ def test_operation_models_reject_a_missing_required_field():
     from typed import OPERATION_MODELS
     with pytest.raises(ValidationError):
         OPERATION_MODELS["delete_file"].model_validate({"deleted": True})
+
+
+# --- permission drift: snapshot and diff ----------------------------------------
+
+def test_snapshot_is_stable_and_diff_finds_a_new_organisation_link(fake, config, ops):
+    import json as _json
+    before = ops.sharing_snapshot(config, {"site_url": SITE, "folder_path": "SOC Lab Seed"})
+    again = ops.sharing_snapshot(config, {"site_url": SITE, "folder_path": "SOC Lab Seed"})
+    assert before["snapshot"] == again["snapshot"]  # equal sharing, equal text
+    fake.grant("SOC Lab Seed/customer-export-TEST.csv", link={"type": "view", "scope": "organization"})
+    after = ops.sharing_snapshot(config, {"site_url": SITE, "folder_path": "SOC Lab Seed"})
+    diff = ops.diff_sharing_snapshot(config, {"previous": before["snapshot_b64"], "current": after["snapshot_b64"]})
+    assert diff["drift_count"] == 1 and diff["remediable_count"] == 1
+    assert diff["remediable"][0]["path"] == "SOC Lab Seed/customer-export-TEST.csv"
+    assert diff["remediable"][0]["exposure"] == "organization_link"
+    assert _json.loads(after["snapshot"])["SOC Lab Seed/customer-export-TEST.csv"]
+
+
+def test_diff_reports_guests_but_does_not_mark_them_remediable(fake, config, ops):
+    before = ops.sharing_snapshot(config, {"site_url": SITE, "folder_path": "SOC Lab Seed"})
+    fake.grant("SOC Lab Seed/quarterly-report.txt", user="outsider#EXT#@contoso.onmicrosoft.com", email="out@example.test")
+    after = ops.sharing_snapshot(config, {"site_url": SITE, "folder_path": "SOC Lab Seed"})
+    diff = ops.diff_sharing_snapshot(config, {"previous": before["snapshot"], "current": after["snapshot"]})
+    assert diff["guest_added"] == ["SOC Lab Seed/quarterly-report.txt"]
+    assert diff["remediable"] == []
+
+
+def test_diff_reports_removed_and_new_files(fake, config, ops):
+    before = ops.sharing_snapshot(config, {"site_url": SITE, "folder_path": "SOC Lab Seed"})
+    ops.delete_file(config, {"site_url": SITE, "file_path": "SOC Lab Seed/payroll-draft-TEST.txt"})
+    fake.add_item(fake_graph.DRIVE_ID, "SOC Lab Seed/new.txt", content=b"n")
+    after = ops.sharing_snapshot(config, {"site_url": SITE, "folder_path": "SOC Lab Seed"})
+    diff = ops.diff_sharing_snapshot(config, {"previous": before["snapshot"], "current": after["snapshot"]})
+    assert "SOC Lab Seed/new.txt" in diff["new_files"]
+    assert "SOC Lab Seed/payroll-draft-TEST.txt" in diff["removed_files"]
+
+
+def test_diff_accepts_base64_snapshots_and_refuses_garbage(fake, config, ops):
+    snap = ops.sharing_snapshot(config, {"site_url": SITE, "folder_path": "SOC Lab Seed"})
+    same = ops.diff_sharing_snapshot(config, {"previous": snap["snapshot_b64"], "current": snap["snapshot_b64"]})
+    assert same["drift_count"] == 0
+    with pytest.raises(ConnectorError, match="must be a snapshot"):
+        ops.diff_sharing_snapshot(config, {"previous": "not json", "current": "{}"})
+
+
+def test_snapshot_outputs_validate_against_the_models(fake, config, ops):
+    from typed import OPERATION_MODELS
+    snap = ops.sharing_snapshot(config, {"site_url": SITE, "folder_path": "SOC Lab Seed"})
+    OPERATION_MODELS["sharing_snapshot"].model_validate(snap)
+    diff = ops.diff_sharing_snapshot(config, {"previous": snap["snapshot"], "current": snap["snapshot"]})
+    OPERATION_MODELS["diff_sharing_snapshot"].model_validate(diff)
+    assert diff["drift_count"] == 0

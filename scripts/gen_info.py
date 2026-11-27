@@ -91,6 +91,15 @@ OPS = [
       {"title": "Send Invitation", "type": "checkbox", "name": "send_invitation", "required": False,
        "description": "Email the invitation (default off)."}],
      {"items": "array of permissions", "count": "integer", "email": "string"}),
+    ("sharing_snapshot", "Sharing Snapshot", "Take a compact snapshot of the sharing of every file under a folder, for permission-drift baselines. Returns the snapshot as a JSON string.", "investigation",
+     [P_SITE, P_LIB, P_FOLDER,
+      {"title": "Recursive", "type": "checkbox", "name": "recursive", "required": False, "description": "Descend into sub-folders (default on)."},
+      {"title": "Max Files", "type": "integer", "name": "max_items", "required": False, "description": "Snapshot at most this many files (default 200, max 1000)."}],
+     {"file_count": "integer", "exposed_count": "integer", "truncated": "boolean", "snapshot": "string (JSON)"}),
+    ("diff_sharing_snapshot", "Diff Sharing Snapshot", "Compare two snapshots and report drift: added and removed sharing entries, new and removed files, and the added link permissions that can be remediated.", "investigation",
+     [{"title": "Previous Snapshot", "type": "text", "name": "previous", "required": True, "description": "Earlier snapshot JSON (from Sharing Snapshot)."},
+      {"title": "Current Snapshot", "type": "text", "name": "current", "required": True, "description": "Current snapshot JSON (from Sharing Snapshot)."}],
+     {"drift_count": "integer", "added": "array", "removed": "array", "new_files": "array", "removed_files": "array", "remediable": "array of link permissions to revoke", "guest_added": "array", "remediable_count": "integer"}),
     ("audit_sharing", "Audit Sharing", "Walk a folder and report every file's sharing exposure. Findings are files with "
      "an anonymous or organisation link, a user link, or any guest grantee.", "investigation",
      [P_SITE, P_LIB, P_FOLDER,
@@ -109,7 +118,7 @@ def _schema(props):
 
 def build():
     info = json.loads((ROOT / "info.json").read_text())
-    info["version"] = "2.0.0"
+    info["version"] = "2.1.0"
     info["label"] = "Microsoft SharePoint"
     info["description"] = (
         "Microsoft SharePoint Online on Microsoft Graph v1.0. Sites, document libraries, folders and files; "

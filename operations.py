@@ -11,6 +11,8 @@ site's default document library.
 
 from __future__ import annotations
 
+import base64
+import json
 from urllib.parse import urlparse
 
 from connectors.core.connector import ConnectorError, get_logger
@@ -421,6 +423,107 @@ def audit_sharing(config, params, **kwargs):
             'folders_pending': len(queue), 'items': audited, 'findings': findings}
 
 
+# --- permission drift: snapshot and diff ----------------------------------------
+# A snapshot is a compact JSON string: {"<drive path>": ["<exposure>|<permission id>|<guest 0/1>", ...]}
+# for every file under the folder. It is stored as a string (for example on an alert record) and
+# compared later by diff_sharing_snapshot. Entries are sorted so equal sharing gives equal text.
+LINK_EXPOSURES = ('anonymous_link', 'organization_link', 'user_link')
+
+
+def _walk_files(client, drive_id: str, folder: str, recursive: bool, max_items: int):
+    """Yield (path, drive item, permission outs) for each file under folder, capped at max_items."""
+    queue, seen = [folder], 0
+    while queue and seen < max_items:
+        current = queue.pop(0)
+        for child in client.collect(_folder_children_url(drive_id, current)):
+            rel = (current + '/' + child['name']).strip('/') if current else child['name']
+            if 'folder' in child:
+                if recursive:
+                    queue.append(rel)
+                continue
+            if seen >= max_items:
+                return
+            seen += 1
+            perms = [_permission_out(p, _internal_domains(client.config)) for p in client.collect(
+                '/drives/{0}/items/{1}/permissions'.format(drive_id, child['id']))]
+            yield rel, child, perms
+
+
+def _entry(perm: dict) -> str:
+    return '{0}|{1}|{2}'.format(perm['exposure'], perm['id'], 1 if perm['externalGrantee'] else 0)
+
+
+def sharing_snapshot(config, params, **kwargs):
+    """Compact, stable snapshot of the sharing of every file under a folder."""
+    client, site, drive = _context(config, params, kwargs)
+    folder = _text(params, 'folder_path')
+    recursive = _bool(params, 'recursive', True)
+    max_items = _int(params, 'max_items', 200, MAX_AUDIT_ITEMS)
+    snapshot, truncated = {}, False
+    for rel, child, perms in _walk_files(client, drive['id'], folder, recursive, max_items):
+        snapshot[rel] = sorted(_entry(p) for p in perms)
+    if len(snapshot) >= max_items:
+        truncated = True
+    text = json.dumps(snapshot, sort_keys=True, separators=(',', ':'))
+    exposed = sum(1 for entries in snapshot.values()
+                  if any(e.split('|')[0] in LINK_EXPOSURES or e.endswith('|1') for e in entries))
+    return {'folder_path': folder, 'drive_id': drive['id'], 'file_count': len(snapshot),
+            'exposed_count': exposed, 'truncated': truncated, 'snapshot': text,
+            'snapshot_b64': base64.b64encode(text.encode('utf-8')).decode('ascii')}
+
+
+def _snapshot_param(params: dict, key: str) -> dict:
+    """A snapshot from a parameter: base64 of the JSON (snapshot_b64), or the JSON itself.
+
+    The platform strips double quotes from text parameters, so playbooks pass snapshot_b64.
+    """
+    raw = _text(params, key, required=True)
+    try:
+        text = base64.b64decode(raw, validate=True).decode('utf-8')
+        return json.loads(text)
+    except (ValueError, UnicodeDecodeError):
+        pass
+    try:
+        return json.loads(raw)
+    except ValueError as error:
+        raise ConnectorError('{0} must be a snapshot (snapshot_b64 or snapshot JSON): {1}'.format(key, error))
+
+
+def diff_sharing_snapshot(config, params, **kwargs):
+    """Compare two snapshots (from sharing_snapshot). Reports what drifted since the earlier one.
+
+    remediable lists only link permissions that were added (anonymous, organisation or user
+    links): those are safe to revoke automatically. Guest grants are reported, not remediated.
+    """
+    previous = _snapshot_param(params, 'previous')
+    current = _snapshot_param(params, 'current')
+    added, removed, remediable, guest_added = [], [], [], []
+    new_files = sorted(f for f in current if f not in previous)
+    removed_files = sorted(f for f in previous if f not in current)
+    for path in sorted(current):
+        before = set(previous.get(path, []))
+        for entry in current[path]:
+            if entry in before:
+                continue
+            exposure, perm_id, guest = entry.split('|')
+            added.append({'path': path, 'exposure': exposure, 'permission_id': perm_id, 'guest': guest == '1'})
+            if exposure in LINK_EXPOSURES:
+                remediable.append({'path': path, 'permission_id': perm_id, 'exposure': exposure})
+            if guest == '1':
+                guest_added.append(path)
+    for path in sorted(previous):
+        if path not in current:
+            continue
+        for entry in previous[path]:
+            if entry not in set(current[path]):
+                exposure, perm_id, guest = entry.split('|')
+                removed.append({'path': path, 'exposure': exposure, 'permission_id': perm_id})
+    drift = len(added) + len(removed) + len(new_files) + len(removed_files)
+    return {'drift_count': drift, 'added': added, 'removed': removed, 'new_files': new_files,
+            'removed_files': removed_files, 'remediable': remediable,
+            'guest_added': sorted(set(guest_added)), 'remediable_count': len(remediable)}
+
+
 # --- FortiSOAR attachment bridge (lazy imports, stubbed in offline tests) -----
 
 def store_attachment(name: str, content: bytes) -> dict:
@@ -469,4 +572,6 @@ operations = {
     'revoke_permission': revoke_permission,
     'invite_user': invite_user,
     'audit_sharing': audit_sharing,
+    'sharing_snapshot': sharing_snapshot,
+    'diff_sharing_snapshot': diff_sharing_snapshot,
 }

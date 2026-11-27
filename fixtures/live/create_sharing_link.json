@@ -1,15 +1,15 @@
 {
-  "id": "4eb08641-4069-42a6-941f-92f49577b43d",
+  "id": "f7d85609-e38e-47cf-9a31-55ecd2678daa",
   "roles": [
     "read"
   ],
   "linkType": "view",
-  "linkScope": "organization",
-  "webUrl": "https://contoso.sharepoint.com/:t:/s/lab-site/IQA3DSx3bfTBR5abfmTQijN_AfZoTl8EDkqKdaFAw6RfvtY",
+  "linkScope": "anonymous",
+  "webUrl": "https://contoso.sharepoint.com/:x:/s/Lab Site/IQCbWhL-VwHqS7xPIWH4iXoDAXzN9PiL17Wk4pkPUuvz4Ng",
   "inherited": false,
   "grantees": [],
-  "exposure": "organization_link",
+  "exposure": "anonymous_link",
   "externalGrantee": false,
   "expirationDateTime": null,
-  "file_path": "SOC Lab Seed/macro-invoice-TEST.txt"
+  "file_path": "SOC Lab Seed/customer-export-TEST.csv"
 }

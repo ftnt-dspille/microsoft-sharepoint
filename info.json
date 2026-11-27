@@ -1,7 +1,7 @@
 {
   "name": "microsoft-sharepoint",
   "label": "Microsoft SharePoint",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Microsoft SharePoint Online on Microsoft Graph v1.0. Sites, document libraries, folders and files; download a file as a FortiSOAR attachment and upload one back; search a library; read who can reach a file and revoke or grant access; create sharing links; and audit a folder's sharing exposure for oversharing reviews. Application-only (client credentials): the app needs Sites.ReadWrite.All and Files.ReadWrite.All with admin consent. Replaces the legacy SharePoint ACS flow of 1.0.0.",
   "publisher": "Fortinet",
   "cs_approved": false,
@@ -698,6 +698,121 @@
           },
           "email": {
             "description": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "sharing_snapshot",
+      "title": "Sharing Snapshot",
+      "description": "Take a compact snapshot of the sharing of every file under a folder, for permission-drift baselines. Returns the snapshot as a JSON string.",
+      "enabled": true,
+      "annotation": "sharing_snapshot",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": true,
+          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        },
+        {
+          "title": "Document Library",
+          "type": "text",
+          "name": "library",
+          "required": false,
+          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+        },
+        {
+          "title": "Folder Path",
+          "type": "text",
+          "name": "folder_path",
+          "required": false,
+          "description": "(Optional) Folder path inside the library. Default: library root."
+        },
+        {
+          "title": "Recursive",
+          "type": "checkbox",
+          "name": "recursive",
+          "required": false,
+          "description": "Descend into sub-folders (default on)."
+        },
+        {
+          "title": "Max Files",
+          "type": "integer",
+          "name": "max_items",
+          "required": false,
+          "description": "Snapshot at most this many files (default 200, max 1000)."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "file_count": {
+            "description": "integer"
+          },
+          "exposed_count": {
+            "description": "integer"
+          },
+          "truncated": {
+            "description": "boolean"
+          },
+          "snapshot": {
+            "description": "string (JSON)"
+          }
+        }
+      }
+    },
+    {
+      "operation": "diff_sharing_snapshot",
+      "title": "Diff Sharing Snapshot",
+      "description": "Compare two snapshots and report drift: added and removed sharing entries, new and removed files, and the added link permissions that can be remediated.",
+      "enabled": true,
+      "annotation": "diff_sharing_snapshot",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Previous Snapshot",
+          "type": "text",
+          "name": "previous",
+          "required": true,
+          "description": "Earlier snapshot JSON (from Sharing Snapshot)."
+        },
+        {
+          "title": "Current Snapshot",
+          "type": "text",
+          "name": "current",
+          "required": true,
+          "description": "Current snapshot JSON (from Sharing Snapshot)."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "drift_count": {
+            "description": "integer"
+          },
+          "added": {
+            "description": "array"
+          },
+          "removed": {
+            "description": "array"
+          },
+          "new_files": {
+            "description": "array"
+          },
+          "removed_files": {
+            "description": "array"
+          },
+          "remediable": {
+            "description": "array of link permissions to revoke"
+          },
+          "guest_added": {
+            "description": "array"
+          },
+          "remediable_count": {
+            "description": "integer"
           }
         }
       }
