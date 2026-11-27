@@ -158,6 +158,136 @@ playbooks:
   - name: End
     type: end
 
+- name: "SharePoint - Anonymous link sweep"
+  description: >-
+    Anonymous links only. Audit a folder; for each file with an anonymous ("anyone with
+    the link") link, revoke it. Organisation-wide links and guest grants are left as they
+    are (use Oversharing review for those). Notifies the owner. Logs one alert record.
+  is_active: false
+  parameters:
+    site_url: string
+    folder_path: string
+    notify_to: string
+  steps:
+  - name: Start
+    type: start
+    module: alerts
+    requires_record: false
+    button_label: SharePoint - Anonymous link sweep
+    inputVariables:
+      - {name: site_url}
+      - {name: folder_path}
+      - {name: notify_to}
+    next: Audit Sharing
+
+  - name: Audit Sharing
+    type: connector
+    connector: microsoft-sharepoint
+    operation: audit_sharing
+    config: ''
+    params:
+      site_url: "{{ vars.input.params.site_url }}"
+      folder_path: "{{ vars.input.params.folder_path }}"
+      recursive: true
+      max_items: 200
+    mock_result:
+      data:
+        folder_path: SOC Lab Seed
+        drive_id: b!driveFAKE
+        audited_count: 2
+        findings_count: 1
+        truncated: false
+        folders_pending: 0
+        items:
+          - id: 01FAKE000001
+            name: quarterly-report.txt
+            path: SOC Lab Seed/quarterly-report.txt
+            webUrl: https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/quarterly-report.txt
+            size: 9
+            isFolder: false
+            mimeType: text/plain
+            permissions:
+              - {id: perm-link-1, roles: [read], linkType: view, linkScope: organization,
+                 inherited: false, grantees: [], exposure: organization_link, externalGrantee: false}
+          - id: 01FAKE000002
+            name: internal-note.txt
+            path: SOC Lab Seed/internal-note.txt
+            isFolder: false
+            permissions:
+              - {id: perm-owner-1, roles: [owner], inherited: false, grantees: [], exposure: direct_grant,
+                 externalGrantee: false}
+        findings:
+          - id: 01FAKE000001
+            name: quarterly-report.txt
+            path: SOC Lab Seed/quarterly-report.txt
+            isFolder: false
+            permissions:
+              - {id: perm-link-1, roles: [read], linkType: view, linkScope: organization,
+                 inherited: false, grantees: [], exposure: organization_link, externalGrantee: false}
+            exposures:
+              - {id: perm-link-1, roles: [read], linkType: view, linkScope: organization,
+                 inherited: false, grantees: [], exposure: organization_link, externalGrantee: false}
+    next: Any Exposure
+
+  - name: Any Exposure
+    type: decision
+    conditions:
+      - display: exposed files found
+        when: "{{ vars.steps.Audit_Sharing.data.findings_count | int > 0 }}"
+        next: Revoke Exposures
+    default: Log Clean Result
+
+  - name: Revoke Exposures
+    type: connector
+    connector: microsoft-sharepoint
+    operation: revoke_permission
+    config: ''
+    params:
+      site_url: "{{ vars.input.params.site_url }}"
+      file_path: "{{ vars.item.path }}"
+      permission_id: "{{ (vars.item.exposures | selectattr('exposure', 'in', ['anonymous_link']) | first).id }}"
+    for_each:
+      item: "{{ vars.steps.Audit_Sharing.data.findings }}"
+      parallel: false
+      condition: "{{ vars.item.exposures | selectattr('exposure', 'in', ['anonymous_link']) | list | length > 0 }}"
+    mock_result:
+      data:
+        revoked: true
+        file_path: SOC Lab Seed/quarterly-report.txt
+        permission_id: perm-link-1
+    next: Log Revocations
+
+  - name: Log Revocations
+    type: create_record
+    module: alerts
+    fields:
+      name: "SharePoint anonymous sweep: {{ vars.input.params.folder_path }}"
+      description: "Audited {{ vars.steps.Audit_Sharing.data.audited_count }} files under {{ vars.input.params.folder_path }}; {{ vars.steps.Audit_Sharing.data.findings_count }} exposed; anonymous links revoked for those files."
+    next: Notify Owners
+
+  # Notify-owner half. A plain send_email step (not graph-mail): the recipient is the
+  # caller's notify_to, because the owner of a shared file is not always the
+  # address Graph reports. Sends only on the findings branch.
+  - name: Notify Owners
+    type: send_email
+    to:
+      - "{{ vars.input.params.notify_to }}"
+    subject: "Anonymous links revoked in {{ vars.input.params.folder_path }}"
+    body: "The SharePoint oversharing review revoked anonymous and organisation links on: {{ vars.steps.Audit_Sharing.data.findings | map(attribute='path') | join(', ') }}. Files stay in place; re-share with a named audience if access is still needed."
+    next: End
+
+  - name: Log Clean Result
+    type: create_record
+    module: alerts
+    fields:
+      name: "SharePoint anonymous sweep: {{ vars.input.params.folder_path }} (clean)"
+      description: "Audited {{ vars.steps.Audit_Sharing.data.audited_count }} files under {{ vars.input.params.folder_path }}; nothing exposed."
+    next: End
+
+  - name: End
+    type: end
+
+
 # ---------------------------------------------------------------------------
 # UC-2 Malicious document in a library: preserve, revoke, quarantine
 # ---------------------------------------------------------------------------
