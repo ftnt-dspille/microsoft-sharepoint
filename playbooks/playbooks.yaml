@@ -233,7 +233,7 @@ playbooks:
     type: decision
     conditions:
       - display: exposed files found
-        when: "{{ vars.steps.Audit_Sharing.data.findings_count | int > 0 }}"
+        when: "{{ vars.steps.Audit_Sharing.data.findings | map(attribute='exposures') | map('selectattr', 'exposure', 'equalto', 'anonymous_link') | map('list') | map('length') | sum > 0 }}"
         next: Revoke Exposures
     default: Log Clean Result
 

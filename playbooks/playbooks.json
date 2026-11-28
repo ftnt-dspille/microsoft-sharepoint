@@ -37,7 +37,7 @@
             "notify_to"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795818164,
+          "lastModifyDate": 1795873433,
           "collection": "/api/3/workflow_collections/2828abd7-613e-56f7-969a-9ea13eb8feac",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/79a87f9a-b533-5d6c-9e99-4c72e30f5415",
@@ -380,7 +380,7 @@
             "notify_to"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795818164,
+          "lastModifyDate": 1795873433,
           "collection": "/api/3/workflow_collections/2828abd7-613e-56f7-969a-9ea13eb8feac",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/82000e32-874f-5bc8-a2e4-0f2276b031e3",
@@ -478,7 +478,7 @@
                 "conditions": [
                   {
                     "option": "exposed files found",
-                    "condition": "{{ vars.steps.Audit_Sharing.data.findings_count | int > 0 }}",
+                    "condition": "{{ vars.steps.Audit_Sharing.data.findings | map(attribute='exposures') | map('selectattr', 'exposure', 'equalto', 'anonymous_link') | map('list') | map('length') | sum > 0 }}",
                     "step_iri": "/api/3/workflow_steps/db4b9a17-d4be-5bdb-b7a3-e29b6545baf9",
                     "step_name": "Revoke Exposures"
                   },
@@ -722,7 +722,7 @@
             "file_path"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795818164,
+          "lastModifyDate": 1795873433,
           "collection": "/api/3/workflow_collections/2828abd7-613e-56f7-969a-9ea13eb8feac",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/30f8b87f-b5de-567c-8379-50fa2f72bdf6",
@@ -1125,7 +1125,7 @@
             "folder_path"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795818164,
+          "lastModifyDate": 1795873433,
           "collection": "/api/3/workflow_collections/2828abd7-613e-56f7-969a-9ea13eb8feac",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/444cbcec-b793-51fc-b5dc-a7e8706f92db",
@@ -1734,7 +1734,7 @@
             "notify_to"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795818164,
+          "lastModifyDate": 1795873433,
           "collection": "/api/3/workflow_collections/2828abd7-613e-56f7-969a-9ea13eb8feac",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/d9746388-4953-59e1-8c50-04e654c42150",
@@ -2251,7 +2251,7 @@
             "notify_to"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795818164,
+          "lastModifyDate": 1795873433,
           "collection": "/api/3/workflow_collections/2828abd7-613e-56f7-969a-9ea13eb8feac",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/fb7f2ecc-b3a3-53f2-88c7-8e4435cc7384",
@@ -2556,7 +2556,7 @@
             "expected_sha256"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795818164,
+          "lastModifyDate": 1795873433,
           "collection": "/api/3/workflow_collections/2828abd7-613e-56f7-969a-9ea13eb8feac",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/10baee67-5556-5644-8676-987ffdda2fbb",
