@@ -1,7 +1,7 @@
-# Microsoft SharePoint and OneDrive connector (4.0.2)
+# Microsoft SharePoint and OneDrive connector (4.0.3)
 
 FortiSOAR connector for SharePoint Online and OneDrive on Microsoft Graph v1.0. Application
-permissions only (client credentials). Replaces the ACS-based 1.0.0 connector. Version 4.0.2
+permissions only (client credentials). Replaces the ACS-based 1.0.0 connector. Version 4.0.3
 also replaces `microsoft-onedrive-v2` (3.0.0): one operation set, with a target of
 `drive_id`, `user_id` (personal OneDrive) or `site_url` + `library` on every file operation.
 

@@ -113,10 +113,14 @@ class Ctx:
 
     # --- playbook runs ----------------------------------------------------------------
     def uuid(self, key: str) -> str:
-        pb = self.c.playbooks.resolve(PB[key])
-        if not pb:
-            sys.exit("playbook not deployed: " + PB[key])
-        return pb["@id"].rsplit("/", 1)[-1]
+        """uuid of the playbook as compiled into playbooks.json (the copy deployed from this repo).
+        resolve() by name can return a same-named playbook in another collection (a legacy copy)."""
+        import json
+        envelope = json.loads((Path(__file__).resolve().parent.parent / "playbooks" / "playbooks.json").read_text())
+        for wf in envelope["data"][0]["workflows"]:
+            if wf.get("name") == PB[key]:
+                return wf["uuid"]
+        sys.exit("playbook not in playbooks.json: " + PB[key])
 
     def run(self, key: str, inputs: dict, gate: tuple | None = None, timeout: int = 300) -> dict:
         """Trigger the playbook by uuid. With gate=(decision,), answer the first manual_input gate
@@ -149,12 +153,13 @@ class Ctx:
 
 def summarise(result) -> dict:
     status = getattr(result, "status", None) or (result.get("status") if isinstance(result, dict) else None)
+    pk = getattr(result, "pk", None) or (result.get("pk") if isinstance(result, dict) else None)
     steps = {}
     for s in getattr(result, "steps", None) or []:
         name = s.get("name") if isinstance(s, dict) else getattr(s, "name", "")
         st = s.get("status") if isinstance(s, dict) else getattr(s, "status", "")
         steps[str(name)] = str(st)
-    return {"status": status, "steps": steps}
+    return {"status": status, "steps": steps, "pk": pk}
 
 
 def expect(out: dict, must: list[str], must_not: list[str] = ()) -> str:
@@ -361,8 +366,13 @@ def b_od_archive(x: Ctx, match: bool):
         x.put(x.site_t(), f, token + "-two.txt")
         query = token
         # wait until the search index returns the new files (index lag after upload), up to 10 minutes
+        hits = 0
         for _ in range(40):
-            hits = x.op("search_files", x.site_t(query=query, library="", limit=10)).get("count", 0)
+            try:
+                hits = x.op("search_files", x.site_t(query=query, library="", limit=10)).get("count", 0)
+            except Exception as error:  # transient Graph search errors: keep polling
+                print("  search poll error (retrying):", str(error)[:80])
+                hits = 0
             if hits >= 2:
                 break
             time.sleep(15)
@@ -370,6 +380,12 @@ def b_od_archive(x: Ctx, match: bool):
     else:
         query = "lrnomatch" + x.tag.replace("-", "")
     out = x.run("od-archive", {"site_url": x.site, "library": "", "query": query, "archive_folder": archive})
+    if out.get("pk"):  # the Jinja context the decision saw: the search output and its isFolder flags
+        ctx = x.c.playbooks.run_env(str(out["pk"]))
+        d = ctx.model_dump() if hasattr(ctx, "model_dump") else ctx
+        found = ((d.get("steps") or {}).get("Search_Files") or {}).get("result", {}).get("data", {})
+        print("  decision input: search count", found.get("count"), "items",
+              [(i.get("name"), i.get("isFolder")) for i in found.get("items", [])][:5])
     if match:
         return out, expect(out, ["Search Files", "Any Files", "Archive Files", "Log Archived"], ["Log No Matches"])
     return out, expect(out, ["Search Files", "Any Files", "Log No Matches"], ["Archive Files", "Log Archived"])

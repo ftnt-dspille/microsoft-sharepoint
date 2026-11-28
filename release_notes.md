@@ -1,5 +1,9 @@
 # Microsoft SharePoint connector: release notes
 
+## 4.0.3
+
+- Search Files: files were reported as folders (search hits carry an empty folder facet), so the archive playbook never archived a match. The folder flag now tests the facet's value.
+
 ## 4.0.2
 
 - Dropdowns: the Document Library parameter fills its dropdown from the new hidden operation

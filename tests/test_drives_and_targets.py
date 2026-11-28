@@ -185,3 +185,11 @@ def test_library_parameter_names_its_dropdown_and_the_dropdown_op_is_hidden():
             if param["name"] == "library":
                 assert param.get("apiOperation") == "list_site_libraries", op["operation"]
                 assert param.get("apiOnchange") is True, op["operation"]
+
+
+def test_search_hit_for_a_file_is_not_a_folder(ops):
+    """Search hits are rebuilt with "folder": None on files; the folder flag must test the value."""
+    item = ops._item_out({'id': 'f1', 'name': 'one.txt', 'file': {'mimeType': 'text/plain'}, 'folder': None})
+    assert item['isFolder'] is False
+    folder = ops._item_out({'id': 'd1', 'name': 'Reports', 'folder': {'childCount': 3}, 'file': None})
+    assert folder['isFolder'] is True and folder['childCount'] == 3

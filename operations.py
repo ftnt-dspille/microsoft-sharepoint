@@ -1,4 +1,4 @@
-"""Operations of the Microsoft SharePoint and OneDrive connector (4.0.2, Microsoft Graph v1.0).
+"""Operations of the Microsoft SharePoint and OneDrive connector (4.0.3, Microsoft Graph v1.0).
 
 Every operation takes (config, params, **kwargs) and returns a plain dict that
 typed/models.py validates (OPERATION_MODELS maps operation name to model).
@@ -213,7 +213,8 @@ def _item_out(item: dict, folder_path: str = '') -> dict:
     return {
         'id': item.get('id'), 'name': name, 'path': path,
         'webUrl': item.get('webUrl'), 'size': item.get('size'),
-        'isFolder': 'folder' in item, 'childCount': (item.get('folder') or {}).get('childCount'),
+        # search hits carry "folder": null on files, so test the value, not the key
+        'isFolder': bool(item.get('folder')) and not item.get('file'), 'childCount': (item.get('folder') or {}).get('childCount'),
         'mimeType': (item.get('file') or {}).get('mimeType'),
         'createdDateTime': item.get('createdDateTime'),
         'lastModifiedDateTime': item.get('lastModifiedDateTime'),

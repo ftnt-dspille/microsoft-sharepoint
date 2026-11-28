@@ -221,7 +221,7 @@ def _schema(props):
 
 def build():
     info = json.loads((ROOT / "info.json").read_text())
-    info["version"] = "4.0.2"
+    info["version"] = "4.0.3"
     info["label"] = "Microsoft SharePoint and OneDrive v2"
     info["name"] = "microsoft-sharepoint-v2"
     info["description"] = (
