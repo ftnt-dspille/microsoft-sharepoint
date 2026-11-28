@@ -659,6 +659,14 @@ playbooks:
   steps:
   - name: Start
     type: start
+    module: alerts
+    requires_record: false
+    button_label: SharePoint - Site governance check
+    inputVariables:
+      - {name: group_id}
+      - {name: naming_prefix}
+      - {name: owner_upn}
+      - {name: notify_to}
     next: Get Governance
 
   - name: Get Governance

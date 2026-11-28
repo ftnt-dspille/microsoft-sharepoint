@@ -37,7 +37,7 @@
             "notify_to"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795891897,
+          "lastModifyDate": 1795904038,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/7db38637-657c-546d-b01e-16b4ad1c43f9",
@@ -380,7 +380,7 @@
             "notify_to"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795891897,
+          "lastModifyDate": 1795904038,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/fe6a4a7f-395a-51a0-94fd-1e978d29285f",
@@ -722,7 +722,7 @@
             "file_path"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795891897,
+          "lastModifyDate": 1795904038,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/7b98fd94-4a6a-5965-afc3-b81f209925f7",
@@ -1125,7 +1125,7 @@
             "folder_path"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795891897,
+          "lastModifyDate": 1795904038,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/85de6bf2-35a2-51c8-afa5-947eaaa4d35c",
@@ -1734,7 +1734,7 @@
             "notify_to"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795891897,
+          "lastModifyDate": 1795904038,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/9e9a7da5-58ac-5335-920b-a29eb7ef98ae",
@@ -1744,16 +1744,59 @@
               "name": "Start",
               "description": null,
               "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "group_id"
+                  },
+                  {
+                    "name": "naming_prefix"
+                  },
+                  {
+                    "name": "owner_upn"
+                  },
+                  {
+                    "name": "notify_to"
+                  }
+                ],
+                "title": "SharePoint - Site governance check",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "87c540e5-88fb-591a-9fbc-2e20c3a1d33f",
                 "step_variables": {
                   "input": {
-                    "params": []
+                    "params": {
+                      "group_id": "{{vars.request.data[\"group_id\"]}}",
+                      "naming_prefix": "{{vars.request.data[\"naming_prefix\"]}}",
+                      "owner_upn": "{{vars.request.data[\"owner_upn\"]}}",
+                      "notify_to": "{{vars.request.data[\"notify_to\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
                   }
                 }
               },
               "status": null,
               "top": "120",
               "left": "200",
-              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
               "group": null,
               "uuid": "9e9a7da5-58ac-5335-920b-a29eb7ef98ae"
             },
@@ -2251,7 +2294,7 @@
             "notify_to"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795891897,
+          "lastModifyDate": 1795904038,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/5b39f04f-1987-5eb6-a799-b2aab99ef57d",
@@ -2556,7 +2599,7 @@
             "expected_sha256"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795891897,
+          "lastModifyDate": 1795904038,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/de6a23b4-0b95-541d-a707-0045e22bb57b",
@@ -3052,7 +3095,7 @@
             "dst_folder"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795891897,
+          "lastModifyDate": 1795904038,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/71506bb2-b5e5-5fa5-8c47-990d05b2b23a",
@@ -3368,7 +3411,7 @@
             "file_path"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795891897,
+          "lastModifyDate": 1795904038,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/2ff95a90-e322-5a85-a6f9-ec143f15b2ee",
@@ -3673,7 +3716,7 @@
             "file_path"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795891897,
+          "lastModifyDate": 1795904038,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/e1e7d627-4ecb-55bb-b0af-5285e23b4cdd",
@@ -3974,7 +4017,7 @@
             "archive_folder"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795891897,
+          "lastModifyDate": 1795904038,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/eddf3e39-4e32-5233-b0fb-af442947024c",

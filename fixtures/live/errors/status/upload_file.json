@@ -1,0 +1,25 @@
+{
+  "op": "upload_file",
+  "version": "4.0.3",
+  "classes": {
+    "404": {
+      "source": "live",
+      "error": "Graph 404 itemNotFound: The resource could not be found. Connector :: microsoft-sharepoint-v2V4.0.3"
+    },
+    "401": {
+      "source": "synthetic",
+      "error": "Graph 401 InvalidAuthenticationToken: Access token is empty or invalid.",
+      "basis": "not produced live by this tenant in this run"
+    },
+    "403": {
+      "source": "synthetic",
+      "error": "Graph 403 accessDenied: Access denied.",
+      "basis": "not produced live by this tenant in this run"
+    },
+    "429": {
+      "source": "synthetic",
+      "error": "Graph 429 TooManyRequests: Too many requests. Retry after the Retry-After delay.",
+      "basis": "not produced live by this tenant in this run"
+    }
+  }
+}

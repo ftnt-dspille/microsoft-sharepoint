@@ -74,3 +74,26 @@ def test_every_operation_is_called_by_an_offline_test():
 def test_blocked_exceptions_are_real_and_explained():
     assert all(reason.strip() for reason in BLOCKED_LIVE.values())
     assert set(BLOCKED_LIVE) <= set(OPS)
+
+
+STATUS_DIR = FIX / "errors" / "status"
+
+
+def test_every_operation_has_error_mocks_for_401_403_404_429():
+    """Each op names a source (live = produced by the tenant in the sweep, synthetic = labelled) for each HTTP class."""
+    problems = []
+    for op in OPS:
+        path = STATUS_DIR / (op + ".json")
+        if not path.exists():
+            problems.append(op + ": no fixtures/live/errors/status/%s.json" % op)
+            continue
+        classes = json.loads(path.read_text()).get("classes", {})
+        for code in ("401", "403", "404", "429"):
+            row = classes.get(code)
+            if not row:
+                problems.append("%s: no %s mock" % (op, code))
+            elif row.get("source") not in ("live", "synthetic"):
+                problems.append("%s: %s mock must say source live or synthetic" % (op, code))
+            elif code not in str(row.get("error") or ""):
+                problems.append("%s: %s mock text does not name the status" % (op, code))
+    assert not problems, "\n".join(problems)

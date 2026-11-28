@@ -1,0 +1,368 @@
+{
+  "connector": "microsoft-sharepoint-v2",
+  "version": "4.0.3",
+  "ops_total": 33,
+  "ops": [
+    {
+      "op": "health_check",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "get_site",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "get_lists",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "list_site_libraries",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "list_drives",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "get_drive",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "list_folder",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "search_files",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "get_file_metadata",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "read_file_content",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "upload_file",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "delete_file",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "list_permissions",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "create_sharing_link",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "revoke_permission",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "invite_user",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "sharing_snapshot",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "diff_sharing_snapshot",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "list_recent_sites",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "get_site_governance",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "add_group_owner",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "set_group_visibility",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "audit_sharing",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "create_folder",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "move_item",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "copy_item",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "list_versions",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "restore_version",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "get_list_item",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "create_list_item",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "update_list_item",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "upload_file_large",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "sweep-1"
+    }
+  ],
+  "branches": [
+    {
+      "branch": "ovr-clean",
+      "playbook": "SharePoint - Oversharing review and revoke",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "501794"
+    },
+    {
+      "branch": "ovr-exposed",
+      "playbook": "SharePoint - Oversharing review and revoke",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "501805"
+    },
+    {
+      "branch": "anon-clean",
+      "playbook": "SharePoint - Anonymous link sweep",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "501816"
+    },
+    {
+      "branch": "anon-exposed",
+      "playbook": "SharePoint - Anonymous link sweep",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "501827"
+    },
+    {
+      "branch": "mal-present",
+      "playbook": "SharePoint - Malicious document quarantine",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "501838"
+    },
+    {
+      "branch": "mal-notfound",
+      "playbook": "SharePoint - Malicious document quarantine",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "501849"
+    },
+    {
+      "branch": "drift-createbaseline",
+      "playbook": "SharePoint - Permission drift baseline and remediation",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "501850"
+    },
+    {
+      "branch": "drift-nodrift",
+      "playbook": "SharePoint - Permission drift baseline and remediation",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "501870"
+    },
+    {
+      "branch": "drift-approve",
+      "playbook": "SharePoint - Permission drift baseline and remediation",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "501884"
+    },
+    {
+      "branch": "drift-reject",
+      "playbook": "SharePoint - Permission drift baseline and remediation",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "501906"
+    },
+    {
+      "branch": "gov-parent-none",
+      "playbook": "SharePoint - New site governance",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "501917"
+    },
+    {
+      "branch": "rt-match",
+      "playbook": "SharePoint - File quarantine round trip",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "501929"
+    },
+    {
+      "branch": "rt-mismatch",
+      "playbook": "SharePoint - File quarantine round trip",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "501939"
+    },
+    {
+      "branch": "rt-uploadfail",
+      "playbook": "SharePoint - File quarantine round trip",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "501954"
+    },
+    {
+      "branch": "od-handoff-empty",
+      "playbook": "OneDrive - Departing user handoff",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "501978"
+    },
+    {
+      "branch": "od-handoff-files",
+      "playbook": "OneDrive - Departing user handoff",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "501992"
+    },
+    {
+      "branch": "od-share-clean",
+      "playbook": "OneDrive - Sharing exposure response",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "502010"
+    },
+    {
+      "branch": "od-share-exposed",
+      "playbook": "OneDrive - Sharing exposure response",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "502021"
+    },
+    {
+      "branch": "od-version-none",
+      "playbook": "OneDrive - Version rollback",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "502032"
+    },
+    {
+      "branch": "od-version-restore",
+      "playbook": "OneDrive - Version rollback",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "502044"
+    },
+    {
+      "branch": "od-archive-match",
+      "playbook": "OneDrive - Search and archive",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "502082"
+    },
+    {
+      "branch": "od-archive-none",
+      "playbook": "OneDrive - Search and archive",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "502093"
+    },
+    {
+      "branch": "gov-child",
+      "playbook": "SharePoint - Site governance check",
+      "version": "4.0.3",
+      "status": "pass",
+      "ref": "502863"
+    }
+  ]
+}

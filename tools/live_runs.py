@@ -13,7 +13,7 @@ Usage:
 
 Env keys read (never printed): M365_SHAREPOINT_SITE_URL, M365_TEST_USER_UPN, M365_NOTIFY_TO (optional).
 PYFSR_INSTANCE selects the box (default 159). SHAREPOINT_BOX_VERSION selects the installed version
-(default 4.0.1). The connector configuration is "SharePoint v2 lab (SOAR Lab site)".
+(default 4.0.3). The connector configuration is "SharePoint v2 lab (SOAR Lab site)".
 """
 from __future__ import annotations
 
@@ -27,7 +27,9 @@ from pathlib import Path
 
 CONN = "microsoft-sharepoint-v2"
 CONFIG = "SharePoint v2 lab (SOAR Lab site)"
-VERSION = os.environ.get("SHAREPOINT_BOX_VERSION", "4.0.1")
+VERSION = os.environ.get("SHAREPOINT_BOX_VERSION", "4.0.3")
+RECORD = Path(__file__).resolve().parent.parent / "docs" / "live-record.json"
+_CLIENT = None
 ROOT = "SOC Lab Seed"
 PB = {
     "oversharing": "SharePoint - Oversharing review and revoke",
@@ -54,11 +56,19 @@ def load_env(path: str) -> dict:
     return env
 
 
+def shared_client():
+    """One pyfsr client per process, shared by every branch."""
+    global _CLIENT
+    if _CLIENT is None:
+        from pyfsr.instances import InstanceRegistry
+        _CLIENT = InstanceRegistry.load().client(os.environ.get("PYFSR_INSTANCE", "159"))
+        _CLIENT.timeout = 300
+    return _CLIENT
+
+
 class Ctx:
     def __init__(self, env: dict):
-        from pyfsr.instances import InstanceRegistry
-        self.c = InstanceRegistry.load().client(os.environ.get("PYFSR_INSTANCE", "159"))
-        self.c.timeout = 300
+        self.c = shared_client()
         self.site = env["M365_SHAREPOINT_SITE_URL"]
         self.upn = env["M365_TEST_USER_UPN"]
         self.notify = env.get("M365_NOTIFY_TO") or self.upn
@@ -407,6 +417,28 @@ BRANCHES = {
 }
 
 
+PB_KEY_FOR = {"ovr-clean": "oversharing", "ovr-exposed": "oversharing", "anon-clean": "anon",
+              "anon-exposed": "anon", "mal-present": "malicious", "mal-notfound": "malicious",
+              "drift-createbaseline": "drift", "drift-nodrift": "drift", "drift-approve": "drift",
+              "drift-reject": "drift", "gov-parent-none": "gov-parent", "gov-child": "gov-child",
+              "rt-match": "quarantine", "rt-mismatch": "quarantine", "rt-uploadfail": "quarantine",
+              "od-handoff-empty": "od-handoff", "od-handoff-files": "od-handoff", "od-share-clean": "od-share",
+              "od-share-exposed": "od-share", "od-version-none": "od-version", "od-version-restore": "od-version",
+              "od-archive-match": "od-archive", "od-archive-none": "od-archive"}
+
+
+def record_branch(branch: str, playbook: str | None, verdict: str, out: dict) -> None:
+    """Add the branch's run pk and verdict to docs/live-record.json (tracked, sanitised: no names or hosts)."""
+    import json
+    data = json.loads(RECORD.read_text()) if RECORD.exists() else {"ops": [], "branches": []}
+    rows = [r for r in data.get("branches", []) if r.get("branch") != branch]
+    rows.append({"branch": branch, "playbook": PB.get(playbook, ""), "version": VERSION,
+                 "status": "pass" if verdict == "PASS" else ("skip" if verdict.startswith("SKIP") else "fail"),
+                 "ref": str(out.get("pk") or "")})
+    data["branches"] = rows
+    RECORD.write_text(json.dumps(data, indent=2) + "\n")
+
+
 def main(argv: list[str]) -> int:
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -425,15 +457,18 @@ def main(argv: list[str]) -> int:
             sys.exit("unknown branch: " + name)
         x = Ctx(env)
         print("==", name)
+        out, verdict = {}, "ERROR"
         try:
             out, verdict = BRANCHES[name](x)
             print("  status:", out.get("status"))
             print("  steps:", ", ".join("%s=%s" % (k, v) for k, v in out.get("steps", {}).items()))
             print("  verdict:", verdict)
         except Exception as error:  # one branch failing must not stop the others
-            print("  verdict: ERROR", str(error)[:300])
+            verdict = "ERROR: " + str(error)[:300]
+            print("  verdict:", verdict)
         finally:
             x.cleanup()
+        record_branch(name, PB_KEY_FOR.get(name), verdict, out)
     return 0
 
 
