@@ -31,10 +31,29 @@ CFG = [
      "description": "Timeout for each Graph request."},
 ]
 
-P_SITE = {"title": "Site URL", "type": "text", "name": "site_url", "required": True,
-          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."}
+P_SITE_REQ = {"title": "Site URL", "type": "text", "name": "site_url", "required": True,
+              "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."}
+P_SITE = {"title": "Site URL", "type": "text", "name": "site_url", "required": False,
+          "description": "SharePoint site URL (https://contoso.sharepoint.com/sites/soc). Used when no drive_id or user_id is given."}
 P_LIB = {"title": "Document Library", "type": "text", "name": "library", "required": False,
-         "description": "(Optional) Document library name. Default: the site's default library (Documents)."}
+         "description": "(Optional) Document library name with site_url. Default: the site's default library (Documents).",
+         # dropdown fed by the hidden list_site_libraries operation; re-fetched when site_url changes
+         "apiOperation": "list_site_libraries", "apiOnchange": True}
+P_DRIVE = {"title": "Drive ID", "type": "text", "name": "drive_id", "required": False,
+           "description": "(Optional) Graph drive id of any drive (library, OneDrive or group drive). Wins over user_id and site_url."}
+P_USER = {"title": "User ID or UPN", "type": "text", "name": "user_id", "required": False,
+          "description": "(Optional) User id or UPN: that user's personal OneDrive. Used when no drive_id is given."}
+# Every file and folder operation takes one target: drive_id, user_id, or site_url (+ library).
+TARGET = [P_DRIVE, P_USER, P_SITE, P_LIB]
+DST_TARGET = [
+    {"title": "Destination Drive ID", "type": "text", "name": "dst_drive_id", "required": False,
+     "description": "(Optional) Destination drive id for a cross-drive copy. Empty: copy within the source drive."},
+    {"title": "Destination User ID or UPN", "type": "text", "name": "dst_user_id", "required": False,
+     "description": "(Optional) Destination user's personal OneDrive."},
+    {"title": "Destination Site URL", "type": "text", "name": "dst_site_url", "required": False,
+     "description": "(Optional) Destination SharePoint site URL."},
+    {"title": "Destination Library", "type": "text", "name": "dst_library", "required": False,
+     "description": "(Optional) Destination library with dst_site_url."}]
 P_FILE = {"title": "File Path", "type": "text", "name": "file_path", "required": True,
           "description": "Path of the file inside the library, for example SOC Lab Seed/report.txt."}
 P_FOLDER = {"title": "Folder Path", "type": "text", "name": "folder_path", "required": False,
@@ -45,46 +64,54 @@ P_LIMIT = {"title": "Limit", "type": "integer", "name": "limit", "required": Fal
 OPS = [
     ("health_check", "Health Check", "Acquire a Graph token and read the root site.", "health_check", [],
      {"status": "string", "tenant_site": "string", "site_id": "string"}),
-    ("get_site", "Get Site", "Read one SharePoint site by URL.", "get_site", [P_SITE],
+    ("get_site", "Get Site", "Read one SharePoint site by URL.", "get_site", [P_SITE_REQ],
      {"id": "string", "name": "string", "displayName": "string", "webUrl": "string"}),
-    ("get_lists", "Get Lists", "List the lists and libraries of a site.", "get_lists", [P_SITE, P_LIMIT],
+    ("get_lists", "Get Lists", "List the lists and libraries of a site.", "get_lists", [P_SITE_REQ, P_LIMIT],
      {"items": "array of lists", "count": "integer"}),
+    ("list_site_libraries", "List Site Libraries", "Names of the document libraries of a site (feeds the Document Library dropdown; not a playbook step).", "investigation",
+     [P_SITE_REQ], {"items": "array of library names"}),
+    ("list_drives", "List Drives", "List the drives of a user (personal OneDrive and others) or of a site (its document libraries).", "investigation",
+     [{"title": "User ID or UPN", "type": "text", "name": "user_id", "required": False, "description": "User id or UPN. Lists the user's drives."},
+      {"title": "Site URL", "type": "text", "name": "site_url", "required": False, "description": "SharePoint site URL. Lists the site's document libraries."}],
+     {"items": "array of drives", "count": "integer"}),
+    ("get_drive", "Get Drive", "Read the drive a target names (drive_id, user_id, or site_url with library).", "investigation",
+     list(TARGET), {"id": "string", "name": "string", "driveType": "string", "webUrl": "string", "owner": "string"}),
     ("list_folder", "List Folder", "List the children of a folder (or the library root).", "investigation",
-     [P_SITE, P_LIB, P_FOLDER, P_LIMIT], {"items": "array of drive items", "count": "integer"}),
+     [*TARGET, P_FOLDER, P_LIMIT], {"items": "array of drive items", "count": "integer"}),
     ("search_files", "Search Files", "Search a library by name and content (Graph drive search).", "investigation",
-     [P_SITE, P_LIB, {"title": "Query", "type": "text", "name": "query", "required": True,
+     [*TARGET, {"title": "Query", "type": "text", "name": "query", "required": True,
                       "description": "Search text. Graph matches file names and content."}, P_LIMIT],
      {"items": "array of drive items", "count": "integer"}),
     ("get_file_metadata", "Get File Metadata", "Read one file or folder by path.", "investigation",
-     [P_SITE, P_LIB, P_FILE], {"id": "string", "name": "string", "path": "string", "webUrl": "string"}),
+     [*TARGET, P_FILE], {"id": "string", "name": "string", "path": "string", "webUrl": "string"}),
     ("read_file_content", "Download File", "Download a file and store it as a FortiSOAR attachment.", "investigation",
-     [P_SITE, P_LIB, P_FILE], {"attachment": "object", "size": "integer", "name": "string"}),
+     [*TARGET, P_FILE], {"attachment": "object", "size": "integer", "name": "string"}),
     ("upload_file", "Upload File", "Upload a FortiSOAR attachment into a library, replacing a file with the same name.",
-     "remediation", [P_SITE, P_LIB, P_FOLDER,
+     "remediation", [*TARGET, P_FOLDER,
                      {"title": "File Name", "type": "text", "name": "file_name", "required": True,
                       "description": "Name of the file in SharePoint (no slashes)."},
                      {"title": "Attachment", "type": "text", "name": "attachment_id", "required": True,
                       "description": "FortiSOAR attachment id, IRI or file IRI."}],
      {"id": "string", "name": "string", "path": "string", "bytes": "integer"}),
     ("delete_file", "Delete File", "Delete a file (it moves to the site recycle bin).", "remediation",
-     [P_SITE, P_LIB, P_FILE], {"deleted": "boolean", "file_path": "string"}),
+     [*TARGET, P_FILE], {"deleted": "boolean", "file_path": "string"}),
     ("list_permissions", "List Permissions", "List who can reach a file and how (links and grants), with exposure flags.",
-     "investigation", [P_SITE, P_LIB, P_FILE],
+     "investigation", [*TARGET, P_FILE],
      {"items": "array of permissions", "count": "integer", "exposed": "boolean"}),
     ("create_sharing_link", "Create Sharing Link", "Create a view or edit link for a file (anonymous, organization or users).",
-     "remediation", [P_SITE, P_LIB, P_FILE,
+     "remediation", [*TARGET, P_FILE,
                      {"title": "Link Type", "type": "select", "name": "link_type", "required": False,
                       "options": ["view", "edit", "embed"], "description": "Default: view."},
                      {"title": "Scope", "type": "select", "name": "scope", "required": False,
                       "options": ["anonymous", "organization", "users"], "description": "Default: organization."}],
      {"id": "string", "linkScope": "string", "webUrl": "string", "exposure": "string"}),
     ("revoke_permission", "Revoke Permission", "Remove one permission (a link or a grant) from a file.", "remediation",
-     [P_SITE, P_LIB, P_FILE,
+     [*TARGET, P_FILE,
       {"title": "Permission ID", "type": "text", "name": "permission_id", "required": True,
        "description": "Permission id from List Permissions or Audit Sharing."}],
      {"revoked": "boolean", "file_path": "string", "permission_id": "string"}),
     ("invite_user", "Grant File Access", "Grant one user read or write access to a file.", "remediation",
-     [P_SITE, P_LIB, P_FILE,
+     [*TARGET, P_FILE,
       {"title": "Email", "type": "text", "name": "email", "required": True, "description": "Guest or member address."},
       {"title": "Role", "type": "select", "name": "role", "required": False, "options": ["read", "write"],
        "description": "Default: read."},
@@ -92,7 +119,7 @@ OPS = [
        "description": "Email the invitation (default off)."}],
      {"items": "array of permissions", "count": "integer", "email": "string"}),
     ("sharing_snapshot", "Sharing Snapshot", "Take a compact snapshot of the sharing of every file under a folder, for permission-drift baselines. Returns the snapshot as a JSON string.", "investigation",
-     [P_SITE, P_LIB, P_FOLDER,
+     [*TARGET, P_FOLDER,
       {"title": "Recursive", "type": "checkbox", "name": "recursive", "required": False, "description": "Descend into sub-folders (default on)."},
       {"title": "Max Files", "type": "integer", "name": "max_items", "required": False, "description": "Snapshot at most this many files (default 200, max 1000)."}],
      {"file_count": "integer", "exposed_count": "integer", "truncated": "boolean", "snapshot": "string (JSON)"}),
@@ -119,7 +146,7 @@ OPS = [
      {"group_id": "string", "visibility": "string"}),
     ("audit_sharing", "Audit Sharing", "Walk a folder and report every file's sharing exposure. Findings are files with "
      "an anonymous or organisation link, a user link, or any guest grantee.", "investigation",
-     [P_SITE, P_LIB, P_FOLDER,
+     [*TARGET, P_FOLDER,
       {"title": "Recursive", "type": "checkbox", "name": "recursive", "required": False,
        "description": "Descend into sub-folders (default on)."},
       {"title": "Max Files", "type": "integer", "name": "max_items", "required": False,
@@ -127,43 +154,47 @@ OPS = [
      {"audited_count": "integer", "findings_count": "integer", "truncated": "boolean",
       "items": "array of audited files", "findings": "array of exposed files"}),
     ("create_folder", "Create Folder", "Create a folder under a folder (or the library root). Conflict behaviour fail (default) or rename.",
-     "remediation", [P_SITE, P_LIB, P_FOLDER,
+     "remediation", [*TARGET, P_FOLDER,
                      {"title": "Folder Name", "type": "text", "name": "folder_name", "required": True,
                       "description": "Name of the new folder (no slashes)."},
                      {"title": "Conflict Behavior", "type": "select", "name": "conflict_behavior", "required": False,
                       "options": ["fail", "rename"], "description": "Default: fail."}],
      {"id": "string", "name": "string", "path": "string", "webUrl": "string", "driveId": "string", "isFolder": "boolean"}),
     ("move_item", "Move Item", "Move a file or folder to another folder of the library, optionally renaming it.", "remediation",
-     [P_SITE, P_LIB, P_FILE,
+     [*TARGET, P_FILE,
       {"title": "Destination Folder", "type": "text", "name": "destination_folder_path", "required": False,
        "description": "Drive-relative destination folder. Empty moves to the library root."},
       {"title": "New Name", "type": "text", "name": "new_name", "required": False, "description": "Optional new name."}],
      {"path": "string", "previous_path": "string", "name": "string", "webUrl": "string", "driveId": "string"}),
-    ("copy_item", "Copy File", "Copy a file to another folder of the library. Graph copies asynchronously; with wait on (default) the connector polls until the copy completes.",
-     "remediation", [P_SITE, P_LIB, P_FILE,
+    ("copy_item", "Copy File", "Copy a file to another folder. Same drive: a Graph server-side copy (asynchronous; with wait on, default, the connector polls until it completes). With a destination drive (dst_drive_id, dst_user_id or dst_site_url) the bytes are copied to that drive.",
+     "remediation", [*TARGET, P_FILE,
                      {"title": "Destination Folder", "type": "text", "name": "destination_folder_path", "required": False,
                       "description": "Drive-relative destination folder. Empty copies to the library root."},
                      {"title": "New Name", "type": "text", "name": "new_name", "required": False, "description": "Optional name for the copy."},
                      {"title": "Wait For Completion", "type": "checkbox", "name": "wait", "required": False,
-                      "description": "Poll the monitor until the copy finishes (default on)."}],
-     {"status": "string", "file_path": "string", "destination_path": "string", "new_item": "object"}),
+                      "description": "Poll the monitor until the copy finishes (default on)."}] + DST_TARGET,
+     {"status": "string", "file_path": "string", "destination_path": "string", "driveId": "string", "destination_drive_id": "string", "new_item": "object"}),
     ("list_versions", "List File Versions", "List the version history of a file (newest first, as Graph returns it).", "investigation",
-     [P_SITE, P_LIB, P_FILE], {"items": "array of versions", "count": "integer"}),
+     [*TARGET, P_FILE], {"items": "array of versions", "count": "integer"}),
+    ("restore_version", "Restore File Version", "Make an earlier version of a file the current one. The version it replaces is kept in the history.", "remediation",
+     [*TARGET, P_FILE,
+      {"title": "Version ID", "type": "text", "name": "version_id", "required": True, "description": "Version id from List File Versions (for example 2.0)."}],
+     {"restored": "boolean", "file_path": "string", "version_id": "string", "driveId": "string"}),
     ("get_list_item", "Get List Item", "Read one item of a SharePoint list with its fields.", "investigation",
-     [P_SITE, {"title": "List", "type": "text", "name": "list_name", "required": True, "description": "List display name, internal name or id."},
+     [P_SITE_REQ, {"title": "List", "type": "text", "name": "list_name", "required": True, "description": "List display name, internal name or id."},
       {"title": "Item ID", "type": "text", "name": "item_id", "required": True, "description": "List item id."}],
      {"id": "string", "list_name": "string", "fields": "object"}),
     ("create_list_item", "Create List Item", "Create an item in a SharePoint list from a JSON object of field values.", "remediation",
-     [P_SITE, {"title": "List", "type": "text", "name": "list_name", "required": True, "description": "List display name, internal name or id."},
+     [P_SITE_REQ, {"title": "List", "type": "text", "name": "list_name", "required": True, "description": "List display name, internal name or id."},
       {"title": "Fields (JSON)", "type": "text", "name": "fields", "required": True, "description": "JSON object: column internal name to value."}],
      {"id": "string", "list_name": "string", "fields": "object"}),
     ("update_list_item", "Update List Item", "Update some fields of a SharePoint list item (only the keys given change).", "remediation",
-     [P_SITE, {"title": "List", "type": "text", "name": "list_name", "required": True, "description": "List display name, internal name or id."},
+     [P_SITE_REQ, {"title": "List", "type": "text", "name": "list_name", "required": True, "description": "List display name, internal name or id."},
       {"title": "Item ID", "type": "text", "name": "item_id", "required": True, "description": "List item id."},
       {"title": "Fields (JSON)", "type": "text", "name": "fields", "required": True, "description": "JSON object of the fields to change."}],
      {"id": "string", "list_name": "string", "updated_fields": "array", "fields": "object"}),
     ("upload_file_large", "Upload Large File", "Upload a FortiSOAR attachment in chunks through a Graph upload session (for files above about 4 MB). Replaces a file with the same name.",
-     "remediation", [P_SITE, P_LIB, P_FOLDER,
+     "remediation", [*TARGET, P_FOLDER,
                      {"title": "File Name", "type": "text", "name": "file_name", "required": True, "description": "Name in SharePoint (no slashes)."},
                      {"title": "Attachment", "type": "text", "name": "attachment_id", "required": True, "description": "FortiSOAR attachment id, IRI or file IRI."},
                      {"title": "Chunk Size (KiB)", "type": "integer", "name": "chunk_size_kb", "required": False,
@@ -180,17 +211,21 @@ OPS = [
 
 
 
+# Operations that only feed dropdowns (apiOperation); they return a plain list of strings.
+HIDDEN_OPERATIONS = {"list_site_libraries"}
+
+
 def _schema(props):
     return {"type": "object", "properties": {k: {"description": v} for k, v in props.items()}}
 
 
 def build():
     info = json.loads((ROOT / "info.json").read_text())
-    info["version"] = "3.0.0"
-    info["label"] = "Microsoft SharePoint v2"
+    info["version"] = "4.0.2"
+    info["label"] = "Microsoft SharePoint and OneDrive v2"
     info["name"] = "microsoft-sharepoint-v2"
     info["description"] = (
-        "Microsoft SharePoint Online on Microsoft Graph v1.0. Sites, document libraries, folders and files (create, move, copy, version history, chunked upload); list items; any Graph call; "
+        "Microsoft SharePoint Online and OneDrive on Microsoft Graph v1.0. One operation set takes a drive by drive id, by user (personal OneDrive) or by site and library: sites, drives, folders and files (list, create, upload, download as a FortiSOAR attachment, move, copy within or across drives, delete, version history and restore, chunked upload); search; sharing (links, grants, audits, snapshots and drift); list items; any Graph call; "
         "download a file as a FortiSOAR attachment and upload one back; search a library; read who can reach a "
         "file and revoke or grant access; create sharing links; and audit a folder's sharing exposure for "
         "oversharing reviews. Application-only (client credentials): the app needs Sites.ReadWrite.All and "
@@ -199,10 +234,12 @@ def build():
     info.pop("help_online", None)
     info["operations"] = []
     for name, title, desc, category, params, outs in OPS:
-        info["operations"].append({
-            "operation": name, "title": title, "description": desc, "enabled": True,
-            "annotation": name, "category": category, "parameters": params,
-            "output_schema": _schema(outs)})
+        op = {"operation": name, "title": title, "description": desc, "enabled": True,
+              "annotation": name, "category": category, "parameters": params,
+              "output_schema": _schema(outs)}
+        if name in HIDDEN_OPERATIONS:
+            op["visible"] = False  # populates a dropdown; kept off the playbook palette
+        info["operations"].append(op)
     info["configuration"] = {"fields": CFG}
     (ROOT / "info.json").write_text(json.dumps(info, indent=2) + "\n")
     print("info.json:", len(info["operations"]), "operations")

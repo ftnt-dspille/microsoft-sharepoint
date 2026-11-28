@@ -1,23 +1,10 @@
 {
-  "drift_count": 1,
-  "added": [
-    {
-      "path": "SOC Lab Seed/customer-export-TEST.csv",
-      "exposure": "anonymous_link",
-      "permission_id": "e4deed27-f848-56be-8ec7-f4df6e0be997",
-      "guest": false
-    }
-  ],
+  "drift_count": 0,
+  "added": [],
   "removed": [],
   "new_files": [],
   "removed_files": [],
-  "remediable": [
-    {
-      "path": "SOC Lab Seed/customer-export-TEST.csv",
-      "permission_id": "e4deed27-f848-56be-8ec7-f4df6e0be997",
-      "exposure": "anonymous_link"
-    }
-  ],
+  "remediable": [],
   "guest_added": [],
-  "remediable_count": 1
+  "remediable_count": 0
 }

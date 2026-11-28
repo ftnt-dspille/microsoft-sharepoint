@@ -26,9 +26,9 @@ def _connector_steps():
                 yield pb["name"], step
 
 
-def test_there_are_seven_playbooks_with_inputs():
+def test_there_are_eleven_playbooks_with_inputs():
     pbs = _playbooks()
-    assert len(pbs) == 7
+    assert len(pbs) == 11
     for pb in pbs:
         start = pb["steps"][0]
         assert start["type"] == "start"
@@ -55,7 +55,7 @@ def test_every_connector_step_has_a_mock_and_a_known_operation():
             continue
         assert step["connector"] == "microsoft-sharepoint-v2", name
         assert step["operation"] in OPERATION_MODELS, step["operation"]
-    assert seen >= 7
+    assert seen >= 31
 
 
 def test_mock_results_validate_against_the_typed_models():

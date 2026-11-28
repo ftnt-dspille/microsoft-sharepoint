@@ -1,0 +1,9 @@
+{
+  "id": "b!driveFAKE",
+  "name": "OneDrive",
+  "driveType": "business",
+  "webUrl": "https://contoso.sharepoint.com/personal/user_example_test/Documents",
+  "owner": "Alicia Archer",
+  "quotaTotal": 1099511627776,
+  "quotaUsed": 117062
+}

@@ -1,19 +1,37 @@
 {
   "sites": [
     {
-      "group_id": "87fe1d73-3747-57ea-be86-e8a7d2d040f7",
-      "display_name": "SOAR-noowner fin TEST",
-      "created": "2026-11-27T02:26:45Z",
+      "group_id": "7e8a04e6-f5c0-5c0e-8658-e0ec9f55499b",
+      "display_name": "SOC Lab Scratch Gov3",
+      "created": "2026-11-28T13:49:50Z",
+      "visibility": "Public"
+    },
+    {
+      "group_id": "6aa95098-1dce-57eb-b274-a8231fcedbf8",
+      "display_name": "SOC Lab Scratch Gov2",
+      "created": "2026-11-28T13:49:49Z",
       "visibility": "Private"
     },
     {
-      "group_id": "1f039830-d870-511e-aa81-52d1e41762c9",
-      "display_name": "SOAR-compliant fin TEST",
-      "created": "2026-11-27T02:26:16Z",
+      "group_id": "59973dd4-aba0-521e-bd7e-547c2b93acb6",
+      "display_name": "SOC Lab Scratch Gov",
+      "created": "2026-11-28T13:46:58Z",
       "visibility": "Private"
+    },
+    {
+      "group_id": "fec0b439-a60b-501a-9499-6a863dda0d62",
+      "display_name": "Lab Site",
+      "created": "2026-11-24T18:32:03Z",
+      "visibility": "Private"
+    },
+    {
+      "group_id": "2b4e1826-b1fd-53d4-9e77-a4e56e065c4d",
+      "display_name": "All Company",
+      "created": "2026-11-24T15:38:31Z",
+      "visibility": "Public"
     }
   ],
-  "count": 2,
-  "created_after": "2026-11-27T01:26:15Z",
-  "truncated": false
+  "count": 5,
+  "created_after": "2020-01-01T00:00:00Z",
+  "truncated": true
 }

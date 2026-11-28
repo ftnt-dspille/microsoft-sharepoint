@@ -26,7 +26,10 @@ def test_info_json_and_operations_agree(ops):
     info = json.loads((REPO / "info.json").read_text())
     declared = {o["operation"] for o in info["operations"]}
     assert declared == set(ops.operations), "info.json and operations.py disagree"
-    assert info["version"] == "3.0.0"
+    # the newest release_notes.md section is the version of info.json (no pinned number here)
+    notes = (REPO / "release_notes.md").read_text()
+    newest = next(line[3:].strip() for line in notes.splitlines() if line.startswith("## "))
+    assert info["version"] == newest
 
 
 def test_every_operation_has_a_typed_output_model():

@@ -3,69 +3,39 @@
   "query": "TEST",
   "items": [
     {
-      "id": "01UNKQDSE7B5NC26OD6JA3YCQ3XALIRNQZ",
+      "id": "01UNKQDSCB5NUC7YZ7MBGKF4QG4EAOVGA7",
       "name": "customer-export-TEST.csv",
-      "path": "customer-export-TEST.csv",
+      "path": "SOC Lab Seed/customer-export-TEST.csv",
       "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared Documents/SOC Lab Seed/customer-export-TEST.csv",
       "size": 76,
       "isFolder": true,
       "childCount": null,
       "mimeType": "application/vnd.ms-excel",
-      "createdDateTime": "2026-11-27T01:54:19Z",
-      "lastModifiedDateTime": "2026-11-27T01:54:19Z",
+      "createdDateTime": "2026-11-28T14:00:08Z",
+      "lastModifiedDateTime": "2026-11-28T14:00:08Z",
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App",
       "summary": "name,ssn,card Test Person,999-99-9999,4000-0000-0000-0000 run=FS-SP-SEED-01<ddd/>"
     },
     {
-      "id": "01UNKQDSFKMG3FDB3LQZDZ64QFKMCPR2EG",
-      "name": "customer-export-TEST.csv",
-      "path": "customer-export-TEST.csv",
-      "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared Documents/SOC Lab Clean/customer-export-TEST.csv",
-      "size": 76,
-      "isFolder": true,
-      "childCount": null,
-      "mimeType": "application/vnd.ms-excel",
-      "createdDateTime": "2026-11-27T01:56:20Z",
-      "lastModifiedDateTime": "2026-11-27T01:56:20Z",
-      "createdBy": "SharePoint App",
-      "lastModifiedBy": "SharePoint App",
-      "summary": "name,ssn,card Test Person,999-99-9999,4000-0000-0000-0000 run=FS-SP-SEED-01<ddd/>"
-    },
-    {
-      "id": "01UNKQDSCZFF6JZE3MUVDKGFCFWIU5S7KE",
+      "id": "01UNKQDSBX3FWIAWVCR5DYAE4M6AHFTSJN",
       "name": "macro-invoice-TEST.txt",
-      "path": "macro-invoice-TEST.txt",
+      "path": "SOC Lab Seed/macro-invoice-TEST.txt",
       "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared Documents/SOC Lab Seed/macro-invoice-TEST.txt",
       "size": 72,
       "isFolder": true,
       "childCount": null,
       "mimeType": "text/plain",
-      "createdDateTime": "2026-11-27T01:54:25Z",
-      "lastModifiedDateTime": "2026-11-27T01:54:25Z",
+      "createdDateTime": "2026-11-28T14:00:11Z",
+      "lastModifiedDateTime": "2026-11-28T14:00:11Z",
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App",
       "summary": "Invoice 4471 (lab stand-in for a malicious document). run=FS-SP-SEED-01<ddd/>"
     },
     {
-      "id": "01UNKQDSFQYWHIM4YBQ5EZAFKLJRR4RL3C",
-      "name": "payroll-draft-TEST.txt",
-      "path": "payroll-draft-TEST.txt",
-      "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared Documents/SOC Lab Seed/payroll-draft-TEST.txt",
-      "size": 60,
-      "isFolder": true,
-      "childCount": null,
-      "mimeType": "text/plain",
-      "createdDateTime": "2026-11-27T01:54:21Z",
-      "lastModifiedDateTime": "2026-11-27T01:54:21Z",
-      "createdBy": "SharePoint App",
-      "lastModifiedBy": "SharePoint App",
-      "summary": "Payroll draft (fake data). Salary 000000. run=FS-SP-SEED-01<ddd/>"
-    },
-    {
       "id": "01UNKQDSCGHCJAYODDTZDI75G24X5HSM3Z",
       "name": "customer-export-TEST.csv",
-      "path": "customer-export-TEST.csv",
+      "path": "SOC Lab Handoff/customer-export-TEST.csv",
       "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared Documents/SOC Lab Handoff/customer-export-TEST.csv",
       "size": 76,
       "isFolder": true,
@@ -80,7 +50,7 @@
     {
       "id": "01UNKQDSCR6NQGPDQM7JBLGL7VMFR7S7C4",
       "name": "macro-invoice-TEST.txt",
-      "path": "macro-invoice-TEST.txt",
+      "path": "SOC Lab Handoff/macro-invoice-TEST.txt",
       "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared Documents/SOC Lab Handoff/macro-invoice-TEST.txt",
       "size": 72,
       "isFolder": true,
@@ -93,9 +63,24 @@
       "summary": "Invoice 4471 (lab stand-in for a malicious document). run=FS-SP-SEED-01<ddd/>"
     },
     {
+      "id": "01UNKQDSEUNN3TMTCALRHKIGBGURHGB7VD",
+      "name": "payroll-draft-TEST.txt",
+      "path": "SOC Lab Seed/payroll-draft-TEST.txt",
+      "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared Documents/SOC Lab Seed/payroll-draft-TEST.txt",
+      "size": 60,
+      "isFolder": true,
+      "childCount": null,
+      "mimeType": "text/plain",
+      "createdDateTime": "2026-11-28T14:00:10Z",
+      "lastModifiedDateTime": "2026-11-28T14:00:10Z",
+      "createdBy": "SharePoint App",
+      "lastModifiedBy": "SharePoint App",
+      "summary": "Payroll draft (fake data). Salary 000000. run=FS-SP-SEED-01<ddd/>"
+    },
+    {
       "id": "01UNKQDSH2RTKHLJDFX5AZZCO7XC3ZFOY6",
       "name": "payroll-draft-TEST.txt",
-      "path": "payroll-draft-TEST.txt",
+      "path": "SOC Lab Handoff/payroll-draft-TEST.txt",
       "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared Documents/SOC Lab Handoff/payroll-draft-TEST.txt",
       "size": 60,
       "isFolder": true,
@@ -108,5 +93,5 @@
       "summary": "Payroll draft (fake data). Salary 000000. run=FS-SP-SEED-01<ddd/>"
     }
   ],
-  "count": 7
+  "count": 6
 }

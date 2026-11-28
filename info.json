@@ -1,8 +1,8 @@
 {
   "name": "microsoft-sharepoint-v2",
-  "label": "Microsoft SharePoint v2",
-  "version": "3.0.0",
-  "description": "Microsoft SharePoint Online on Microsoft Graph v1.0. Sites, document libraries, folders and files (create, move, copy, version history, chunked upload); list items; any Graph call; download a file as a FortiSOAR attachment and upload one back; search a library; read who can reach a file and revoke or grant access; create sharing links; and audit a folder's sharing exposure for oversharing reviews. Application-only (client credentials): the app needs Sites.ReadWrite.All and Files.ReadWrite.All with admin consent. Replaces the legacy SharePoint ACS flow of 1.0.0.",
+  "label": "Microsoft SharePoint and OneDrive v2",
+  "version": "4.0.2",
+  "description": "Microsoft SharePoint Online and OneDrive on Microsoft Graph v1.0. One operation set takes a drive by drive id, by user (personal OneDrive) or by site and library: sites, drives, folders and files (list, create, upload, download as a FortiSOAR attachment, move, copy within or across drives, delete, version history and restore, chunked upload); search; sharing (links, grants, audits, snapshots and drift); list items; any Graph call; download a file as a FortiSOAR attachment and upload one back; search a library; read who can reach a file and revoke or grant access; create sharing links; and audit a folder's sharing exposure for oversharing reviews. Application-only (client credentials): the app needs Sites.ReadWrite.All and Files.ReadWrite.All with admin consent. Replaces the legacy SharePoint ACS flow of 1.0.0.",
   "publisher": "Fortinet",
   "cs_approved": false,
   "cs_compatible": true,
@@ -169,11 +169,11 @@
       }
     },
     {
-      "operation": "list_folder",
-      "title": "List Folder",
-      "description": "List the children of a folder (or the library root).",
+      "operation": "list_site_libraries",
+      "title": "List Site Libraries",
+      "description": "Names of the document libraries of a site (feeds the Document Library dropdown; not a playbook step).",
       "enabled": true,
-      "annotation": "list_folder",
+      "annotation": "list_site_libraries",
       "category": "investigation",
       "parameters": [
         {
@@ -182,13 +182,150 @@
           "name": "site_url",
           "required": true,
           "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "description": "array of library names"
+          }
+        }
+      },
+      "visible": false
+    },
+    {
+      "operation": "list_drives",
+      "title": "List Drives",
+      "description": "List the drives of a user (personal OneDrive and others) or of a site (its document libraries).",
+      "enabled": true,
+      "annotation": "list_drives",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "User ID or UPN",
+          "type": "text",
+          "name": "user_id",
+          "required": false,
+          "description": "User id or UPN. Lists the user's drives."
+        },
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": false,
+          "description": "SharePoint site URL. Lists the site's document libraries."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "description": "array of drives"
+          },
+          "count": {
+            "description": "integer"
+          }
+        }
+      }
+    },
+    {
+      "operation": "get_drive",
+      "title": "Get Drive",
+      "description": "Read the drive a target names (drive_id, user_id, or site_url with library).",
+      "enabled": true,
+      "annotation": "get_drive",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Drive ID",
+          "type": "text",
+          "name": "drive_id",
+          "required": false,
+          "description": "(Optional) Graph drive id of any drive (library, OneDrive or group drive). Wins over user_id and site_url."
+        },
+        {
+          "title": "User ID or UPN",
+          "type": "text",
+          "name": "user_id",
+          "required": false,
+          "description": "(Optional) User id or UPN: that user's personal OneDrive. Used when no drive_id is given."
+        },
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": false,
+          "description": "SharePoint site URL (https://contoso.sharepoint.com/sites/soc). Used when no drive_id or user_id is given."
         },
         {
           "title": "Document Library",
           "type": "text",
           "name": "library",
           "required": false,
-          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+          "description": "(Optional) Document library name with site_url. Default: the site's default library (Documents).",
+          "apiOperation": "list_site_libraries",
+          "apiOnchange": true
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "string"
+          },
+          "name": {
+            "description": "string"
+          },
+          "driveType": {
+            "description": "string"
+          },
+          "webUrl": {
+            "description": "string"
+          },
+          "owner": {
+            "description": "string"
+          }
+        }
+      }
+    },
+    {
+      "operation": "list_folder",
+      "title": "List Folder",
+      "description": "List the children of a folder (or the library root).",
+      "enabled": true,
+      "annotation": "list_folder",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Drive ID",
+          "type": "text",
+          "name": "drive_id",
+          "required": false,
+          "description": "(Optional) Graph drive id of any drive (library, OneDrive or group drive). Wins over user_id and site_url."
+        },
+        {
+          "title": "User ID or UPN",
+          "type": "text",
+          "name": "user_id",
+          "required": false,
+          "description": "(Optional) User id or UPN: that user's personal OneDrive. Used when no drive_id is given."
+        },
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": false,
+          "description": "SharePoint site URL (https://contoso.sharepoint.com/sites/soc). Used when no drive_id or user_id is given."
+        },
+        {
+          "title": "Document Library",
+          "type": "text",
+          "name": "library",
+          "required": false,
+          "description": "(Optional) Document library name with site_url. Default: the site's default library (Documents).",
+          "apiOperation": "list_site_libraries",
+          "apiOnchange": true
         },
         {
           "title": "Folder Path",
@@ -226,18 +363,34 @@
       "category": "investigation",
       "parameters": [
         {
+          "title": "Drive ID",
+          "type": "text",
+          "name": "drive_id",
+          "required": false,
+          "description": "(Optional) Graph drive id of any drive (library, OneDrive or group drive). Wins over user_id and site_url."
+        },
+        {
+          "title": "User ID or UPN",
+          "type": "text",
+          "name": "user_id",
+          "required": false,
+          "description": "(Optional) User id or UPN: that user's personal OneDrive. Used when no drive_id is given."
+        },
+        {
           "title": "Site URL",
           "type": "text",
           "name": "site_url",
-          "required": true,
-          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+          "required": false,
+          "description": "SharePoint site URL (https://contoso.sharepoint.com/sites/soc). Used when no drive_id or user_id is given."
         },
         {
           "title": "Document Library",
           "type": "text",
           "name": "library",
           "required": false,
-          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+          "description": "(Optional) Document library name with site_url. Default: the site's default library (Documents).",
+          "apiOperation": "list_site_libraries",
+          "apiOnchange": true
         },
         {
           "title": "Query",
@@ -275,18 +428,34 @@
       "category": "investigation",
       "parameters": [
         {
+          "title": "Drive ID",
+          "type": "text",
+          "name": "drive_id",
+          "required": false,
+          "description": "(Optional) Graph drive id of any drive (library, OneDrive or group drive). Wins over user_id and site_url."
+        },
+        {
+          "title": "User ID or UPN",
+          "type": "text",
+          "name": "user_id",
+          "required": false,
+          "description": "(Optional) User id or UPN: that user's personal OneDrive. Used when no drive_id is given."
+        },
+        {
           "title": "Site URL",
           "type": "text",
           "name": "site_url",
-          "required": true,
-          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+          "required": false,
+          "description": "SharePoint site URL (https://contoso.sharepoint.com/sites/soc). Used when no drive_id or user_id is given."
         },
         {
           "title": "Document Library",
           "type": "text",
           "name": "library",
           "required": false,
-          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+          "description": "(Optional) Document library name with site_url. Default: the site's default library (Documents).",
+          "apiOperation": "list_site_libraries",
+          "apiOnchange": true
         },
         {
           "title": "File Path",
@@ -323,18 +492,34 @@
       "category": "investigation",
       "parameters": [
         {
+          "title": "Drive ID",
+          "type": "text",
+          "name": "drive_id",
+          "required": false,
+          "description": "(Optional) Graph drive id of any drive (library, OneDrive or group drive). Wins over user_id and site_url."
+        },
+        {
+          "title": "User ID or UPN",
+          "type": "text",
+          "name": "user_id",
+          "required": false,
+          "description": "(Optional) User id or UPN: that user's personal OneDrive. Used when no drive_id is given."
+        },
+        {
           "title": "Site URL",
           "type": "text",
           "name": "site_url",
-          "required": true,
-          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+          "required": false,
+          "description": "SharePoint site URL (https://contoso.sharepoint.com/sites/soc). Used when no drive_id or user_id is given."
         },
         {
           "title": "Document Library",
           "type": "text",
           "name": "library",
           "required": false,
-          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+          "description": "(Optional) Document library name with site_url. Default: the site's default library (Documents).",
+          "apiOperation": "list_site_libraries",
+          "apiOnchange": true
         },
         {
           "title": "File Path",
@@ -368,18 +553,34 @@
       "category": "remediation",
       "parameters": [
         {
+          "title": "Drive ID",
+          "type": "text",
+          "name": "drive_id",
+          "required": false,
+          "description": "(Optional) Graph drive id of any drive (library, OneDrive or group drive). Wins over user_id and site_url."
+        },
+        {
+          "title": "User ID or UPN",
+          "type": "text",
+          "name": "user_id",
+          "required": false,
+          "description": "(Optional) User id or UPN: that user's personal OneDrive. Used when no drive_id is given."
+        },
+        {
           "title": "Site URL",
           "type": "text",
           "name": "site_url",
-          "required": true,
-          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+          "required": false,
+          "description": "SharePoint site URL (https://contoso.sharepoint.com/sites/soc). Used when no drive_id or user_id is given."
         },
         {
           "title": "Document Library",
           "type": "text",
           "name": "library",
           "required": false,
-          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+          "description": "(Optional) Document library name with site_url. Default: the site's default library (Documents).",
+          "apiOperation": "list_site_libraries",
+          "apiOnchange": true
         },
         {
           "title": "Folder Path",
@@ -430,18 +631,34 @@
       "category": "remediation",
       "parameters": [
         {
+          "title": "Drive ID",
+          "type": "text",
+          "name": "drive_id",
+          "required": false,
+          "description": "(Optional) Graph drive id of any drive (library, OneDrive or group drive). Wins over user_id and site_url."
+        },
+        {
+          "title": "User ID or UPN",
+          "type": "text",
+          "name": "user_id",
+          "required": false,
+          "description": "(Optional) User id or UPN: that user's personal OneDrive. Used when no drive_id is given."
+        },
+        {
           "title": "Site URL",
           "type": "text",
           "name": "site_url",
-          "required": true,
-          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+          "required": false,
+          "description": "SharePoint site URL (https://contoso.sharepoint.com/sites/soc). Used when no drive_id or user_id is given."
         },
         {
           "title": "Document Library",
           "type": "text",
           "name": "library",
           "required": false,
-          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+          "description": "(Optional) Document library name with site_url. Default: the site's default library (Documents).",
+          "apiOperation": "list_site_libraries",
+          "apiOnchange": true
         },
         {
           "title": "File Path",
@@ -472,18 +689,34 @@
       "category": "investigation",
       "parameters": [
         {
+          "title": "Drive ID",
+          "type": "text",
+          "name": "drive_id",
+          "required": false,
+          "description": "(Optional) Graph drive id of any drive (library, OneDrive or group drive). Wins over user_id and site_url."
+        },
+        {
+          "title": "User ID or UPN",
+          "type": "text",
+          "name": "user_id",
+          "required": false,
+          "description": "(Optional) User id or UPN: that user's personal OneDrive. Used when no drive_id is given."
+        },
+        {
           "title": "Site URL",
           "type": "text",
           "name": "site_url",
-          "required": true,
-          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+          "required": false,
+          "description": "SharePoint site URL (https://contoso.sharepoint.com/sites/soc). Used when no drive_id or user_id is given."
         },
         {
           "title": "Document Library",
           "type": "text",
           "name": "library",
           "required": false,
-          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+          "description": "(Optional) Document library name with site_url. Default: the site's default library (Documents).",
+          "apiOperation": "list_site_libraries",
+          "apiOnchange": true
         },
         {
           "title": "File Path",
@@ -517,18 +750,34 @@
       "category": "remediation",
       "parameters": [
         {
+          "title": "Drive ID",
+          "type": "text",
+          "name": "drive_id",
+          "required": false,
+          "description": "(Optional) Graph drive id of any drive (library, OneDrive or group drive). Wins over user_id and site_url."
+        },
+        {
+          "title": "User ID or UPN",
+          "type": "text",
+          "name": "user_id",
+          "required": false,
+          "description": "(Optional) User id or UPN: that user's personal OneDrive. Used when no drive_id is given."
+        },
+        {
           "title": "Site URL",
           "type": "text",
           "name": "site_url",
-          "required": true,
-          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+          "required": false,
+          "description": "SharePoint site URL (https://contoso.sharepoint.com/sites/soc). Used when no drive_id or user_id is given."
         },
         {
           "title": "Document Library",
           "type": "text",
           "name": "library",
           "required": false,
-          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+          "description": "(Optional) Document library name with site_url. Default: the site's default library (Documents).",
+          "apiOperation": "list_site_libraries",
+          "apiOnchange": true
         },
         {
           "title": "File Path",
@@ -589,18 +838,34 @@
       "category": "remediation",
       "parameters": [
         {
+          "title": "Drive ID",
+          "type": "text",
+          "name": "drive_id",
+          "required": false,
+          "description": "(Optional) Graph drive id of any drive (library, OneDrive or group drive). Wins over user_id and site_url."
+        },
+        {
+          "title": "User ID or UPN",
+          "type": "text",
+          "name": "user_id",
+          "required": false,
+          "description": "(Optional) User id or UPN: that user's personal OneDrive. Used when no drive_id is given."
+        },
+        {
           "title": "Site URL",
           "type": "text",
           "name": "site_url",
-          "required": true,
-          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+          "required": false,
+          "description": "SharePoint site URL (https://contoso.sharepoint.com/sites/soc). Used when no drive_id or user_id is given."
         },
         {
           "title": "Document Library",
           "type": "text",
           "name": "library",
           "required": false,
-          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+          "description": "(Optional) Document library name with site_url. Default: the site's default library (Documents).",
+          "apiOperation": "list_site_libraries",
+          "apiOnchange": true
         },
         {
           "title": "File Path",
@@ -641,18 +906,34 @@
       "category": "remediation",
       "parameters": [
         {
+          "title": "Drive ID",
+          "type": "text",
+          "name": "drive_id",
+          "required": false,
+          "description": "(Optional) Graph drive id of any drive (library, OneDrive or group drive). Wins over user_id and site_url."
+        },
+        {
+          "title": "User ID or UPN",
+          "type": "text",
+          "name": "user_id",
+          "required": false,
+          "description": "(Optional) User id or UPN: that user's personal OneDrive. Used when no drive_id is given."
+        },
+        {
           "title": "Site URL",
           "type": "text",
           "name": "site_url",
-          "required": true,
-          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+          "required": false,
+          "description": "SharePoint site URL (https://contoso.sharepoint.com/sites/soc). Used when no drive_id or user_id is given."
         },
         {
           "title": "Document Library",
           "type": "text",
           "name": "library",
           "required": false,
-          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+          "description": "(Optional) Document library name with site_url. Default: the site's default library (Documents).",
+          "apiOperation": "list_site_libraries",
+          "apiOnchange": true
         },
         {
           "title": "File Path",
@@ -711,18 +992,34 @@
       "category": "investigation",
       "parameters": [
         {
+          "title": "Drive ID",
+          "type": "text",
+          "name": "drive_id",
+          "required": false,
+          "description": "(Optional) Graph drive id of any drive (library, OneDrive or group drive). Wins over user_id and site_url."
+        },
+        {
+          "title": "User ID or UPN",
+          "type": "text",
+          "name": "user_id",
+          "required": false,
+          "description": "(Optional) User id or UPN: that user's personal OneDrive. Used when no drive_id is given."
+        },
+        {
           "title": "Site URL",
           "type": "text",
           "name": "site_url",
-          "required": true,
-          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+          "required": false,
+          "description": "SharePoint site URL (https://contoso.sharepoint.com/sites/soc). Used when no drive_id or user_id is given."
         },
         {
           "title": "Document Library",
           "type": "text",
           "name": "library",
           "required": false,
-          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+          "description": "(Optional) Document library name with site_url. Default: the site's default library (Documents).",
+          "apiOperation": "list_site_libraries",
+          "apiOnchange": true
         },
         {
           "title": "Folder Path",
@@ -1013,18 +1310,34 @@
       "category": "investigation",
       "parameters": [
         {
+          "title": "Drive ID",
+          "type": "text",
+          "name": "drive_id",
+          "required": false,
+          "description": "(Optional) Graph drive id of any drive (library, OneDrive or group drive). Wins over user_id and site_url."
+        },
+        {
+          "title": "User ID or UPN",
+          "type": "text",
+          "name": "user_id",
+          "required": false,
+          "description": "(Optional) User id or UPN: that user's personal OneDrive. Used when no drive_id is given."
+        },
+        {
           "title": "Site URL",
           "type": "text",
           "name": "site_url",
-          "required": true,
-          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+          "required": false,
+          "description": "SharePoint site URL (https://contoso.sharepoint.com/sites/soc). Used when no drive_id or user_id is given."
         },
         {
           "title": "Document Library",
           "type": "text",
           "name": "library",
           "required": false,
-          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+          "description": "(Optional) Document library name with site_url. Default: the site's default library (Documents).",
+          "apiOperation": "list_site_libraries",
+          "apiOnchange": true
         },
         {
           "title": "Folder Path",
@@ -1078,18 +1391,34 @@
       "category": "remediation",
       "parameters": [
         {
+          "title": "Drive ID",
+          "type": "text",
+          "name": "drive_id",
+          "required": false,
+          "description": "(Optional) Graph drive id of any drive (library, OneDrive or group drive). Wins over user_id and site_url."
+        },
+        {
+          "title": "User ID or UPN",
+          "type": "text",
+          "name": "user_id",
+          "required": false,
+          "description": "(Optional) User id or UPN: that user's personal OneDrive. Used when no drive_id is given."
+        },
+        {
           "title": "Site URL",
           "type": "text",
           "name": "site_url",
-          "required": true,
-          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+          "required": false,
+          "description": "SharePoint site URL (https://contoso.sharepoint.com/sites/soc). Used when no drive_id or user_id is given."
         },
         {
           "title": "Document Library",
           "type": "text",
           "name": "library",
           "required": false,
-          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+          "description": "(Optional) Document library name with site_url. Default: the site's default library (Documents).",
+          "apiOperation": "list_site_libraries",
+          "apiOnchange": true
         },
         {
           "title": "Folder Path",
@@ -1150,18 +1479,34 @@
       "category": "remediation",
       "parameters": [
         {
+          "title": "Drive ID",
+          "type": "text",
+          "name": "drive_id",
+          "required": false,
+          "description": "(Optional) Graph drive id of any drive (library, OneDrive or group drive). Wins over user_id and site_url."
+        },
+        {
+          "title": "User ID or UPN",
+          "type": "text",
+          "name": "user_id",
+          "required": false,
+          "description": "(Optional) User id or UPN: that user's personal OneDrive. Used when no drive_id is given."
+        },
+        {
           "title": "Site URL",
           "type": "text",
           "name": "site_url",
-          "required": true,
-          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+          "required": false,
+          "description": "SharePoint site URL (https://contoso.sharepoint.com/sites/soc). Used when no drive_id or user_id is given."
         },
         {
           "title": "Document Library",
           "type": "text",
           "name": "library",
           "required": false,
-          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+          "description": "(Optional) Document library name with site_url. Default: the site's default library (Documents).",
+          "apiOperation": "list_site_libraries",
+          "apiOnchange": true
         },
         {
           "title": "File Path",
@@ -1209,24 +1554,40 @@
     {
       "operation": "copy_item",
       "title": "Copy File",
-      "description": "Copy a file to another folder of the library. Graph copies asynchronously; with wait on (default) the connector polls until the copy completes.",
+      "description": "Copy a file to another folder. Same drive: a Graph server-side copy (asynchronous; with wait on, default, the connector polls until it completes). With a destination drive (dst_drive_id, dst_user_id or dst_site_url) the bytes are copied to that drive.",
       "enabled": true,
       "annotation": "copy_item",
       "category": "remediation",
       "parameters": [
         {
+          "title": "Drive ID",
+          "type": "text",
+          "name": "drive_id",
+          "required": false,
+          "description": "(Optional) Graph drive id of any drive (library, OneDrive or group drive). Wins over user_id and site_url."
+        },
+        {
+          "title": "User ID or UPN",
+          "type": "text",
+          "name": "user_id",
+          "required": false,
+          "description": "(Optional) User id or UPN: that user's personal OneDrive. Used when no drive_id is given."
+        },
+        {
           "title": "Site URL",
           "type": "text",
           "name": "site_url",
-          "required": true,
-          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+          "required": false,
+          "description": "SharePoint site URL (https://contoso.sharepoint.com/sites/soc). Used when no drive_id or user_id is given."
         },
         {
           "title": "Document Library",
           "type": "text",
           "name": "library",
           "required": false,
-          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+          "description": "(Optional) Document library name with site_url. Default: the site's default library (Documents).",
+          "apiOperation": "list_site_libraries",
+          "apiOnchange": true
         },
         {
           "title": "File Path",
@@ -1255,6 +1616,34 @@
           "name": "wait",
           "required": false,
           "description": "Poll the monitor until the copy finishes (default on)."
+        },
+        {
+          "title": "Destination Drive ID",
+          "type": "text",
+          "name": "dst_drive_id",
+          "required": false,
+          "description": "(Optional) Destination drive id for a cross-drive copy. Empty: copy within the source drive."
+        },
+        {
+          "title": "Destination User ID or UPN",
+          "type": "text",
+          "name": "dst_user_id",
+          "required": false,
+          "description": "(Optional) Destination user's personal OneDrive."
+        },
+        {
+          "title": "Destination Site URL",
+          "type": "text",
+          "name": "dst_site_url",
+          "required": false,
+          "description": "(Optional) Destination SharePoint site URL."
+        },
+        {
+          "title": "Destination Library",
+          "type": "text",
+          "name": "dst_library",
+          "required": false,
+          "description": "(Optional) Destination library with dst_site_url."
         }
       ],
       "output_schema": {
@@ -1267,6 +1656,12 @@
             "description": "string"
           },
           "destination_path": {
+            "description": "string"
+          },
+          "driveId": {
+            "description": "string"
+          },
+          "destination_drive_id": {
             "description": "string"
           },
           "new_item": {
@@ -1284,18 +1679,34 @@
       "category": "investigation",
       "parameters": [
         {
+          "title": "Drive ID",
+          "type": "text",
+          "name": "drive_id",
+          "required": false,
+          "description": "(Optional) Graph drive id of any drive (library, OneDrive or group drive). Wins over user_id and site_url."
+        },
+        {
+          "title": "User ID or UPN",
+          "type": "text",
+          "name": "user_id",
+          "required": false,
+          "description": "(Optional) User id or UPN: that user's personal OneDrive. Used when no drive_id is given."
+        },
+        {
           "title": "Site URL",
           "type": "text",
           "name": "site_url",
-          "required": true,
-          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+          "required": false,
+          "description": "SharePoint site URL (https://contoso.sharepoint.com/sites/soc). Used when no drive_id or user_id is given."
         },
         {
           "title": "Document Library",
           "type": "text",
           "name": "library",
           "required": false,
-          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+          "description": "(Optional) Document library name with site_url. Default: the site's default library (Documents).",
+          "apiOperation": "list_site_libraries",
+          "apiOnchange": true
         },
         {
           "title": "File Path",
@@ -1313,6 +1724,77 @@
           },
           "count": {
             "description": "integer"
+          }
+        }
+      }
+    },
+    {
+      "operation": "restore_version",
+      "title": "Restore File Version",
+      "description": "Make an earlier version of a file the current one. The version it replaces is kept in the history.",
+      "enabled": true,
+      "annotation": "restore_version",
+      "category": "remediation",
+      "parameters": [
+        {
+          "title": "Drive ID",
+          "type": "text",
+          "name": "drive_id",
+          "required": false,
+          "description": "(Optional) Graph drive id of any drive (library, OneDrive or group drive). Wins over user_id and site_url."
+        },
+        {
+          "title": "User ID or UPN",
+          "type": "text",
+          "name": "user_id",
+          "required": false,
+          "description": "(Optional) User id or UPN: that user's personal OneDrive. Used when no drive_id is given."
+        },
+        {
+          "title": "Site URL",
+          "type": "text",
+          "name": "site_url",
+          "required": false,
+          "description": "SharePoint site URL (https://contoso.sharepoint.com/sites/soc). Used when no drive_id or user_id is given."
+        },
+        {
+          "title": "Document Library",
+          "type": "text",
+          "name": "library",
+          "required": false,
+          "description": "(Optional) Document library name with site_url. Default: the site's default library (Documents).",
+          "apiOperation": "list_site_libraries",
+          "apiOnchange": true
+        },
+        {
+          "title": "File Path",
+          "type": "text",
+          "name": "file_path",
+          "required": true,
+          "description": "Path of the file inside the library, for example SOC Lab Seed/report.txt."
+        },
+        {
+          "title": "Version ID",
+          "type": "text",
+          "name": "version_id",
+          "required": true,
+          "description": "Version id from List File Versions (for example 2.0)."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "restored": {
+            "description": "boolean"
+          },
+          "file_path": {
+            "description": "string"
+          },
+          "version_id": {
+            "description": "string"
+          },
+          "driveId": {
+            "description": "string"
           }
         }
       }
@@ -1471,18 +1953,34 @@
       "category": "remediation",
       "parameters": [
         {
+          "title": "Drive ID",
+          "type": "text",
+          "name": "drive_id",
+          "required": false,
+          "description": "(Optional) Graph drive id of any drive (library, OneDrive or group drive). Wins over user_id and site_url."
+        },
+        {
+          "title": "User ID or UPN",
+          "type": "text",
+          "name": "user_id",
+          "required": false,
+          "description": "(Optional) User id or UPN: that user's personal OneDrive. Used when no drive_id is given."
+        },
+        {
           "title": "Site URL",
           "type": "text",
           "name": "site_url",
-          "required": true,
-          "description": "SharePoint site URL, for example https://contoso.sharepoint.com/sites/soc."
+          "required": false,
+          "description": "SharePoint site URL (https://contoso.sharepoint.com/sites/soc). Used when no drive_id or user_id is given."
         },
         {
           "title": "Document Library",
           "type": "text",
           "name": "library",
           "required": false,
-          "description": "(Optional) Document library name. Default: the site's default library (Documents)."
+          "description": "(Optional) Document library name with site_url. Default: the site's default library (Documents).",
+          "apiOperation": "list_site_libraries",
+          "apiOnchange": true
         },
         {
           "title": "Folder Path",

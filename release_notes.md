@@ -1,5 +1,39 @@
 # Microsoft SharePoint connector: release notes
 
+## 4.0.2
+
+- Dropdowns: the Document Library parameter fills its dropdown from the new hidden operation
+  List Site Libraries (`apiOperation`, re-fetched when Site URL changes, `apiOnchange`). The
+  operation returns a plain list of library names. Not a playbook step (`visible: false`).
+- Not yet: a Site or User picker and a target selector (drive / user / site). Site and user
+  need list operations this connector does not have (the Graph site and user listings need
+  more permissions than the app is granted), so those fields stay free text.
+
+## 4.0.1
+
+First build of the merged SharePoint and OneDrive connector (the 4.0.0 bundle, with the restore_version
+file_path parameter declared; the box runs this build). Replaces `microsoft-onedrive-v2` (3.0.0).
+
+One connector for SharePoint and OneDrive. It replaces `microsoft-onedrive-v2` (3.0.0), which is
+superseded: install this version and move any OneDrive playbooks to it. `microsoft-onedrive-v2` is
+left installed as it is; uninstall it when no playbook uses it.
+
+- Every file and folder operation takes one target: `drive_id` (any drive), `user_id` (a personal
+  OneDrive) or `site_url` with `library`. `drive_id` wins over `user_id`, which wins over `site_url`.
+  `site_url` is no longer required on file operations.
+- New: List Drives (a user's drives or a site's libraries), Get Drive (the drive a target names),
+  Restore File Version (make an earlier version current; the replaced version stays in history).
+- Copy File takes an optional destination target (`dst_drive_id`, `dst_user_id`, `dst_site_url`,
+  `dst_library`). Copying to another drive reads the bytes and writes them there (the destination
+  folder must exist). Without a destination target, the copy is the same server-side Graph copy as before.
+- Search File scopes to the drive's web URL (the library, or the user's OneDrive web URL), so it works
+  for a drive_id or user_id target too. Personal drives can return no hits on some tenants; search a library.
+- OneDrive names map to these operations: Download File is Download File (`read_file_content`),
+  Delete Item is Delete File (`delete_file`), Copy File is Copy File (`copy_item`), Get Item is Get File
+  Metadata (`get_file_metadata`), Move Item takes `destination_folder_path` (was `dst_folder_path`),
+  and every `item_path` is `file_path`. Get Item and the OneDrive copy_file are removed.
+- Fixed: the search filter path no longer depends on a site URL, so a drive-only target is searchable.
+
 ## 3.0.0
 
 - Renamed the connector to `microsoft-sharepoint-v2` (label "Microsoft SharePoint v2"). It was `microsoft-sharepoint`. Install `microsoft-sharepoint-v2` alongside `microsoft-sharepoint`: this is a separate connector, not an upgrade in place, and `microsoft-sharepoint` and its configurations are left as they are.

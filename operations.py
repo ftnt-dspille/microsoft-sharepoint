@@ -1,12 +1,16 @@
-"""Operations of the Microsoft SharePoint connector (2.0.0, Microsoft Graph v1.0).
+"""Operations of the Microsoft SharePoint and OneDrive connector (4.0.2, Microsoft Graph v1.0).
 
 Every operation takes (config, params, **kwargs) and returns a plain dict that
 typed/models.py validates (OPERATION_MODELS maps operation name to model).
 
-Files are addressed by site URL + document library + drive-relative path,
-for example site_url=https://contoso.sharepoint.com/sites/soc, library=Documents,
-file_path=SOC Lab Seed/report.txt. The library is optional and defaults to the
-site's default document library.
+One operation set serves both document stores. A drive is addressed one of three
+ways, in this order of precedence (the same for every file and folder operation):
+  drive_id                  a Graph drive id (any drive: personal, group or library)
+  user_id                   a user's personal OneDrive (/users/{id}/drive)
+  site_url [+ library]      a SharePoint document library (the site's default library when empty)
+
+Files and folders are addressed by drive-relative path (file_path / folder_path).
+Copy takes a second target (dst_*) so one call can move bytes between two drives.
 """
 
 from __future__ import annotations
@@ -16,7 +20,7 @@ import hashlib
 import json
 import re
 import time
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 from connectors.core.connector import ConnectorError, get_logger
 
@@ -145,12 +149,43 @@ def _check_paths(params: dict) -> None:
             encode_item_path(str(params[key]))
 
 
+def _drive_out(drive: dict) -> dict:
+    owner = (drive.get('owner') or {}).get('user') or (drive.get('owner') or {}).get('group') or {}
+    return {'id': drive.get('id'), 'name': drive.get('name'), 'driveType': drive.get('driveType'),
+            'webUrl': drive.get('webUrl'), 'owner': owner.get('displayName'),
+            'quotaTotal': (drive.get('quota') or {}).get('total'),
+            'quotaUsed': (drive.get('quota') or {}).get('used')}
+
+
+def resolve_target(client: GraphClient, params: dict, prefix: str = ''):
+    """(site or None, drive) for the target named in params (prefix 'dst_' for the copy destination).
+
+    Precedence: {prefix}drive_id, then {prefix}user_id, then {prefix}site_url with {prefix}library."""
+    drive_id = _text(params, prefix + 'drive_id')
+    if drive_id:
+        return None, client.request('GET', '/drives/' + encode_path(drive_id))
+    user_id = _text(params, prefix + 'user_id')
+    if user_id:
+        return None, client.request('GET', '/users/{0}/drive'.format(encode_path(user_id)))
+    site_url = _text(params, prefix + 'site_url')
+    if site_url:
+        site = resolve_site(client, site_url)
+        return site, resolve_drive(client, site['id'], _text(params, prefix + 'library'))
+    raise ConnectorError('Specify {0}drive_id, {0}user_id, or {0}site_url (with {0}library)'.format(prefix))
+
+
 def _context(config: dict, params: dict, kwargs: dict):
+    """(client, site or None, drive) for the target in params (drive_id, user_id or site_url + library)."""
     _check_paths(params)
     client = GraphClient(config, kwargs.get('connector_info'))
-    site = resolve_site(client, _text(params, 'site_url', required=True))
-    drive = resolve_drive(client, site['id'], _text(params, 'library'))
+    site, drive = resolve_target(client, params)
     return client, site, drive
+
+
+def _site_context(config: dict, params: dict, kwargs: dict):
+    """(client, site) for the operations that work on a site and its lists (site_url required)."""
+    client = GraphClient(config, kwargs.get('connector_info'))
+    return client, resolve_site(client, _text(params, 'site_url', required=True))
 
 
 def _item_url(drive_id: str, file_path: str) -> str:
@@ -253,12 +288,38 @@ def health_check(config, params, **kwargs):
 
 
 def get_site(config, params, **kwargs):
+    client, site = _site_context(config, params, kwargs)
+    return _site_out(site)
+
+
+def list_drives(config, params, **kwargs):
+    """Drives of a user (personal OneDrive and any others) or of a site (its document libraries)."""
     client = GraphClient(config, kwargs.get('connector_info'))
-    return _site_out(resolve_site(client, _text(params, 'site_url', required=True)))
+    user_id = _text(params, 'user_id')
+    site_url = _text(params, 'site_url')
+    if user_id:
+        drives = client.collect('/users/{0}/drives'.format(encode_path(user_id)))
+    elif site_url:
+        drives = client.collect('/sites/{0}/drives'.format(resolve_site(client, site_url)['id']))
+    else:
+        raise ConnectorError('Specify user_id or site_url')
+    items = [_drive_out(d) for d in drives]
+    return {'items': items, 'count': len(items)}
+
+
+def list_site_libraries(config, params, **kwargs):
+    """Plain list of the document library names of a site (the Document Library dropdown)."""
+    client, site = _site_context(config, params, kwargs)
+    return [drive.get('name') for drive in client.collect('/sites/{0}/drives'.format(site['id'])) if drive.get('name')]
+
+
+def get_drive(config, params, **kwargs):
+    client, site, drive = _context(config, params, kwargs)
+    return _drive_out(drive)
 
 
 def get_lists(config, params, **kwargs):
-    client, site, _ = _context(config, params, kwargs)
+    client, site = _site_context(config, params, kwargs)
     limit = _int(params, 'limit', DEFAULT_LIMIT, 1000)
     lists = client.collect('/sites/{0}/lists'.format(site['id']), {
         '$select': 'id,name,displayName,webUrl,createdDateTime,lastModifiedDateTime,list'}, limit)
@@ -291,12 +352,14 @@ def search_files(config, params, **kwargs):
     query = _text(params, 'query', required=True)
     limit = _int(params, 'limit', DEFAULT_LIMIT, 1000)
     region = str(config.get('search_region') or 'NAM').strip().upper()
-    site_url = _text(params, 'site_url', required=True).rstrip('/')
+    scope = str(drive.get('webUrl') or (site or {}).get('webUrl') or '').rstrip('/')
+    if not scope.startswith('https://'):
+        raise ConnectorError('The search needs a web URL to scope to (the drive or its site)')
     hits_out, offset, total = [], 0, None
     while len(hits_out) < limit:
         size = min(max(limit - len(hits_out), 1), 100)
         body = {'requests': [{'entityTypes': ['driveItem'],
-                              'query': {'queryString': '({0}) path:"{1}"'.format(query, site_url)},
+                              'query': {'queryString': '({0}) path:"{1}"'.format(query.replace('"', ''), scope)},
                               'from': offset, 'size': size, 'region': region}]}
         response = client.request('POST', '/search/query', json_body=body)
         container = (response.get('value') or [{}])[0].get('hitsContainers', [{}])[0]
@@ -315,7 +378,7 @@ def search_files(config, params, **kwargs):
                               'lastModifiedDateTime': resource.get('lastModifiedDateTime'),
                               'createdBy': resource.get('createdBy'),
                               'lastModifiedBy': resource.get('lastModifiedBy')},
-                             _path_from_parent(resource))
+                             _path_from_parent(resource, drive.get('webUrl') or ''))
             item['summary'] = hit.get('summary')
             hits_out.append(item)
         offset += len(hits)
@@ -325,13 +388,19 @@ def search_files(config, params, **kwargs):
     return {'drive_id': drive['id'], 'query': query, 'items': hits_out, 'count': len(hits_out)}
 
 
-def _path_from_parent(resource: dict) -> str:
-    """Drive-relative folder path from a search hit's parentReference (empty for root)."""
-    ref = resource.get('parentReference') or {}
-    marker = 'root:'
-    raw = ref.get('path') or ''
-    if marker in raw:
-        return raw.split(marker, 1)[1].lstrip('/')
+def _path_from_parent(resource: dict, drive_web: str = '') -> str:
+    """Drive-relative folder path of a search hit (empty for the root).
+
+    parentReference.path is '/drives/{id}/root:/x/y' when Graph returns it; otherwise the folder
+    is taken from the hit's webUrl relative to the drive's web URL."""
+    raw = (resource.get('parentReference') or {}).get('path') or ''
+    if 'root:' in raw:
+        return unquote(raw.split('root:', 1)[1]).strip('/')
+    web = unquote(str(resource.get('webUrl') or ''))
+    base = unquote(drive_web).rstrip('/')
+    if base and web.startswith(base + '/'):
+        rel = web[len(base) + 1:]
+        return rel.rsplit('/', 1)[0] if '/' in rel else ''
     return ''
 
 
@@ -813,8 +882,29 @@ def _monitor_result(client: GraphClient, drive_id: str, location: str, allowed: 
     return {}
 
 
+DST_KEYS = ('dst_drive_id', 'dst_user_id', 'dst_site_url', 'dst_library')
+
+
+def _copy_across_drives(client, src_drive, item, file_path, dst_drive, destination, new_name):
+    """Cross-drive copy: read the bytes and write them to the destination folder (the folder must exist)."""
+    if destination:
+        folder = client.request('GET', _item_url(dst_drive['id'], destination))
+        if 'folder' not in folder:
+            raise ConnectorError('{0} is not a folder on the destination drive'.format(destination))
+    content = client.download('/drives/{0}/items/{1}/content'.format(src_drive['id'], item['id']))
+    name = new_name or item.get('name') or file_path.rsplit('/', 1)[-1]
+    dst_path = '/'.join(p for p in (destination, name) if p)
+    written = client.request('PUT', _item_url(dst_drive['id'], dst_path) + ':/content', data=content,
+                             headers={'Content-Type': 'application/octet-stream'})
+    return {'file_path': file_path, 'destination_path': destination, 'status': 'completed',
+            'driveId': src_drive['id'], 'destination_drive_id': dst_drive['id'], 'destination_file_path': dst_path,
+            'bytes': len(content), 'sha256': _sha256(content),
+            'new_item': _item_out(written, destination) | {'path': dst_path, 'driveId': dst_drive['id']}}
+
+
 def copy_item(config, params, **kwargs):
-    """Copy a file to another folder (Graph copy is asynchronous; wait polls the monitor URL)."""
+    """Copy a file to another folder. Same drive: a Graph server-side copy (asynchronous; wait polls the
+    monitor URL). With a dst_ target on another drive or user: the bytes are read and written there."""
     client, site, drive = _context(config, params, kwargs)
     file_path = _text(params, 'file_path', required=True)
     destination = _text(params, 'destination_folder_path')
@@ -823,6 +913,10 @@ def copy_item(config, params, **kwargs):
     item = client.request('GET', _item_url(drive['id'], file_path))
     if 'folder' in item:
         raise ConnectorError('{0} is a folder; copy_item copies one file'.format(file_path))
+    if any(_text(params, key) for key in DST_KEYS):
+        dst_site, dst_drive = resolve_target(client, params, 'dst_')
+        if dst_drive['id'] != drive['id']:
+            return _copy_across_drives(client, drive, item, file_path, dst_drive, destination, new_name)
     body = {'parentReference': {'driveId': drive['id'],
                                 'id': _destination_id(client, drive['id'], destination)}}
     if new_name:
@@ -834,7 +928,7 @@ def copy_item(config, params, **kwargs):
         raise ConnectorError('Graph accepted the copy without a monitor URL')
     new_item = None
     status = 'accepted'
-    allowed = {urlparse(graph.graph_base()).netloc, urlparse(_text(params, 'site_url')).netloc}
+    allowed = {urlparse(graph.graph_base()).netloc, urlparse(drive.get('webUrl') or '').netloc}
     if wait:
         new_item = _monitor_result(client, drive['id'], location, allowed) or None
         status = 'completed' if new_item else 'inProgress'
@@ -853,6 +947,19 @@ def list_versions(config, params, **kwargs):
     rows = [{'id': v.get('id'), 'lastModifiedDateTime': v.get('lastModifiedDateTime'),
              'size': v.get('size'), 'lastModifiedBy': _user_name(v.get('lastModifiedBy'))} for v in versions]
     return {'file_path': file_path, 'driveId': drive['id'], 'items': rows, 'count': len(rows)}
+
+
+def restore_version(config, params, **kwargs):
+    """Make an earlier version the current one (the version it replaces is kept as a version)."""
+    client, site, drive = _context(config, params, kwargs)
+    file_path = _text(params, 'file_path', required=True)
+    version_id = _text(params, 'version_id', required=True)
+    item = client.request('GET', _item_url(drive['id'], file_path))
+    if 'folder' in item:
+        raise ConnectorError('{0} is a folder; only files have versions'.format(file_path))
+    client.request('POST', '/drives/{0}/items/{1}/versions/{2}/restoreVersion'.format(
+        drive['id'], item['id'], encode_path(version_id)), expect_json=False)
+    return {'restored': True, 'file_path': file_path, 'version_id': version_id, 'driveId': drive['id']}
 
 
 def _resolve_list(client: GraphClient, site_id: str, list_name: str) -> dict:
@@ -874,7 +981,7 @@ def _list_item_out(client: GraphClient, site_id: str, list_id: str, item: dict) 
 
 
 def get_list_item(config, params, **kwargs):
-    client, site, _ = _context(config, params, kwargs)
+    client, site = _site_context(config, params, kwargs)
     item_id = _text(params, 'item_id', required=True)
     lst = _resolve_list(client, site['id'], _text(params, 'list_name', required=True))
     item = client.request('GET', '/sites/{0}/lists/{1}/items/{2}'.format(site['id'], lst['id'], encode_path(item_id)),
@@ -883,7 +990,7 @@ def get_list_item(config, params, **kwargs):
 
 
 def create_list_item(config, params, **kwargs):
-    client, site, _ = _context(config, params, kwargs)
+    client, site = _site_context(config, params, kwargs)
     fields = _json_object(params, 'fields')
     lst = _resolve_list(client, site['id'], _text(params, 'list_name', required=True))
     created = client.request('POST', '/sites/{0}/lists/{1}/items'.format(site['id'], lst['id']),
@@ -895,7 +1002,7 @@ def create_list_item(config, params, **kwargs):
 
 
 def update_list_item(config, params, **kwargs):
-    client, site, _ = _context(config, params, kwargs)
+    client, site = _site_context(config, params, kwargs)
     item_id = _text(params, 'item_id', required=True)
     fields = _json_object(params, 'fields')
     lst = _resolve_list(client, site['id'], _text(params, 'list_name', required=True))
@@ -990,6 +1097,7 @@ NEW_OPERATIONS = {
     'move_item': move_item,
     'copy_item': copy_item,
     'list_versions': list_versions,
+    'restore_version': restore_version,
     'get_list_item': get_list_item,
     'create_list_item': create_list_item,
     'update_list_item': update_list_item,
@@ -1002,6 +1110,9 @@ operations = {
     'health_check': health_check,
     'get_site': get_site,
     'get_lists': get_lists,
+    'list_drives': list_drives,
+    'get_drive': get_drive,
+    'list_site_libraries': list_site_libraries,
     'list_folder': list_folder,
     'search_files': search_files,
     'get_file_metadata': get_file_metadata,

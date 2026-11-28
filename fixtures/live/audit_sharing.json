@@ -1,22 +1,22 @@
 {
   "folder_path": "SOC Lab Seed",
   "drive_id": "b!driveFAKE",
-  "audited_count": 5,
-  "findings_count": 0,
+  "audited_count": 4,
+  "findings_count": 1,
   "truncated": false,
   "folders_pending": 0,
   "items": [
     {
-      "id": "01UNKQDSE7B5NC26OD6JA3YCQ3XALIRNQZ",
+      "id": "01UNKQDSCB5NUC7YZ7MBGKF4QG4EAOVGA7",
       "name": "customer-export-TEST.csv",
       "path": "SOC Lab Seed/customer-export-TEST.csv",
-      "webUrl": "https://contoso.sharepoint.com/sites/lab-site/_layouts/15/Doc.aspx?sourcedoc=%7B2D5A0F9F-C379-41F2-BC0A-1BB81688B619%7D&file=customer-export-TEST.csv&action=default&mobileredirect=true",
+      "webUrl": "https://contoso.sharepoint.com/sites/lab-site/_layouts/15/Doc.aspx?sourcedoc=%7B2F68EB41-3FE3-4C60-A2F2-06E100EA981F%7D&file=customer-export-TEST.csv&action=default&mobileredirect=true",
       "size": 76,
       "isFolder": false,
       "childCount": null,
       "mimeType": "application/vnd.ms-excel",
-      "createdDateTime": "2026-11-27T01:54:19Z",
-      "lastModifiedDateTime": "2026-11-27T01:54:19Z",
+      "createdDateTime": "2026-11-28T14:00:08Z",
+      "lastModifiedDateTime": "2026-11-28T14:00:08Z",
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App",
       "permissions": [
@@ -113,7 +113,7 @@
       ]
     },
     {
-      "id": "01UNKQDSCZFF6JZE3MUVDKGFCFWIU5S7KE",
+      "id": "01UNKQDSBX3FWIAWVCR5DYAE4M6AHFTSJN",
       "name": "macro-invoice-TEST.txt",
       "path": "SOC Lab Seed/macro-invoice-TEST.txt",
       "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/SOC%20Lab%20Seed/macro-invoice-TEST.txt",
@@ -121,8 +121,8 @@
       "isFolder": false,
       "childCount": null,
       "mimeType": "text/plain",
-      "createdDateTime": "2026-11-27T01:54:25Z",
-      "lastModifiedDateTime": "2026-11-27T01:54:25Z",
+      "createdDateTime": "2026-11-28T14:00:11Z",
+      "lastModifiedDateTime": "2026-11-28T14:00:11Z",
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App",
       "permissions": [
@@ -240,7 +240,7 @@
       ]
     },
     {
-      "id": "01UNKQDSFQYWHIM4YBQ5EZAFKLJRR4RL3C",
+      "id": "01UNKQDSEUNN3TMTCALRHKIGBGURHGB7VD",
       "name": "payroll-draft-TEST.txt",
       "path": "SOC Lab Seed/payroll-draft-TEST.txt",
       "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/SOC%20Lab%20Seed/payroll-draft-TEST.txt",
@@ -248,8 +248,8 @@
       "isFolder": false,
       "childCount": null,
       "mimeType": "text/plain",
-      "createdDateTime": "2026-11-27T01:54:21Z",
-      "lastModifiedDateTime": "2026-11-27T01:54:21Z",
+      "createdDateTime": "2026-11-28T14:00:10Z",
+      "lastModifiedDateTime": "2026-11-28T14:00:10Z",
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App",
       "permissions": [
@@ -367,7 +367,7 @@
       ]
     },
     {
-      "id": "01UNKQDSHY7NSLNQEUJFBJYAIAN3EIBQJ7",
+      "id": "01UNKQDSB34VLY5UL3FJH2MDNYUAD4YKME",
       "name": "quarterly-report.txt",
       "path": "SOC Lab Seed/quarterly-report.txt",
       "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/SOC%20Lab%20Seed/quarterly-report.txt",
@@ -375,117 +375,25 @@
       "isFolder": false,
       "childCount": null,
       "mimeType": "text/plain",
-      "createdDateTime": "2026-11-27T01:54:18Z",
-      "lastModifiedDateTime": "2026-11-27T01:54:18Z",
+      "createdDateTime": "2026-11-28T14:00:07Z",
+      "lastModifiedDateTime": "2026-11-28T14:00:07Z",
       "createdBy": "SharePoint App",
       "lastModifiedBy": "SharePoint App",
       "permissions": [
         {
-          "id": "U09BUiBMYWIgT3duZXJz",
-          "roles": [
-            "owner"
-          ],
-          "linkType": null,
-          "linkScope": null,
-          "webUrl": null,
-          "inherited": false,
-          "grantees": [
-            {
-              "kind": "grantedTo",
-              "displayName": "Lab Site Owners",
-              "email": null,
-              "id": null
-            }
-          ],
-          "exposure": "direct_grant",
-          "externalGrantee": false,
-          "expirationDateTime": null
-        },
-        {
-          "id": "U09BUiBMYWIgVmlzaXRvcnM",
+          "id": "535262d0-49fe-5767-a6f9-1053b4a4e098",
           "roles": [
             "read"
           ],
-          "linkType": null,
-          "linkScope": null,
+          "linkType": "view",
+          "linkScope": "organization",
           "webUrl": null,
           "inherited": false,
-          "grantees": [
-            {
-              "kind": "grantedTo",
-              "displayName": "Lab Site Visitors",
-              "email": null,
-              "id": null
-            }
-          ],
-          "exposure": "direct_grant",
+          "grantees": [],
+          "exposure": "organization_link",
           "externalGrantee": false,
           "expirationDateTime": null
         },
-        {
-          "id": "U09BUiBMYWIgTWVtYmVycw",
-          "roles": [
-            "write"
-          ],
-          "linkType": null,
-          "linkScope": null,
-          "webUrl": null,
-          "inherited": false,
-          "grantees": [
-            {
-              "kind": "grantedTo",
-              "displayName": "Lab Site Members",
-              "email": null,
-              "id": null
-            }
-          ],
-          "exposure": "direct_grant",
-          "externalGrantee": false,
-          "expirationDateTime": null
-        },
-        {
-          "id": "Yzowby5jfGZlZGVyYXRlZGRpcmVjdG9yeWNsYWltcHJvdmlkZXJ8ZTBkZTczNDctNDliMy00ZGIxLWJlNmItMjE0YTVkNDRlOWMwX28",
-          "roles": [
-            "owner"
-          ],
-          "linkType": null,
-          "linkScope": null,
-          "webUrl": null,
-          "inherited": false,
-          "grantees": [
-            {
-              "kind": "grantedToV2",
-              "displayName": "Lab Site Owners",
-              "email": "Lab user@example.test",
-              "id": "6"
-            },
-            {
-              "kind": "grantedTo",
-              "displayName": "Lab Site Owners",
-              "email": "Lab user@example.test",
-              "id": "fec0b439-a60b-501a-9499-6a863dda0d62"
-            }
-          ],
-          "exposure": "direct_grant",
-          "externalGrantee": false,
-          "expirationDateTime": null
-        }
-      ]
-    },
-    {
-      "id": "01UNKQDSDRED5NQTHG6BBZDIBU2QD5O5UX",
-      "name": "suspect-mismatch.txt",
-      "path": "SOC Lab Seed/Quarantine/suspect-mismatch.txt",
-      "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/SOC%20Lab%20Seed/Quarantine/suspect-mismatch.txt",
-      "size": 28,
-      "isFolder": false,
-      "childCount": null,
-      "mimeType": "text/plain",
-      "createdDateTime": "2026-11-27T17:32:22Z",
-      "lastModifiedDateTime": "2026-11-27T17:32:22Z",
-      "createdBy": "SharePoint App",
-      "lastModifiedBy": "SharePoint App",
-      "permissions": [
         {
           "id": "U09BUiBMYWIgT3duZXJz",
           "roles": [
@@ -579,5 +487,142 @@
       ]
     }
   ],
-  "findings": []
+  "findings": [
+    {
+      "id": "01UNKQDSB34VLY5UL3FJH2MDNYUAD4YKME",
+      "name": "quarterly-report.txt",
+      "path": "SOC Lab Seed/quarterly-report.txt",
+      "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/SOC%20Lab%20Seed/quarterly-report.txt",
+      "size": 72,
+      "isFolder": false,
+      "childCount": null,
+      "mimeType": "text/plain",
+      "createdDateTime": "2026-11-28T14:00:07Z",
+      "lastModifiedDateTime": "2026-11-28T14:00:07Z",
+      "createdBy": "SharePoint App",
+      "lastModifiedBy": "SharePoint App",
+      "permissions": [
+        {
+          "id": "535262d0-49fe-5767-a6f9-1053b4a4e098",
+          "roles": [
+            "read"
+          ],
+          "linkType": "view",
+          "linkScope": "organization",
+          "webUrl": null,
+          "inherited": false,
+          "grantees": [],
+          "exposure": "organization_link",
+          "externalGrantee": false,
+          "expirationDateTime": null
+        },
+        {
+          "id": "U09BUiBMYWIgT3duZXJz",
+          "roles": [
+            "owner"
+          ],
+          "linkType": null,
+          "linkScope": null,
+          "webUrl": null,
+          "inherited": false,
+          "grantees": [
+            {
+              "kind": "grantedTo",
+              "displayName": "Lab Site Owners",
+              "email": null,
+              "id": null
+            }
+          ],
+          "exposure": "direct_grant",
+          "externalGrantee": false,
+          "expirationDateTime": null
+        },
+        {
+          "id": "U09BUiBMYWIgVmlzaXRvcnM",
+          "roles": [
+            "read"
+          ],
+          "linkType": null,
+          "linkScope": null,
+          "webUrl": null,
+          "inherited": false,
+          "grantees": [
+            {
+              "kind": "grantedTo",
+              "displayName": "Lab Site Visitors",
+              "email": null,
+              "id": null
+            }
+          ],
+          "exposure": "direct_grant",
+          "externalGrantee": false,
+          "expirationDateTime": null
+        },
+        {
+          "id": "U09BUiBMYWIgTWVtYmVycw",
+          "roles": [
+            "write"
+          ],
+          "linkType": null,
+          "linkScope": null,
+          "webUrl": null,
+          "inherited": false,
+          "grantees": [
+            {
+              "kind": "grantedTo",
+              "displayName": "Lab Site Members",
+              "email": null,
+              "id": null
+            }
+          ],
+          "exposure": "direct_grant",
+          "externalGrantee": false,
+          "expirationDateTime": null
+        },
+        {
+          "id": "Yzowby5jfGZlZGVyYXRlZGRpcmVjdG9yeWNsYWltcHJvdmlkZXJ8ZTBkZTczNDctNDliMy00ZGIxLWJlNmItMjE0YTVkNDRlOWMwX28",
+          "roles": [
+            "owner"
+          ],
+          "linkType": null,
+          "linkScope": null,
+          "webUrl": null,
+          "inherited": false,
+          "grantees": [
+            {
+              "kind": "grantedToV2",
+              "displayName": "Lab Site Owners",
+              "email": "Lab user@example.test",
+              "id": "6"
+            },
+            {
+              "kind": "grantedTo",
+              "displayName": "Lab Site Owners",
+              "email": "Lab user@example.test",
+              "id": "fec0b439-a60b-501a-9499-6a863dda0d62"
+            }
+          ],
+          "exposure": "direct_grant",
+          "externalGrantee": false,
+          "expirationDateTime": null
+        }
+      ],
+      "exposures": [
+        {
+          "id": "535262d0-49fe-5767-a6f9-1053b4a4e098",
+          "roles": [
+            "read"
+          ],
+          "linkType": "view",
+          "linkScope": "organization",
+          "webUrl": null,
+          "inherited": false,
+          "grantees": [],
+          "exposure": "organization_link",
+          "externalGrantee": false,
+          "expirationDateTime": null
+        }
+      ]
+    }
+  ]
 }

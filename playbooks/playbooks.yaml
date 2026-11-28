@@ -12,12 +12,14 @@
 #
 # connectors: microsoft-sharepoint-v2 (config: default configuration)
 
-collection: SOC Use Cases - Microsoft SharePoint v2 connector (lab)
+collection: SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)
 description: >-
-  Use-case playbooks for the Microsoft SharePoint connector (2.0.0, Microsoft
-  Graph): an oversharing review that revokes anonymous and organisation-wide
-  links, and a malicious-document response that preserves evidence, revokes
-  links and quarantines the file (to the recycle bin, restorable).
+  Use-case playbooks for the Microsoft SharePoint and OneDrive connector (4.0.2,
+  Microsoft Graph): an oversharing review that revokes anonymous and
+  organisation-wide links, a malicious-document response that preserves
+  evidence, revokes links and quarantines the file (to the recycle bin,
+  restorable), and the four OneDrive use cases (departing user handoff, sharing
+  exposure response, version rollback, search and archive).
 visible: true
 tags:
   - microsoft-sharepoint-v2
@@ -1047,6 +1049,414 @@ playbooks:
     fields:
       name: "SharePoint quarantine upload failed: {{ vars.input.params.file_name }}"
       description: "The attachment could not be uploaded to {{ vars.input.params.folder_path }}. Nothing was deleted or shared."
+    next: End
+
+  - name: End
+    type: end
+
+# ---------------------------------------------------------------------------
+# OneDrive use cases (moved from microsoft-onedrive 3.0.0, now on the unified drive target)
+# ---------------------------------------------------------------------------
+- name: "OneDrive - Departing user handoff"
+  description: >-
+    List the source folder (a personal OneDrive when src_user_id is set, otherwise a
+    SharePoint library when src_site_url is set); for each file (folders are skipped) copy it
+    to the destination library folder; log one alert with the count. Empty source: log and stop.
+  is_active: false
+  parameters:
+    src_user_id: string
+    src_site_url: string
+    src_folder: string
+    dst_site_url: string
+    dst_folder: string
+  steps:
+  - name: Start
+    type: start
+    module: alerts
+    requires_record: false
+    button_label: OneDrive - Departing user handoff
+    inputVariables:
+      - {name: src_user_id}
+      - {name: src_site_url}
+      - {name: src_folder}
+      - {name: dst_site_url}
+      - {name: dst_folder}
+    next: List Source
+
+  - name: List Source
+    type: connector
+    connector: microsoft-sharepoint-v2
+    operation: list_folder
+    config: ''
+    params:
+      user_id: "{{ vars.input.params.src_user_id }}"
+      site_url: "{{ vars.input.params.src_site_url }}"
+      folder_path: "{{ vars.input.params.src_folder }}"
+      limit: 500
+    mock_result:
+      data:
+        drive_id: b!driveFAKE
+        folder_path: SOC Lab Seed
+        count: 2
+        items:
+          - id: 01FAKE000001
+            name: quarterly-report.txt
+            path: SOC Lab Seed/quarterly-report.txt
+            isFolder: false
+            size: 9
+            mimeType: text/plain
+          - id: 01FAKE000002
+            name: Archive
+            path: SOC Lab Seed/Archive
+            isFolder: true
+            childCount: 0
+    next: Any Files
+
+  - name: Any Files
+    type: decision
+    conditions:
+      - display: files to hand over
+        when: "{{ vars.steps.List_Source.data['items'] | selectattr('isFolder', 'equalto', false) | list | length > 0 }}"
+        next: Copy Files
+    default: Log Empty Source
+
+  - name: Copy Files
+    type: connector
+    connector: microsoft-sharepoint-v2
+    operation: copy_item
+    config: ''
+    params:
+      user_id: "{{ vars.input.params.src_user_id }}"
+      site_url: "{{ vars.input.params.src_site_url }}"
+      file_path: "{{ vars.item.path }}"
+      dst_site_url: "{{ vars.input.params.dst_site_url }}"
+      destination_folder_path: "{{ vars.input.params.dst_folder }}"
+      wait: true
+    for_each:
+      item: "{{ vars.steps.List_Source.data['items'] | selectattr('isFolder', 'equalto', false) | list }}"
+      parallel: false
+    mock_result:
+      data:
+        file_path: SOC Lab Seed/quarterly-report.txt
+        destination_path: SOC Lab Handoff
+        status: completed
+        driveId: b!driveFAKE
+        destination_drive_id: b!otherlibFAKE
+        new_item:
+          id: 01FAKE000009
+          name: quarterly-report.txt
+          path: SOC Lab Handoff/quarterly-report.txt
+          isFolder: false
+          size: 9
+    next: Log Handoff
+
+  - name: Log Handoff
+    type: create_record
+    module: alerts
+    fields:
+      name: "OneDrive handoff: {{ vars.input.params.src_folder }} to {{ vars.input.params.dst_folder }}"
+      description: "Copied {{ vars.steps.List_Source.data['items'] | selectattr('isFolder', 'equalto', false) | list | length }} files from {{ vars.input.params.src_folder }} to {{ vars.input.params.dst_folder }}. Source: {{ vars.input.params.src_user_id or vars.input.params.src_site_url }}."
+    next: End
+
+  - name: Log Empty Source
+    type: create_record
+    module: alerts
+    fields:
+      name: "OneDrive handoff: {{ vars.input.params.src_folder }} (nothing to copy)"
+      description: "No files found in {{ vars.input.params.src_folder }}; nothing copied."
+    next: End
+
+  - name: End
+    type: end
+
+- name: "OneDrive - Sharing exposure response"
+  description: >-
+    List the sharing links and grants on one file. If any sharing link exists, revoke
+    every link (direct grants are left alone) and log an alert; otherwise log a clean result.
+  is_active: false
+  parameters:
+    site_url: string
+    library: string
+    file_path: string
+  steps:
+  - name: Start
+    type: start
+    module: alerts
+    requires_record: false
+    button_label: OneDrive - Sharing exposure response
+    inputVariables:
+      - {name: site_url}
+      - {name: library}
+      - {name: file_path}
+    next: Check Permissions
+
+  - name: Check Permissions
+    type: connector
+    connector: microsoft-sharepoint-v2
+    operation: list_permissions
+    config: ''
+    params:
+      site_url: "{{ vars.input.params.site_url }}"
+      library: "{{ vars.input.params.library }}"
+      file_path: "{{ vars.input.params.file_path }}"
+    mock_result:
+      data:
+        file_path: ODV-Lab/exposed.txt
+        count: 2
+        exposed: true
+        items:
+          - id: perm-001
+            roles: [read]
+            linkType: view
+            linkScope: organization
+            webUrl: https://contoso.sharepoint.com/:b:/s/lab-site/link-001
+            inherited: false
+            grantees: []
+            exposure: organization_link
+            externalGrantee: false
+          - id: perm-002
+            roles: [write]
+            linkScope: null
+            inherited: false
+            grantees: [{kind: grantedToV2, displayName: Lab User, email: user@example.test, id: user-001}]
+            exposure: direct_grant
+            externalGrantee: false
+    next: Any Links
+
+  - name: Any Links
+    type: decision
+    conditions:
+      - display: sharing links to revoke
+        when: "{{ vars.steps.Check_Permissions.data['items'] | selectattr('linkScope') | list | length > 0 }}"
+        next: Revoke Links
+    default: Log Clean Result
+
+  - name: Revoke Links
+    type: connector
+    connector: microsoft-sharepoint-v2
+    operation: revoke_permission
+    config: ''
+    params:
+      site_url: "{{ vars.input.params.site_url }}"
+      library: "{{ vars.input.params.library }}"
+      file_path: "{{ vars.input.params.file_path }}"
+      permission_id: "{{ vars.item.id }}"
+    for_each:
+      item: "{{ vars.steps.Check_Permissions.data['items'] | selectattr('linkScope') | list }}"
+      parallel: false
+    mock_result:
+      data:
+        revoked: true
+        file_path: ODV-Lab/exposed.txt
+        permission_id: perm-001
+    next: Log Revocation
+
+  - name: Log Revocation
+    type: create_record
+    module: alerts
+    fields:
+      name: "OneDrive sharing revoked: {{ vars.input.params.file_path }}"
+      description: "Revoked {{ vars.steps.Check_Permissions.data['items'] | selectattr('linkScope') | list | length }} sharing link(s) on {{ vars.input.params.file_path }} in {{ vars.input.params.library }}. Direct grants were left alone."
+    next: End
+
+  - name: Log Clean Result
+    type: create_record
+    module: alerts
+    fields:
+      name: "OneDrive sharing clean: {{ vars.input.params.file_path }}"
+      description: "No sharing links on {{ vars.input.params.file_path }} in {{ vars.input.params.library }}; nothing revoked."
+    next: End
+
+  - name: End
+    type: end
+
+- name: "OneDrive - Version rollback"
+  description: >-
+    List the version history of one file. If an earlier version exists, restore it
+    as the current version and log an alert; otherwise log that there was nothing to restore.
+  is_active: false
+  parameters:
+    site_url: string
+    library: string
+    file_path: string
+  steps:
+  - name: Start
+    type: start
+    module: alerts
+    requires_record: false
+    button_label: OneDrive - Version rollback
+    inputVariables:
+      - {name: site_url}
+      - {name: library}
+      - {name: file_path}
+    next: List Versions
+
+  - name: List Versions
+    type: connector
+    connector: microsoft-sharepoint-v2
+    operation: list_versions
+    config: ''
+    params:
+      site_url: "{{ vars.input.params.site_url }}"
+      library: "{{ vars.input.params.library }}"
+      file_path: "{{ vars.input.params.file_path }}"
+    mock_result:
+      data:
+        file_path: ODV-Lab/versioned.txt
+        driveId: driveId-001
+        count: 3
+        items:
+          - id: "3.0"
+            lastModifiedDateTime: "2026-01-01T00:00:00Z"
+            size: 14
+            lastModifiedBy: Lab Admin
+          - id: "2.0"
+            lastModifiedDateTime: "2026-01-01T00:00:00Z"
+            size: 12
+            lastModifiedBy: Lab Admin
+          - id: "1.0"
+            lastModifiedDateTime: "2026-01-01T00:00:00Z"
+            size: 12
+            lastModifiedBy: Lab Admin
+    next: Has Prior Version
+
+  - name: Has Prior Version
+    type: decision
+    conditions:
+      - display: an earlier version exists
+        when: "{{ vars.steps.List_Versions.data['items'] | length > 1 }}"
+        next: Restore Previous Version
+    default: Log No Prior Version
+
+  - name: Restore Previous Version
+    type: connector
+    connector: microsoft-sharepoint-v2
+    operation: restore_version
+    config: ''
+    params:
+      site_url: "{{ vars.input.params.site_url }}"
+      library: "{{ vars.input.params.library }}"
+      file_path: "{{ vars.input.params.file_path }}"
+      version_id: "{{ vars.steps.List_Versions.data['items'][1]['id'] }}"
+    mock_result:
+      data:
+        restored: true
+        file_path: ODV-Lab/versioned.txt
+        version_id: "2.0"
+        driveId: driveId-001
+    next: Log Restored
+
+  - name: Log Restored
+    type: create_record
+    module: alerts
+    fields:
+      name: "OneDrive version restored: {{ vars.input.params.file_path }}"
+      description: "Restored the previous version of {{ vars.input.params.file_path }} in {{ vars.input.params.library }} (version {{ vars.steps.List_Versions.data['items'][1]['id'] }}). The version it replaced is kept in the history."
+    next: End
+
+  - name: Log No Prior Version
+    type: create_record
+    module: alerts
+    fields:
+      name: "OneDrive version rollback skipped: {{ vars.input.params.file_path }}"
+      description: "{{ vars.input.params.file_path }} in {{ vars.input.params.library }} has no earlier version; nothing restored."
+    next: End
+
+  - name: End
+    type: end
+
+- name: "OneDrive - Search and archive"
+  description: >-
+    Search one library for files matching a query. Every matching file (folders are skipped)
+    moves to the archive folder, then an alert records the count. No matches: log and stop.
+  is_active: false
+  parameters:
+    site_url: string
+    library: string
+    query: string
+    archive_folder: string
+  steps:
+  - name: Start
+    type: start
+    module: alerts
+    requires_record: false
+    button_label: OneDrive - Search and archive
+    inputVariables:
+      - {name: site_url}
+      - {name: library}
+      - {name: query}
+      - {name: archive_folder}
+    next: Search Files
+
+  - name: Search Files
+    type: connector
+    connector: microsoft-sharepoint-v2
+    operation: search_files
+    config: ''
+    params:
+      site_url: "{{ vars.input.params.site_url }}"
+      library: "{{ vars.input.params.library }}"
+      query: "{{ vars.input.params.query }}"
+      limit: 50
+    mock_result:
+      data:
+        drive_id: driveId-001
+        query: archive-me
+        count: 1
+        items:
+          - id: 01FAKE000010
+            name: archive-me.txt
+            path: ODV-Lab/archive-me.txt
+            isFolder: false
+            size: 21
+            mimeType: text/plain
+    next: Any Files
+
+  - name: Any Files
+    type: decision
+    conditions:
+      - display: files to archive
+        when: "{{ vars.steps.Search_Files.data['items'] | selectattr('isFolder', 'equalto', false) | list | length > 0 }}"
+        next: Archive Files
+    default: Log No Matches
+
+  - name: Archive Files
+    type: connector
+    connector: microsoft-sharepoint-v2
+    operation: move_item
+    config: ''
+    params:
+      site_url: "{{ vars.input.params.site_url }}"
+      library: "{{ vars.input.params.library }}"
+      file_path: "{{ vars.item.path }}"
+      destination_folder_path: "{{ vars.input.params.archive_folder }}"
+    for_each:
+      item: "{{ vars.steps.Search_Files.data['items'] | selectattr('isFolder', 'equalto', false) | list }}"
+      parallel: false
+    mock_result:
+      data:
+        driveId: driveId-001
+        id: 01FAKE000010
+        name: archive-me.txt
+        previous_path: ODV-Lab/archive-me.txt
+        path: ODV-Archive/archive-me.txt
+        isFolder: false
+    next: Log Archived
+
+  - name: Log Archived
+    type: create_record
+    module: alerts
+    fields:
+      name: "OneDrive archive: {{ vars.input.params.query }}"
+      description: "Moved {{ vars.steps.Search_Files.data['items'] | selectattr('isFolder', 'equalto', false) | list | length }} file(s) matching '{{ vars.input.params.query }}' to {{ vars.input.params.archive_folder }}."
+    next: End
+
+  - name: Log No Matches
+    type: create_record
+    module: alerts
+    fields:
+      name: "OneDrive archive: no matches for {{ vars.input.params.query }}"
+      description: "No files matched '{{ vars.input.params.query }}' in {{ vars.input.params.library }}; nothing archived."
     next: End
 
   - name: End

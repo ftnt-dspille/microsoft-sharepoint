@@ -30,7 +30,8 @@ ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "fixtures" / "live"
 CONNECTOR = "microsoft-sharepoint-v2"
 CONFIG_NAME = "SharePoint v2 lab (SOAR Lab site)"
-VERSION = "2.3.0"
+# The box install that carries the 4.0 bundle exactly as the repo declares it (see the release notes).
+VERSION = os.environ.get("SHAREPOINT_BOX_VERSION", "4.0.1")
 FOLDER = "SOC Lab Seed"
 PLACEHOLDER_HOST = "contoso"
 
@@ -70,6 +71,7 @@ def sanitize(obj, test_upn: str, real_host_labels=()):
     text = re.sub(r"(?i)soar ?lab", "Lab Site", text)
     text = re.sub(r"(?i)[a-z0-9-]+\.sharepoint\.com", PLACEHOLDER_HOST + ".sharepoint.com", text)
     text = re.sub(r"contoso\.sharepoint\.com,[^/\"\s]+", "contoso.sharepoint.com,site-guid,web-guid", text)
+    text = re.sub(r"/personal/[^/\"\s]+", "/personal/user_example_test", text)
     text = re.sub(r"b![A-Za-z0-9_-]{8,}", "b!driveFAKE", text)
     text = re.sub(r"(?i)\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b",
                   lambda m: str(uuid.uuid5(uuid.NAMESPACE_URL, m.group(0).lower())), text)
@@ -281,7 +283,7 @@ def _big_attachment(c, megabytes: float = 1.5) -> str:
 
 
 def cmd_capture_all(env_path: str):
-    """Live captures for all 29 operations (success and error mocks) and cleanup."""
+    """Live captures for all 32 operations (success and error mocks) and cleanup."""
     env = load_env(env_path)
     test_upn = env.get("M365_TEST_USER_UPN", "")
     SITE_URL = site_url(env)
@@ -359,7 +361,26 @@ def cmd_capture_all(env_path: str):
     if att_ref:  # a second upload of the same name creates a new version
         run("upload_file", {"site_url": SITE_URL, "folder_path": FOLDER_NEW, "file_name": "uploaded-by-soar.csv",
                             "attachment_id": att_ref})
-    run("list_versions", {"site_url": SITE_URL, "file_path": f"{FOLDER_NEW}/uploaded-by-soar.csv"})
+    versions = run("list_versions", {"site_url": SITE_URL, "file_path": f"{FOLDER_NEW}/uploaded-by-soar.csv"})
+    # restore an older version of the test file (the replaced current version stays in the history)
+    older = [v["id"] for v in (versions.get("data") or {}).get("items", [])][1:2] if versions["ok"] else []
+    if older:
+        run("restore_version", {"site_url": SITE_URL, "file_path": f"{FOLDER_NEW}/uploaded-by-soar.csv",
+                                "version_id": older[0]})
+
+    # --- drives: the same operations address a library, a user's OneDrive or a drive id ----
+    run("list_drives", {"site_url": SITE_URL})
+    run("list_drives", {"user_id": test_upn}) if test_upn else None
+    lib = run("get_drive", {"site_url": SITE_URL, "library": "Documents"})
+    run("get_drive", {"drive_id": (lib.get("data") or {}).get("id", "")}) if lib["ok"] else None
+    if test_upn:
+        run("get_drive", {"user_id": test_upn})
+        run("list_folder", {"user_id": test_upn})
+        # cross-drive copy: the lab file goes to the test user's OneDrive root, then is removed again
+        run("copy_item", {"site_url": SITE_URL, "file_path": f"{FOLDER_NEW}/uploaded-by-soar.csv",
+                          "dst_user_id": test_upn, "destination_folder_path": "",
+                          "new_name": "cross-drive-by-soar.csv"})
+        run("delete_file", {"user_id": test_upn, "file_path": "cross-drive-by-soar.csv"})
     big = None
     try:
         big = _big_attachment(c)
@@ -425,6 +446,10 @@ def cmd_capture_all(env_path: str):
                              "fields": "{\"Title\": \"probe\"}"})
     err("upload_file_large", {"site_url": SITE_URL, "file_name": "x.bin", "attachment_id": "0", "chunk_size_kb": 100})
     err("execute_api_request", {"method": "GET", "endpoint": "https://evil.example.test/steal"})
+    err("list_drives", {"user_id": "no-such-user-capture@example.test"})
+    err("get_drive", {"drive_id": "b!no-such-drive-capture"})
+    err("restore_version", {"site_url": SITE_URL, "file_path": f"{FOLDER}/quarterly-report.txt",
+                            "version_id": "no-such-version"})
 
     # --- cleanup: the test folder (test data only) -----------------------------
     run("delete_file", {"site_url": SITE_URL, "file_path": FOLDER_NEW})

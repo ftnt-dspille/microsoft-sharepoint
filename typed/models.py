@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, RootModel
 
 
 class _Out(BaseModel):
@@ -24,6 +24,25 @@ class Site(_Out):
     description: Optional[str] = None
     createdDateTime: Optional[str] = None
     lastModifiedDateTime: Optional[str] = None
+
+
+class Drive(_Out):
+    id: Optional[str] = None
+    name: Optional[str] = None
+    driveType: Optional[str] = None
+    webUrl: Optional[str] = None
+    owner: Optional[str] = None
+    quotaTotal: Optional[int] = None
+    quotaUsed: Optional[int] = None
+
+
+class DriveList(_Out):
+    items: list[Drive]
+    count: int
+
+
+class LibraryNames(RootModel[list[str]]):
+    """Output of the dropdown operation: a plain list of library names."""
 
 
 class Health(_Out):
@@ -249,7 +268,15 @@ class CopiedItem(_Out):
     destination_path: str
     status: str
     driveId: str
+    destination_drive_id: Optional[str] = None
     new_item: Optional[DriveItem] = None
+
+
+class RestoredVersion(_Out):
+    restored: bool
+    file_path: str
+    version_id: str
+    driveId: str
 
 
 class ItemVersion(_Out):
@@ -300,6 +327,9 @@ OPERATION_MODELS: dict[str, type[BaseModel]] = {
     "health_check": Health,
     "get_site": Site,
     "get_lists": GetListsOutput,
+    "list_drives": DriveList,
+    "get_drive": Drive,
+    "list_site_libraries": LibraryNames,
     "list_folder": FolderListing,
     "search_files": SearchOutput,
     "get_file_metadata": FileMetadata,
@@ -321,6 +351,7 @@ OPERATION_MODELS: dict[str, type[BaseModel]] = {
     "move_item": MovedItem,
     "copy_item": CopiedItem,
     "list_versions": VersionList,
+    "restore_version": RestoredVersion,
     "get_list_item": ListItem,
     "create_list_item": ListItem,
     "update_list_item": ListItemUpdated,

@@ -1,7 +1,9 @@
-# Microsoft SharePoint connector (2.0.0)
+# Microsoft SharePoint and OneDrive connector (4.0.2)
 
-FortiSOAR connector for SharePoint Online on Microsoft Graph v1.0. Application
-permissions only (client credentials). Replaces the ACS-based 1.0.0 connector.
+FortiSOAR connector for SharePoint Online and OneDrive on Microsoft Graph v1.0. Application
+permissions only (client credentials). Replaces the ACS-based 1.0.0 connector. Version 4.0.2
+also replaces `microsoft-onedrive-v2` (3.0.0): one operation set, with a target of
+`drive_id`, `user_id` (personal OneDrive) or `site_url` + `library` on every file operation.
 
 ## Layout
 
@@ -12,7 +14,8 @@ permissions only (client credentials). Replaces the ACS-based 1.0.0 connector.
 | `typed/models.py` | Pydantic output model per operation, `OPERATION_MODELS` (shipped) |
 | `playbooks/playbooks.yaml` | Use-case playbooks (source). `playbooks/build.py` compiles to `playbooks.json`. |
 | `fixtures/live/*.json` | Sanitised live captures from the lab tenant, one per operation |
-| `tools/capture_sharepoint.py` | Creates the lab configuration on a box and re-captures fixtures (`config`, `capture`, `sanitize-check`) |
+| `tools/capture_sharepoint.py` | Creates the lab configuration on a box and re-captures fixtures (`capture-all`, `sanitize-check`) |
+| `tools/live_runs.py` | Runs every playbook branch live on a box (scratch state only, removed afterwards) |
 | `tests/` | Offline suite: a stateful loopback Graph fake served over real HTTP, plus model and playbook checks |
 | `reference/stock-1.0.0/` | Read-only copy of the stock 1.0.0 source, for diffing |
 | `scripts/package.sh` | Builds `dist/microsoft-sharepoint-v2-<version>.tgz` |
@@ -25,13 +28,20 @@ permissions only (client credentials). Replaces the ACS-based 1.0.0 connector.
 2. **SharePoint - Malicious document quarantine**: confirm the file, save an
    evidence attachment, snapshot its permissions, revoke link permissions,
    delete the file (site recycle bin, restorable), log an alert record.
+3. **SharePoint - Permission drift baseline and remediation**: snapshot sharing,
+   diff against a stored baseline, and after an analyst gate revoke new links.
+4. **SharePoint - Site governance check** (child) and **New site governance** (parent).
+5. **SharePoint - File quarantine round trip**: upload, read back, compare SHA-256.
+6. **OneDrive - Departing user handoff**, **Sharing exposure response**, **Version
+   rollback**, **Search and archive**: the four OneDrive use cases, on the same
+   operations (a personal OneDrive or a library is the target).
 
 ## Test
 
 ```
 python3 -m venv .venv && .venv/bin/pip install pydantic requests pyyaml pytest
 .venv/bin/python -m pytest -q tests/
-python3 playbooks/build.py   # needs .cache/fsr_reference_<box>.db (fsrpb warmup)
+fsrpb compile --instance <box> -o playbooks/playbooks.json playbooks/playbooks.yaml
 ```
 
 ## Lab notes

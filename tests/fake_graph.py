@@ -19,6 +19,8 @@ TENANT = "11111111-2222-3333-4444-555555555555"
 SITE_ID = "contoso.sharepoint.com,site-guid,web-guid"
 DRIVE_ID = "b!driveFAKE"
 LIB_DRIVE_ID = "b!otherlibFAKE"
+USER_DRIVE_ID = "b!personalFAKE"  # a user's personal OneDrive (user_id target)
+USER_ID = "user-guid-001"
 GOOD_SECRET = "fake-secret"
 PAGE = 2  # children page size, so nextLink paging is exercised
 
@@ -158,6 +160,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         url = urlparse(self.path)
         body = self._body()
+        m = re.fullmatch(r"/v1\.0/drives/([^/]+)/items/([^/]+)/versions/([^/]+)/restoreVersion", url.path)
+        if m and self._auth_ok():
+            if STATE.items.get(m.group(2)) is None:
+                return self._err(404, "itemNotFound", "The resource could not be found.")
+            return self._send(204)
         if url.path.startswith("/v1.0/groups/") and self._auth_ok():
             return self._groups_post(unquote(url.path), body)
         if url.path == "/%s/oauth2/v2.0/token" % TENANT:
@@ -437,6 +444,21 @@ class Handler(BaseHTTPRequestHandler):
                                     "webUrl": "https://contoso.sharepoint.com/sites/lab-site"})
         if path == "/v1.0/sites/%s/drive" % SITE_ID:
             return self._send(200, {"id": DRIVE_ID, "name": "Documents"})
+        if path == "/v1.0/drives/%s" % DRIVE_ID or path == "/v1.0/drives/%s" % LIB_DRIVE_ID:
+            return self._send(200, {"id": unquote(path.rsplit("/", 1)[1]), "name": "Documents",
+                                    "driveType": "documentLibrary", "owner": {"group": {"displayName": "SOAR Lab"}},
+                                    "webUrl": "https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents",
+                                    "quota": {"total": 1099511627776, "used": 1024}})
+        if path == "/v1.0/drives/%s" % USER_DRIVE_ID:
+            return self._send(200, {"id": USER_DRIVE_ID, "name": "OneDrive", "driveType": "personal",
+                                    "owner": {"user": {"displayName": "Departing User"}},
+                                    "webUrl": "https://contoso-my.sharepoint.com/personal/user_example_test"})
+        if path == "/v1.0/users/%s/drive" % USER_ID:
+            return self._send(200, {"id": USER_DRIVE_ID, "name": "OneDrive", "driveType": "personal",
+                                    "webUrl": "https://contoso-my.sharepoint.com/personal/user_example_test"})
+        if path == "/v1.0/users/%s/drives" % USER_ID:
+            return self._send(200, {"value": [{"id": USER_DRIVE_ID, "name": "OneDrive", "driveType": "personal",
+                                               "webUrl": "https://contoso-my.sharepoint.com/personal/user_example_test"}]})
         if path == "/v1.0/sites/%s/drives" % SITE_ID:
             return self._send(200, {"value": [{"id": DRIVE_ID, "name": "Documents"},
                                               {"id": LIB_DRIVE_ID, "name": "Archive"}]})

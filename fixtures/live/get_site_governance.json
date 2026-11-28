@@ -1,16 +1,19 @@
 {
-  "group_id": "87fe1d73-3747-57ea-be86-e8a7d2d040f7",
-  "display_name": "SOAR-noowner fin TEST",
-  "created": "2026-11-27T02:26:45Z",
-  "visibility": "Private",
-  "owner_count": 0,
-  "owners": [],
+  "group_id": "7e8a04e6-f5c0-5c0e-8658-e0ec9f55499b",
+  "display_name": "SOC Lab Scratch Gov3",
+  "created": "2026-11-28T13:49:50Z",
+  "visibility": "Public",
+  "owner_count": 1,
+  "owners": [
+    "user@example.test"
+  ],
   "guest_count": 0,
   "sensitivity_label": null,
   "site_url": "https://contoso.sharepoint.com/sites/lab-site",
-  "name_ok": true,
+  "name_ok": false,
   "findings": [
-    "owner_missing"
+    "visibility_public",
+    "naming_bad"
   ],
   "verdict": "needs_review"
 }
