@@ -49,3 +49,40 @@ fsrpb compile --instance <box> -o playbooks/playbooks.json playbooks/playbooks.y
 Anonymous sharing links are refused by the tenant's external sharing policy, so
 the anonymous branch of the audit is covered by a fake in the offline suite and
 by the captured `sharingDisabled` error, not by a live link.
+
+## Setting up a test environment
+
+1. Tenant. A Microsoft 365 tenant with SharePoint Online. The lab used a Microsoft 365 E5 trial. Do not use the
+   1.0.0 connector (ACS app-only) on a new tenant: SharePoint's `appinv.aspx` is retired for tenants created after
+   Microsoft's 2024 cutoff, so ACS app grants cannot be made. This version uses Microsoft Graph only.
+2. Create a team site for testing, for example "SOAR Lab", through a Teams team or the SharePoint admin center.
+   Note its site path (`contoso.example.com:/sites/soar-lab`) for the configuration and the seed script.
+3. Sharing. In the SharePoint admin center, set external sharing to "Anyone" at the tenant level (Policies >
+   Sharing) and on the test site (Sites > the site > Sharing). Graph does not expose the per-site setting, so this
+   is a portal step. In the lab, anonymous link creation still returned `sharingDisabled` after the change, so
+   the anonymous-link branch is covered by the offline suite only.
+4. Personal OneDrive. Graph returns 404 "mysite not found" for a user until that user's OneDrive exists, and
+   Graph does not create it. Provision it in the SharePoint admin center for each test user who needs one (the
+   departing-user handoff needs this). The lab did this with the admin center's personal-site provisioning.
+5. Entra ID > App registrations > New registration (single tenant). Certificates & secrets > New client secret.
+   API permissions > Microsoft Graph > Application permissions: `Sites.ReadWrite.All` and `Files.ReadWrite.All`,
+   then Grant admin consent. The lab also granted `Sites.Manage.All`, which we did not confirm any operation needs.
+   Graph names any missing role in a 403.
+6. Configure the connector: Tenant ID, Client ID, Client Secret, Default Site URL (the test site), Internal Domains
+   (your own mail domains, so guest detection works; guests are also detected by `#EXT#` in the UPN), Search Region
+   (`NAM` by default), and Verify SSL on. Run Health Check.
+7. Seed data. `tools/seed_sharepoint.py` creates the folder "SOC Lab Seed" with four files (a benign report, a
+   fake-PII export and a payroll draft with no link, and a malicious-document stand-in) and the folder "SOC Lab Clean"
+   with one internal file. It sets organisation and anonymous links where the tenant allows them, and invites a
+   test user to the payroll draft. Set `M365_TENANT_ID`, `M365_CLIENT_ID`, `M365_CLIENT_SECRET`,
+   `M365_SHAREPOINT_SITE_PATH` and optionally `M365_TEST_USER_UPN`. Use `--verify` to list the permissions and
+   `--clean` to remove the folders. Run it before each live branch run.
+8. Offline tests: `python3 -m venv .venv`, `.venv/bin/pip install -r requirements.txt pytest pydantic pyyaml`, then
+   `.venv/bin/python -m pytest -q tests`. A stateful loopback Graph fake serves the requests over real HTTP.
+9. Live runs: `tools/capture_sharepoint.py` creates the lab configuration and captures the operation fixtures
+   (`capture-all`, `sanitize-check`). `tools/live_runs.py` runs every playbook branch on the box, and
+   `tools/live_sweep.py` runs the operations. Compile the playbooks with `fsrpb compile` as shown in the Test section.
+10. Known limits. Anonymous links are refused by the tenant's sharing policy in the lab (see step 3). Drive-level
+    search returned 500 for app tokens, so search goes through Microsoft Search with the configured region.
+    `create_list_item` and `update_list_item` have no live proof. The "finished with error" status appears on runs
+    where an ignored 404 step ran, because the platform flags an ignored step error at run level.
