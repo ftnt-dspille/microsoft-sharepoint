@@ -1,7 +1,7 @@
 {
   "name": "microsoft-sharepoint-v2",
   "label": "Microsoft SharePoint and OneDrive v2",
-  "version": "4.0.3",
+  "version": "5.0.0",
   "description": "Microsoft SharePoint Online and OneDrive on Microsoft Graph v1.0. One operation set takes a drive by drive id, by user (personal OneDrive) or by site and library: sites, drives, folders and files (list, create, upload, download as a FortiSOAR attachment, move, copy within or across drives, delete, version history and restore, chunked upload); search; sharing (links, grants, audits, snapshots and drift); list items; any Graph call; download a file as a FortiSOAR attachment and upload one back; search a library; read who can reach a file and revoke or grant access; create sharing links; and audit a folder's sharing exposure for oversharing reviews. Application-only (client credentials): the app needs Sites.ReadWrite.All and Files.ReadWrite.All with admin consent. Replaces the legacy SharePoint ACS flow of 1.0.0.",
   "publisher": "Fortinet",
   "cs_approved": false,
@@ -1714,6 +1714,13 @@
           "name": "file_path",
           "required": true,
           "description": "Path of the file inside the library, for example SOC Lab Seed/report.txt."
+        },
+        {
+          "title": "Limit",
+          "type": "integer",
+          "name": "limit",
+          "required": false,
+          "description": "(Optional) Stop after this many items."
         }
       ],
       "output_schema": {

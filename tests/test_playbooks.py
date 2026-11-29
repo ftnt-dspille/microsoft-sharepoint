@@ -85,3 +85,18 @@ def test_compiled_json_is_current_with_the_yaml():
     if not names:
         pytest.skip("envelope layout differs; checked by name in test_compiled_json_exists")
     assert names == {pb["name"] for pb in _playbooks()}
+
+
+def test_connector_step_params_are_declared_operation_inputs():
+    """Every param a connector step sends is an input of that operation in info.json. The OneDrive
+    playbooks were ported onto these names; a stale name reaches the operation as an empty value."""
+    info = json.loads((REPO / "info.json").read_text())
+    inputs = {op["operation"]: {p["name"] for p in op["parameters"]} for op in info["operations"]}
+    problems = []
+    for name, step in _connector_steps():
+        if step["connector"] != "microsoft-sharepoint-v2":  # the mail step (graph-mail) is not ours
+            continue
+        unknown = set(step.get("params") or {}) - inputs.get(step["operation"], set())
+        if unknown:
+            problems.append("{0} / {1}: {2}".format(name, step["name"], ", ".join(sorted(unknown))))
+    assert not problems, "\n".join(problems)

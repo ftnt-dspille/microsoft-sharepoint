@@ -175,7 +175,7 @@ OPS = [
                       "description": "Poll the monitor until the copy finishes (default on)."}] + DST_TARGET,
      {"status": "string", "file_path": "string", "destination_path": "string", "driveId": "string", "destination_drive_id": "string", "new_item": "object"}),
     ("list_versions", "List File Versions", "List the version history of a file (newest first, as Graph returns it).", "investigation",
-     [*TARGET, P_FILE], {"items": "array of versions", "count": "integer"}),
+     [*TARGET, P_FILE, P_LIMIT], {"items": "array of versions", "count": "integer"}),
     ("restore_version", "Restore File Version", "Make an earlier version of a file the current one. The version it replaces is kept in the history.", "remediation",
      [*TARGET, P_FILE,
       {"title": "Version ID", "type": "text", "name": "version_id", "required": True, "description": "Version id from List File Versions (for example 2.0)."}],
@@ -221,7 +221,7 @@ def _schema(props):
 
 def build():
     info = json.loads((ROOT / "info.json").read_text())
-    info["version"] = "4.0.3"
+    info["version"] = "5.0.0"
     info["label"] = "Microsoft SharePoint and OneDrive v2"
     info["name"] = "microsoft-sharepoint-v2"
     info["description"] = (

@@ -1,5 +1,24 @@
 # Microsoft SharePoint connector: release notes
 
+## 5.0.0
+
+Major version: this package now carries the whole OneDrive surface, and `microsoft-onedrive-v2`
+(3.0.0) is retired. Install this version and move any OneDrive playbook to it; the four OneDrive
+playbooks are in this package's `playbooks/playbooks.yaml`.
+
+- OneDrive operations, mapped to this connector's names (every OneDrive operation has an equivalent;
+  nothing was dropped): Get Item is Get File Metadata; Download File is Download File (read_file_content);
+  Delete Item is Delete File; Copy File is Copy File (copy_item, with a `dst_*` target for another
+  drive or user); Move Item, Create Folder, List Folder, List Versions, Restore Version, Search Files,
+  Create Sharing Link, List Permissions, Revoke Permission and Execute API Request keep their behaviour.
+  The parameter names differ: `file_path` for an item path, `folder_path` for a folder,
+  `destination_folder_path` for a move or copy target, `folder_path` as the parent of Create Folder.
+- List File Versions takes `limit` (default 200, maximum 1000), as the OneDrive operation did. The
+  archive and version-rollback playbooks depend on it.
+- Operation names and required parameters are unchanged from 4.0.3. The major bump records the
+  retirement of the OneDrive connector, not a breaking change to this connector's operations.
+- Tests: a guard checks that every parameter a connector step sends is an input of that operation.
+
 ## 4.0.3
 
 - Search Files: files were reported as folders (search hits carry an empty folder facet), so the archive playbook never archived a match. The folder flag now tests the facet's value.

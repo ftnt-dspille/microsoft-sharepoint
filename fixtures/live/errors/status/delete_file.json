@@ -1,10 +1,10 @@
 {
   "op": "delete_file",
-  "version": "4.0.3",
+  "version": "5.0.0",
   "classes": {
     "404": {
       "source": "live",
-      "error": "Graph 404 itemNotFound: The resource could not be found. Connector :: microsoft-sharepoint-v2V4.0.3"
+      "error": "Graph 404 itemNotFound: The resource could not be found. Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     "401": {
       "source": "synthetic",

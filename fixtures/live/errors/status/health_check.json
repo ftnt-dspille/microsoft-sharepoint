@@ -1,6 +1,6 @@
 {
   "op": "health_check",
-  "version": "4.0.3",
+  "version": "5.0.0",
   "classes": {
     "401": {
       "source": "synthetic",

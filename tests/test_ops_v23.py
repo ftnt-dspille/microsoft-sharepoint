@@ -124,6 +124,11 @@ def test_list_versions_refuses_a_folder(fake, config, ops):
         ops.list_versions(config, _base({"file_path": "SOC Lab Seed"}))
 
 
+def test_list_versions_limit_caps_the_history(fake, config, ops):
+    out = ops.list_versions(config, _base({"file_path": "SOC Lab Seed/quarterly-report.txt", "limit": 1}))
+    assert out["count"] == 1 and out["items"][0]["id"] == "2.0"
+
+
 # --- list items --------------------------------------------------------------
 
 def test_list_item_create_get_update_round_trip(fake, config, ops):

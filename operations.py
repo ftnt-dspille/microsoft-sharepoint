@@ -944,7 +944,8 @@ def list_versions(config, params, **kwargs):
     item = client.request('GET', _item_url(drive['id'], file_path))
     if 'folder' in item:
         raise ConnectorError('{0} is a folder; only files have versions'.format(file_path))
-    versions = client.collect('/drives/{0}/items/{1}/versions'.format(drive['id'], item['id']))
+    limit = _int(params, 'limit', DEFAULT_LIMIT, 1000)
+    versions = client.collect('/drives/{0}/items/{1}/versions'.format(drive['id'], item['id']), limit=limit)
     rows = [{'id': v.get('id'), 'lastModifiedDateTime': v.get('lastModifiedDateTime'),
              'size': v.get('size'), 'lastModifiedBy': _user_name(v.get('lastModifiedBy'))} for v in versions]
     return {'file_path': file_path, 'driveId': drive['id'], 'items': rows, 'count': len(rows)}

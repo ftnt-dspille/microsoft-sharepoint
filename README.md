@@ -1,8 +1,8 @@
-# Microsoft SharePoint and OneDrive connector (4.0.3)
+# Microsoft SharePoint and OneDrive connector (5.0.0)
 
 FortiSOAR connector for SharePoint Online and OneDrive on Microsoft Graph v1.0. Application
-permissions only (client credentials). Replaces the ACS-based 1.0.0 connector. Version 4.0.3
-also replaces `microsoft-onedrive-v2` (3.0.0): one operation set, with a target of
+permissions only (client credentials). Replaces the ACS-based 1.0.0 connector. Version 5.0.0
+also replaces `microsoft-onedrive-v2` (3.0.0, retired): one operation set, with a target of
 `drive_id`, `user_id` (personal OneDrive) or `site_url` + `library` on every file operation.
 
 ## Layout
@@ -64,6 +64,9 @@ by the captured `sharingDisabled` error, not by a live link.
 4. Personal OneDrive. Graph returns 404 "mysite not found" for a user until that user's OneDrive exists, and
    Graph does not create it. Provision it in the SharePoint admin center for each test user who needs one (the
    departing-user handoff needs this). The lab did this with the admin center's personal-site provisioning.
+   Verify it with the connector: List Drives with the user's id (`user_id`) returns the personal drive once it
+   exists. Before provisioning, that call fails with the Graph 404. Use a dedicated test user, never a real
+   account, because the departing-user handoff copies from that drive.
 5. Entra ID > App registrations > New registration (single tenant). Certificates & secrets > New client secret.
    API permissions > Microsoft Graph > Application permissions: `Sites.ReadWrite.All` and `Files.ReadWrite.All`,
    then Grant admin consent. The lab also granted `Sites.Manage.All`, which we did not confirm any operation needs.
