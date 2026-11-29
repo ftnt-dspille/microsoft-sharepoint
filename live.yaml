@@ -1,0 +1,494 @@
+# Live test for microsoft-sharepoint-v2 (SharePoint and OneDrive, 5.0.0), run by `python -m pyfsr.connector_live`
+# (wrapped by `make live INSTANCE=<alias>`). The objects come from scratch/seed.json, written by `make seed`
+# for each run: a new tagged scratch root with every folder, file, attachment, list, group and OneDrive folder
+# the operations name. No tenant value is in this file.
+#
+# Operations run in the order listed, so the file-lifecycle operations act on the seeded root in sequence.
+# Branches run after the operations, in the order listed. A branch that needs an exposure (a link) creates it in
+# `before`, and a branch that needs a baseline is preceded by a branch that creates it.
+connector: microsoft-sharepoint-v2
+config: "SharePoint v2 lab (SOAR Lab site)"
+ops:
+  # --- read-only -----------------------------------------------------------------------------
+  - op: health_check
+  - op: get_site
+    params: {site_url: "${seed:site_url}"}
+  - op: get_lists
+    params: {site_url: "${seed:site_url}", limit: 50}
+  - op: list_site_libraries
+    params: {site_url: "${seed:site_url}"}
+  - op: list_drives
+    params: {site_url: "${seed:site_url}"}
+  - op: get_drive
+    params: {site_url: "${seed:site_url}"}
+  - op: list_recent_sites
+    params: {created_after: "2020-01-01T00:00:00Z", limit: 5}
+
+  # --- scratch root: folder, uploads (version 2 on a.txt), large upload, reads, search -----------
+  - op: create_folder
+    params: {site_url: "${seed:site_url}", folder_path: "${seed:root}", folder_name: made-sub}
+  - op: upload_file
+    id: upload_file_a
+    params: {site_url: "${seed:site_url}", folder_path: "${seed:root}", file_name: a.txt, attachment_id: "${seed:att_alpha}"}
+  - op: upload_file
+    id: upload_file_a_version
+    params: {site_url: "${seed:site_url}", folder_path: "${seed:root}", file_name: a.txt, attachment_id: "${seed:att_alpha_v2}"}
+  - op: upload_file
+    id: upload_file_b
+    params: {site_url: "${seed:site_url}", folder_path: "${seed:root}", file_name: b.txt, attachment_id: "${seed:att_b}"}
+  - op: upload_file
+    id: upload_file_c
+    params: {site_url: "${seed:site_url}", folder_path: "${seed:root}", file_name: c.txt, attachment_id: "${seed:att_c}"}
+  - op: upload_file_large
+    params: {site_url: "${seed:site_url}", folder_path: "${seed:root}", file_name: large.txt, attachment_id: "${seed:att_large}", chunk_size_kb: 320}
+  - op: list_folder
+    params: {site_url: "${seed:site_url}", folder_path: "${seed:root}", limit: 50}
+  - op: get_file_metadata
+    params: {site_url: "${seed:site_url}", file_path: "${seed:root}/a.txt"}
+  - op: read_file_content
+    params: {site_url: "${seed:site_url}", file_path: "${seed:root}/a.txt"}
+  - op: search_files
+    params: {site_url: "${seed:site_url}", query: "${seed:search_token}", limit: 10}
+    retry_seconds: 300
+    note: "the seed waits for the index; retry covers a late tail"
+
+  # --- sharing ---------------------------------------------------------------------------------
+  - op: list_permissions
+    params: {site_url: "${seed:site_url}", file_path: "${seed:root}/a.txt"}
+  - op: create_sharing_link
+    params: {site_url: "${seed:site_url}", file_path: "${seed:root}/a.txt", link_type: view, scope: organization}
+    note: "the link revoke_permission would remove is chained; see live_chained.py"
+  - op: sharing_snapshot
+    params: {site_url: "${seed:site_url}", folder_path: "${seed:root}", recursive: true, max_items: 100}
+  - op: invite_user
+    params: {site_url: "${seed:site_url}", file_path: "${seed:root}/a.txt", email: "${seed:test_user_upn}", role: read, send_invitation: false}
+  - op: audit_sharing
+    params: {site_url: "${seed:site_url}", folder_path: "${seed:root}", recursive: true, max_items: 50}
+
+  # --- move, copy, delete, versions --------------------------------------------------------------
+  - op: move_item
+    params: {site_url: "${seed:site_url}", file_path: "${seed:root}/b.txt", destination_folder_path: "${seed:dst_folder}", new_name: b-moved.txt}
+  - op: copy_item
+    params: {site_url: "${seed:site_url}", file_path: "${seed:root}/a.txt", destination_folder_path: "${seed:dst_folder}", new_name: a-copy.txt, wait: true}
+  - op: delete_file
+    params: {site_url: "${seed:site_url}", file_path: "${seed:root}/c.txt"}
+  - op: list_versions
+    params: {site_url: "${seed:site_url}", file_path: "${seed:root}/a.txt"}
+
+  # --- scratch list (seeded): read, create, update ------------------------------------------------
+  - op: get_list_item
+    params: {site_url: "${seed:site_url}", list_name: "${seed:list_name}", item_id: "${seed:list_item_id}"}
+  - op: create_list_item
+    params: {site_url: "${seed:site_url}", list_name: "${seed:list_name}", fields: {Title: "live op item"}}
+  - op: update_list_item
+    params: {site_url: "${seed:site_url}", list_name: "${seed:list_name}", item_id: "${seed:list_item_id}", fields: {Title: "live updated item"}}
+
+  # --- scratch group (seeded): governance read, owner, visibility ---------------------------------
+  - op: get_site_governance
+    params: {group_id: "${seed:group_id}", naming_prefix: "SOCLive-", require_label: false}
+  - op: add_group_owner
+    params: {group_id: "${seed:group_id}", owner_upn: "${seed:owner_upn}", attempts: 10}
+  - op: set_group_visibility
+    id: set_group_visibility_public
+    params: {group_id: "${seed:group_id}", visibility: Public}
+  - op: set_group_visibility
+    id: set_group_visibility_private
+    params: {group_id: "${seed:group_id}", visibility: Private}
+
+  # --- generic Graph pass-through: success, a Graph 404 returned as data, then cleanup of the seeded objects
+  - op: execute_api_request
+    id: execute_api_request_site
+    params: {method: GET, endpoint: "/sites/${seed:site_id}"}
+  - op: execute_api_request
+    id: execute_api_request_missing_list
+    params: {method: GET, endpoint: "/sites/${seed:site_id}/lists/no-such-list-0"}
+  - op: execute_api_request
+    id: execute_api_request_delete_list
+    params: {method: DELETE, endpoint: "/sites/${seed:site_id}/lists/${seed:list_id}"}
+    note: "cleanup of the seeded scratch list"
+  - op: execute_api_request
+    id: execute_api_request_delete_group
+    params: {method: DELETE, endpoint: "/groups/${seed:group_id}"}
+    note: "cleanup of the seeded scratch group"
+
+  # --- expected refusals: real missing targets, each names its error class in the live record -----
+  - op: get_site
+    id: get_site_missing
+    params: {site_url: "${seed:site_url}-no-such-site-0"}
+    expect: error
+  - op: list_site_libraries
+    id: list_site_libraries_missing
+    params: {site_url: "${seed:site_url}-no-such-site-0"}
+    expect: error
+  - op: list_drives
+    id: list_drives_missing
+    params: {site_url: "${seed:site_url}-no-such-site-0"}
+    expect: error
+  - op: get_drive
+    id: get_drive_missing_library
+    params: {site_url: "${seed:site_url}", library: no-such-library-0}
+    expect: error
+  - op: list_folder
+    id: list_folder_missing
+    params: {site_url: "${seed:site_url}", folder_path: no-such-folder-0}
+    expect: error
+  - op: get_file_metadata
+    id: get_file_metadata_missing
+    params: {site_url: "${seed:site_url}", file_path: "${seed:root}/no-such-file-0.txt"}
+    expect: error
+  - op: read_file_content
+    id: read_file_content_missing
+    params: {site_url: "${seed:site_url}", file_path: "${seed:root}/no-such-file-0.txt"}
+    expect: error
+  - op: upload_file
+    id: upload_file_missing_folder
+    params: {site_url: "${seed:site_url}", folder_path: no-such-folder-0, file_name: x.txt, attachment_id: "${seed:att_c}"}
+    expect: error
+  - op: delete_file
+    id: delete_file_missing
+    params: {site_url: "${seed:site_url}", file_path: "${seed:root}/no-such-file-0.txt"}
+    expect: error
+  - op: list_permissions
+    id: list_permissions_missing
+    params: {site_url: "${seed:site_url}", file_path: "${seed:root}/no-such-file-0.txt"}
+    expect: error
+  - op: create_sharing_link
+    id: create_sharing_link_missing
+    params: {site_url: "${seed:site_url}", file_path: "${seed:root}/no-such-file-0.txt", link_type: view, scope: organization}
+    expect: error
+  - op: revoke_permission
+    id: revoke_permission_missing
+    params: {site_url: "${seed:site_url}", file_path: "${seed:root}/a.txt", permission_id: no-such-permission-0}
+    expect: error
+  - op: invite_user
+    id: invite_user_missing
+    params: {site_url: "${seed:site_url}", file_path: "${seed:root}/no-such-file-0.txt", email: "${seed:test_user_upn}", role: read, send_invitation: false}
+    expect: error
+  - op: sharing_snapshot
+    id: sharing_snapshot_missing_folder
+    params: {site_url: "${seed:site_url}", folder_path: no-such-folder-0, recursive: true, max_items: 10}
+    expect: error
+  - op: audit_sharing
+    id: audit_sharing_missing_folder
+    params: {site_url: "${seed:site_url}", folder_path: no-such-folder-0, recursive: true, max_items: 10}
+    expect: error
+  - op: create_folder
+    id: create_folder_missing_parent
+    params: {site_url: "${seed:site_url}", folder_path: no-such-folder-0, folder_name: x}
+    expect: error
+  - op: move_item
+    id: move_item_missing
+    params: {site_url: "${seed:site_url}", file_path: "${seed:root}/no-such-file-0.txt", destination_folder_path: "${seed:dst_folder}", new_name: m.txt}
+    expect: error
+  - op: copy_item
+    id: copy_item_missing
+    params: {site_url: "${seed:site_url}", file_path: "${seed:root}/no-such-file-0.txt", destination_folder_path: "${seed:dst_folder}", new_name: c.txt, wait: true}
+    expect: error
+  - op: list_versions
+    id: list_versions_missing
+    params: {site_url: "${seed:site_url}", file_path: "${seed:root}/no-such-file-0.txt"}
+    expect: error
+  - op: restore_version
+    id: restore_version_missing
+    params: {site_url: "${seed:site_url}", file_path: "${seed:root}/a.txt", version_id: no-such-version-0}
+    expect: error
+  - op: upload_file_large
+    id: upload_file_large_missing_folder
+    params: {site_url: "${seed:site_url}", folder_path: no-such-folder-0, file_name: x.bin, attachment_id: "${seed:att_c}", chunk_size_kb: 320}
+    expect: error
+  - op: search_files
+    id: search_files_missing_drive
+    params: {site_url: "${seed:site_url}", query: "${seed:search_token}", drive_id: no-such-drive-0}
+    expect: error
+  - op: get_lists
+    id: get_lists_missing_site
+    params: {site_url: "${seed:site_url}-no-such-site-0", limit: 5}
+    expect: error
+  - op: get_list_item
+    id: get_list_item_missing
+    params: {site_url: "${seed:site_url}", list_name: "${seed:list_name}", item_id: "999999"}
+    expect: error
+  - op: update_list_item
+    id: update_list_item_missing
+    params: {site_url: "${seed:site_url}", list_name: "${seed:list_name}", item_id: "999999", fields: {Title: x}}
+    expect: error
+  - op: create_list_item
+    id: create_list_item_missing_list
+    params: {site_url: "${seed:site_url}", list_name: no-such-list-0, fields: {Title: x}}
+    expect: error
+  - op: get_site_governance
+    id: get_site_governance_missing_group
+    params: {group_id: "00000000-0000-0000-0000-000000000000", naming_prefix: "SOCLive-", require_label: false}
+    expect: error
+  - op: add_group_owner
+    id: add_group_owner_missing_group
+    params: {group_id: "00000000-0000-0000-0000-000000000000", owner_upn: "${seed:owner_upn}", attempts: 1}
+    expect: error
+  - op: set_group_visibility
+    id: set_group_visibility_missing_group
+    params: {group_id: "00000000-0000-0000-0000-000000000000", visibility: Private}
+    expect: error
+  - op: list_recent_sites
+    id: list_recent_sites_bad_date
+    params: {created_after: not-a-date, limit: 5}
+    expect: error
+  - op: diff_sharing_snapshot
+    id: diff_sharing_snapshot_bad_input
+    params: {previous: "%%%", current: "%%%"}
+    expect: error
+  - op: execute_api_request
+    id: execute_api_request_missing_path
+    params: {method: GET, endpoint: /no-such-graph-path-0}
+    note: "the generic pass-through returns the Graph 404 as data (ok false, status code), not as an exception"
+
+branches:
+  # --- oversharing review -----------------------------------------------------------------------
+  - name: ovr_clean
+    playbook: "SharePoint - Oversharing review and revoke"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    env: {site_url: "${seed:site_url}", folder_path: "${seed:ovr_clean_folder}", notify_to: "${seed:notify_to}"}
+    expect_step: "Log Clean Result"
+    expect_outcome: clean
+    timeout: 300
+  - name: ovr_exposed
+    playbook: "SharePoint - Oversharing review and revoke"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    before:
+      - {op: create_sharing_link, id: ovr_exposed_link, params: {site_url: "${seed:site_url}", file_path: "${seed:ovr_exposed_file}", link_type: view, scope: organization}}
+    env: {site_url: "${seed:site_url}", folder_path: "${seed:ovr_exposed_folder}", notify_to: "${seed:notify_to}"}
+    expect_step: "Notify Owners"
+    expect_outcome: revoked
+    timeout: 300
+
+  # --- anonymous link sweep ---------------------------------------------------------------------
+  - name: anon_clean
+    playbook: "SharePoint - Anonymous link sweep"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    before:
+      - {op: create_sharing_link, id: anon_clean_link, params: {site_url: "${seed:site_url}", file_path: "${seed:anon_clean_file}", link_type: view, scope: organization}}
+    env: {site_url: "${seed:site_url}", folder_path: "${seed:anon_clean_folder}", notify_to: "${seed:notify_to}"}
+    expect_step: "Log Clean Result"
+    expect_outcome: clean
+    timeout: 300
+  - name: anon_exposed
+    playbook: "SharePoint - Anonymous link sweep"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    before:
+      - {op: create_sharing_link, id: anon_exposed_link, params: {site_url: "${seed:site_url}", file_path: "${seed:anon_exposed_file}", link_type: view, scope: anonymous}}
+    env: {site_url: "${seed:site_url}", folder_path: "${seed:anon_exposed_folder}", notify_to: "${seed:notify_to}"}
+    expect_step: "Notify Owners"
+    expect_outcome: revoked
+    timeout: 300
+
+  # --- malicious document quarantine ------------------------------------------------------------
+  - name: malicious_present
+    playbook: "SharePoint - Malicious document quarantine"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    before:
+      - {op: create_sharing_link, id: malicious_link, params: {site_url: "${seed:site_url}", file_path: "${seed:mal_file}", link_type: view, scope: organization}}
+    env: {site_url: "${seed:site_url}", file_path: "${seed:mal_file}"}
+    expect_step: "Log Quarantine"
+    expect_outcome: quarantined
+    timeout: 300
+  - name: malicious_not_found
+    playbook: "SharePoint - Malicious document quarantine"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    env: {site_url: "${seed:site_url}", file_path: "${seed:mal_missing}"}
+    expect_step: "Record Not Found"
+    expect_status: "finished with error"
+    note: "the ignored 404 step sets the run-level error flag; the route taken is the expected one"
+    expect_outcome: not_found
+    timeout: 300
+
+  # --- permission drift baseline and remediation (a baseline branch precedes each drift branch) ---
+  - name: drift_create_baseline
+    playbook: "SharePoint - Permission drift baseline and remediation"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    env: {site_url: "${seed:site_url}", folder_path: "${seed:drift_create_folder}"}
+    expect_step: "Create Baseline"
+    expect_outcome: baseline_created
+    timeout: 300
+  - name: drift_nodrift_prime
+    playbook: "SharePoint - Permission drift baseline and remediation"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    env: {site_url: "${seed:site_url}", folder_path: "${seed:drift_nodrift_folder}"}
+    expect_step: "Create Baseline"
+    expect_outcome: baseline_created
+    timeout: 300
+  - name: drift_nodrift
+    playbook: "SharePoint - Permission drift baseline and remediation"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    env: {site_url: "${seed:site_url}", folder_path: "${seed:drift_nodrift_folder}"}
+    expect_step: "Refresh Baseline"
+    expect_outcome: no_drift
+    timeout: 300
+  - name: drift_approve_prime
+    playbook: "SharePoint - Permission drift baseline and remediation"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    env: {site_url: "${seed:site_url}", folder_path: "${seed:drift_approve_folder}"}
+    expect_step: "Create Baseline"
+    expect_outcome: baseline_created
+    timeout: 300
+  - name: drift_approve
+    playbook: "SharePoint - Permission drift baseline and remediation"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    before:
+      - {op: create_sharing_link, id: drift_approve_link, params: {site_url: "${seed:site_url}", file_path: "${seed:drift_approve_file}", link_type: view, scope: organization}}
+    env: {site_url: "${seed:site_url}", folder_path: "${seed:drift_approve_folder}"}
+    answers: {"Sharing drift in ${seed:drift_approve_folder}": "Approve revocation"}
+    expect_step: "Log Drift Report"
+    expect_outcome: revoked_and_baseline_refreshed
+    timeout: 600
+  - name: drift_reject_prime
+    playbook: "SharePoint - Permission drift baseline and remediation"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    env: {site_url: "${seed:site_url}", folder_path: "${seed:drift_reject_folder}"}
+    expect_step: "Create Baseline"
+    expect_outcome: baseline_created
+    timeout: 300
+  - name: drift_reject
+    playbook: "SharePoint - Permission drift baseline and remediation"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    before:
+      - {op: create_sharing_link, id: drift_reject_link, params: {site_url: "${seed:site_url}", file_path: "${seed:drift_reject_file}", link_type: view, scope: organization}}
+    env: {site_url: "${seed:site_url}", folder_path: "${seed:drift_reject_folder}"}
+    answers: {"Sharing drift in ${seed:drift_reject_folder}": "Reject, keep baseline"}
+    expect_step: "Log Drift Report"
+    expect_outcome: kept_and_baseline_held
+    timeout: 600
+
+  # --- new site governance (parent over recent groups; child per group) ---------------------------
+  - name: governance_parent_none
+    playbook: "SharePoint - New site governance"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    env: {created_after: "2099-01-01T00:00:00Z", naming_prefix: "SOAR-", owner_upn: "${seed:owner_upn}", notify_to: "${seed:notify_to}"}
+    expect_step: "Log Empty"
+    expect_outcome: no_sites
+    timeout: 300
+  - name: governance_child_compliant
+    playbook: "SharePoint - Site governance check"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    env: {group_id: "${seed:compliant_group_id}", naming_prefix: "SOAR-", owner_upn: "${seed:owner_upn}", notify_to: "${seed:notify_to}"}
+    expect_step: "Log Result"
+    expect_outcome: compliant
+    timeout: 300
+
+  # --- file quarantine round trip -----------------------------------------------------------------
+  - name: quarantine_round_trip_match
+    playbook: "SharePoint - File quarantine round trip"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    env:
+      site_url: "${seed:site_url}"
+      folder_path: "${seed:quar_folder}"
+      file_name: "quarantine-${seed:tag}.csv"
+      attachment_id: "${seed:quar_attachment_id}"
+      expected_sha256: "${seed:quar_sha256}"
+    expect_step: "Log Round Trip"
+    expect_outcome: match
+    timeout: 300
+  - name: quarantine_round_trip_mismatch
+    playbook: "SharePoint - File quarantine round trip"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    env:
+      site_url: "${seed:site_url}"
+      folder_path: "${seed:quar_folder}"
+      file_name: "quarantine-mismatch-${seed:tag}.csv"
+      attachment_id: "${seed:quar_attachment_id}"
+      expected_sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    expect_step: "Log Mismatch"
+    expect_outcome: mismatch
+    timeout: 300
+  - name: quarantine_round_trip_upload_fails
+    playbook: "SharePoint - File quarantine round trip"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    env:
+      site_url: "${seed:site_url}"
+      folder_path: "No Such Folder"
+      file_name: "quarantine-fail-${seed:tag}.csv"
+      attachment_id: "${seed:quar_attachment_id}"
+      expected_sha256: "${seed:quar_sha256}"
+    expect_step: "Log Upload Failed"
+    expect_status: "finished with error"
+    note: "the failed upload is the expected route; the run-level error flag comes from the ignored upload error"
+    expect_outcome: upload_failed
+    timeout: 300
+
+  # --- OneDrive use cases (personal drive of the scratch user, site libraries for the rest) --------
+  - name: onedrive_handoff_empty
+    playbook: "OneDrive - Departing user handoff"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    env:
+      src_user_id: "${seed:test_user_upn}"
+      src_site_url: ""
+      src_folder: "${seed:od_src_empty}"
+      dst_site_url: "${seed:site_url}"
+      dst_folder: "${seed:dst_empty_folder}"
+    expect_step: "Log Empty Source"
+    expect_outcome: empty_source
+    timeout: 300
+  - name: onedrive_handoff_files
+    playbook: "OneDrive - Departing user handoff"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    env:
+      src_user_id: "${seed:test_user_upn}"
+      src_site_url: ""
+      src_folder: "${seed:od_src_files}"
+      dst_site_url: "${seed:site_url}"
+      dst_folder: "${seed:dst_files_folder}"
+    expect_step: "Log Handoff"
+    expect_outcome: handed_off
+    timeout: 300
+  - name: onedrive_share_clean
+    playbook: "OneDrive - Sharing exposure response"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    env: {site_url: "${seed:site_url}", library: "", file_path: "${seed:odc_file}"}
+    expect_step: "Log Clean Result"
+    expect_outcome: clean
+    timeout: 300
+  - name: onedrive_share_exposed
+    playbook: "OneDrive - Sharing exposure response"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    before:
+      - {op: create_sharing_link, id: onedrive_share_link, params: {site_url: "${seed:site_url}", file_path: "${seed:odx_file}", link_type: view, scope: organization}}
+    env: {site_url: "${seed:site_url}", library: "", file_path: "${seed:odx_file}"}
+    expect_step: "Log Revocation"
+    expect_outcome: revoked
+    timeout: 300
+  - name: onedrive_version_none
+    playbook: "OneDrive - Version rollback"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    env: {site_url: "${seed:site_url}", library: "", file_path: "${seed:odv0_file}"}
+    expect_step: "Log No Prior Version"
+    expect_outcome: no_prior_version
+    timeout: 300
+  - name: onedrive_version_restore
+    playbook: "OneDrive - Version rollback"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    env: {site_url: "${seed:site_url}", library: "", file_path: "${seed:odv1_file}"}
+    expect_step: "Log Restored"
+    expect_outcome: restored
+    timeout: 300
+  - name: onedrive_archive_match
+    playbook: "OneDrive - Search and archive"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    env: {site_url: "${seed:site_url}", library: "", query: "${seed:search_token}", archive_folder: "${seed:archive_folder}"}
+    expect_step: "Log Archived"
+    expect_outcome: archived
+    timeout: 600
+  - name: onedrive_archive_none
+    playbook: "OneDrive - Search and archive"
+    collection: "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)"
+    env: {site_url: "${seed:site_url}", library: "", query: "sp-no-such-token-0", archive_folder: "${seed:archive_folder}"}
+    expect_step: "Log No Matches"
+    expect_outcome: no_matches
+    timeout: 300
+
+not_live_testable:
+  - item: "restore_version and revoke_permission, positive path"
+    reason: "the version id and the permission id come from earlier outputs (list_versions, create_sharing_link); the harness does not chain outputs. tools/live_chained.py runs both positive paths live"
+  - item: "diff_sharing_snapshot, positive path"
+    reason: "needs the snapshot_b64 outputs of two sharing_snapshot calls; tools/live_chained.py runs it live"
+  - item: "401, 403 and 429 error classes"
+    reason: "the lab tenant does not produce them (a 401 needs a wrong client secret under a second configuration, a 403 needs a token without the scope, and 429 is not produced by the lab); the error mocks under fixtures/live/errors/status are labelled synthetic for those classes"
+  - item: "branch steps that must not run (negative assertions)"
+    reason: "the harness checks expect_step only; the negative checks of the old live_runs.py (for example Revoke Exposures must not run on a clean folder) are not in this file. The expect_step and the outcome label cover the route taken"

@@ -1,368 +1,816 @@
 {
   "connector": "microsoft-sharepoint-v2",
   "version": "5.0.0",
-  "ops_total": 33,
+  "ops_total": 76,
   "ops": [
     {
       "op": "health_check",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
+      "status": "ok",
+      "note": null,
+      "ref": "op:1"
     },
     {
       "op": "get_site",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
+      "status": "ok",
+      "note": null,
+      "ref": "op:2"
     },
     {
       "op": "get_lists",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
+      "status": "ok",
+      "note": null,
+      "ref": "op:3"
     },
     {
       "op": "list_site_libraries",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
+      "status": "ok",
+      "note": null,
+      "ref": "op:4"
     },
     {
       "op": "list_drives",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
+      "status": "ok",
+      "note": null,
+      "ref": "op:5"
     },
     {
       "op": "get_drive",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
-    },
-    {
-      "op": "list_folder",
-      "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
-    },
-    {
-      "op": "search_files",
-      "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
-    },
-    {
-      "op": "get_file_metadata",
-      "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
-    },
-    {
-      "op": "read_file_content",
-      "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
-    },
-    {
-      "op": "upload_file",
-      "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
-    },
-    {
-      "op": "delete_file",
-      "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
-    },
-    {
-      "op": "list_permissions",
-      "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
-    },
-    {
-      "op": "create_sharing_link",
-      "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
-    },
-    {
-      "op": "revoke_permission",
-      "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
-    },
-    {
-      "op": "invite_user",
-      "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
-    },
-    {
-      "op": "sharing_snapshot",
-      "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
-    },
-    {
-      "op": "diff_sharing_snapshot",
-      "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
+      "status": "ok",
+      "note": null,
+      "ref": "op:6"
     },
     {
       "op": "list_recent_sites",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
-    },
-    {
-      "op": "get_site_governance",
-      "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
-    },
-    {
-      "op": "add_group_owner",
-      "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
-    },
-    {
-      "op": "set_group_visibility",
-      "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
-    },
-    {
-      "op": "audit_sharing",
-      "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
+      "status": "ok",
+      "note": null,
+      "ref": "op:7"
     },
     {
       "op": "create_folder",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
+      "status": "ok",
+      "note": null,
+      "ref": "op:8"
     },
     {
-      "op": "move_item",
+      "op": "upload_file",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
+      "status": "ok",
+      "note": null,
+      "ref": "op:9",
+      "id": "upload_file_a"
     },
     {
-      "op": "copy_item",
+      "op": "upload_file",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
+      "status": "ok",
+      "note": null,
+      "ref": "op:10",
+      "id": "upload_file_a_version"
     },
     {
-      "op": "list_versions",
+      "op": "upload_file",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
+      "status": "ok",
+      "note": null,
+      "ref": "op:11",
+      "id": "upload_file_b"
     },
     {
-      "op": "restore_version",
+      "op": "upload_file",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
-    },
-    {
-      "op": "get_list_item",
-      "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
-    },
-    {
-      "op": "create_list_item",
-      "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
-    },
-    {
-      "op": "update_list_item",
-      "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
+      "status": "ok",
+      "note": null,
+      "ref": "op:12",
+      "id": "upload_file_c"
     },
     {
       "op": "upload_file_large",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
+      "status": "ok",
+      "note": null,
+      "ref": "op:13"
+    },
+    {
+      "op": "list_folder",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:14"
+    },
+    {
+      "op": "get_file_metadata",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:15"
+    },
+    {
+      "op": "read_file_content",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:16"
+    },
+    {
+      "op": "search_files",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": "the seed waits for the index; retry covers a late tail",
+      "ref": "op:17"
+    },
+    {
+      "op": "list_permissions",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:18"
+    },
+    {
+      "op": "create_sharing_link",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": "the link revoke_permission would remove is chained; see live_chained.py",
+      "ref": "op:19"
+    },
+    {
+      "op": "sharing_snapshot",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:20"
+    },
+    {
+      "op": "invite_user",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:21"
+    },
+    {
+      "op": "audit_sharing",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:22"
+    },
+    {
+      "op": "move_item",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:23"
+    },
+    {
+      "op": "copy_item",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:24"
+    },
+    {
+      "op": "delete_file",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:25"
+    },
+    {
+      "op": "list_versions",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:26"
+    },
+    {
+      "op": "get_list_item",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:27"
+    },
+    {
+      "op": "create_list_item",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:28"
+    },
+    {
+      "op": "update_list_item",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:29"
+    },
+    {
+      "op": "get_site_governance",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:30"
+    },
+    {
+      "op": "add_group_owner",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:31"
+    },
+    {
+      "op": "set_group_visibility",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:32",
+      "id": "set_group_visibility_public"
+    },
+    {
+      "op": "set_group_visibility",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:33",
+      "id": "set_group_visibility_private"
     },
     {
       "op": "execute_api_request",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "sweep-1"
+      "status": "ok",
+      "note": null,
+      "ref": "op:34",
+      "id": "execute_api_request_site"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:35",
+      "id": "execute_api_request_missing_list"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": "cleanup of the seeded scratch list",
+      "ref": "op:36",
+      "id": "execute_api_request_delete_list"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": "cleanup of the seeded scratch group",
+      "ref": "op:37",
+      "id": "execute_api_request_delete_group"
+    },
+    {
+      "op": "get_site",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:38",
+      "id": "get_site_missing"
+    },
+    {
+      "op": "list_site_libraries",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:39",
+      "id": "list_site_libraries_missing"
+    },
+    {
+      "op": "list_drives",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:40",
+      "id": "list_drives_missing"
+    },
+    {
+      "op": "get_drive",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:41",
+      "id": "get_drive_missing_library"
+    },
+    {
+      "op": "list_folder",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:42",
+      "id": "list_folder_missing"
+    },
+    {
+      "op": "get_file_metadata",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:43",
+      "id": "get_file_metadata_missing"
+    },
+    {
+      "op": "read_file_content",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:44",
+      "id": "read_file_content_missing"
+    },
+    {
+      "op": "upload_file",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:45",
+      "id": "upload_file_missing_folder"
+    },
+    {
+      "op": "delete_file",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:46",
+      "id": "delete_file_missing"
+    },
+    {
+      "op": "list_permissions",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:47",
+      "id": "list_permissions_missing"
+    },
+    {
+      "op": "create_sharing_link",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:48",
+      "id": "create_sharing_link_missing"
+    },
+    {
+      "op": "revoke_permission",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:49",
+      "id": "revoke_permission_missing"
+    },
+    {
+      "op": "invite_user",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:50",
+      "id": "invite_user_missing"
+    },
+    {
+      "op": "sharing_snapshot",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:51",
+      "id": "sharing_snapshot_missing_folder"
+    },
+    {
+      "op": "audit_sharing",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:52",
+      "id": "audit_sharing_missing_folder"
+    },
+    {
+      "op": "create_folder",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:53",
+      "id": "create_folder_missing_parent"
+    },
+    {
+      "op": "move_item",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:54",
+      "id": "move_item_missing"
+    },
+    {
+      "op": "copy_item",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:55",
+      "id": "copy_item_missing"
+    },
+    {
+      "op": "list_versions",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:56",
+      "id": "list_versions_missing"
+    },
+    {
+      "op": "restore_version",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:57",
+      "id": "restore_version_missing"
+    },
+    {
+      "op": "upload_file_large",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:58",
+      "id": "upload_file_large_missing_folder"
+    },
+    {
+      "op": "search_files",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:59",
+      "id": "search_files_missing_drive"
+    },
+    {
+      "op": "get_lists",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:60",
+      "id": "get_lists_missing_site"
+    },
+    {
+      "op": "get_list_item",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:61",
+      "id": "get_list_item_missing"
+    },
+    {
+      "op": "update_list_item",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:62",
+      "id": "update_list_item_missing"
+    },
+    {
+      "op": "create_list_item",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:63",
+      "id": "create_list_item_missing_list"
+    },
+    {
+      "op": "get_site_governance",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:64",
+      "id": "get_site_governance_missing_group"
+    },
+    {
+      "op": "add_group_owner",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:65",
+      "id": "add_group_owner_missing_group"
+    },
+    {
+      "op": "set_group_visibility",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:66",
+      "id": "set_group_visibility_missing_group"
+    },
+    {
+      "op": "list_recent_sites",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:67",
+      "id": "list_recent_sites_bad_date"
+    },
+    {
+      "op": "diff_sharing_snapshot",
+      "version": "5.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:68",
+      "id": "diff_sharing_snapshot_bad_input"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": "the generic pass-through returns the Graph 404 as data (ok false, status code), not as an exception",
+      "ref": "op:69",
+      "id": "execute_api_request_missing_path"
+    },
+    {
+      "op": "create_sharing_link",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:70",
+      "id": "ovr_exposed_link"
+    },
+    {
+      "op": "create_sharing_link",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:71",
+      "id": "anon_clean_link"
+    },
+    {
+      "op": "create_sharing_link",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:72",
+      "id": "anon_exposed_link"
+    },
+    {
+      "op": "create_sharing_link",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:73",
+      "id": "malicious_link"
+    },
+    {
+      "op": "create_sharing_link",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:74",
+      "id": "drift_approve_link"
+    },
+    {
+      "op": "create_sharing_link",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:75",
+      "id": "drift_reject_link"
+    },
+    {
+      "op": "create_sharing_link",
+      "version": "5.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:76",
+      "id": "onedrive_share_link"
     }
   ],
   "branches": [
     {
-      "branch": "ovr-clean",
-      "playbook": "SharePoint - Oversharing review and revoke",
+      "branch": "ovr_clean",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "514879"
+      "status": "finished",
+      "expected_outcome": "clean",
+      "result": "live",
+      "ref": "run:1"
     },
     {
-      "branch": "ovr-exposed",
-      "playbook": "SharePoint - Oversharing review and revoke",
+      "branch": "ovr_exposed",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "514892"
+      "status": "finished",
+      "expected_outcome": "revoked",
+      "result": "live",
+      "ref": "run:2"
     },
     {
-      "branch": "anon-clean",
-      "playbook": "SharePoint - Anonymous link sweep",
+      "branch": "anon_clean",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "514905"
+      "status": "finished",
+      "expected_outcome": "clean",
+      "result": "live",
+      "ref": "run:3"
     },
     {
-      "branch": "anon-exposed",
-      "playbook": "SharePoint - Anonymous link sweep",
+      "branch": "anon_exposed",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "514917"
+      "status": "finished",
+      "expected_outcome": "revoked",
+      "result": "live",
+      "ref": "run:4"
     },
     {
-      "branch": "mal-present",
-      "playbook": "SharePoint - Malicious document quarantine",
+      "branch": "malicious_present",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "514929"
+      "status": "finished",
+      "expected_outcome": "quarantined",
+      "result": "live",
+      "ref": "run:5"
     },
     {
-      "branch": "mal-notfound",
-      "playbook": "SharePoint - Malicious document quarantine",
+      "branch": "malicious_not_found",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "514941"
+      "status": "finished with error",
+      "expected_outcome": "not_found",
+      "result": "live",
+      "ref": "run:6"
     },
     {
-      "branch": "drift-createbaseline",
-      "playbook": "SharePoint - Permission drift baseline and remediation",
+      "branch": "drift_create_baseline",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "514942"
+      "status": "finished",
+      "expected_outcome": "baseline_created",
+      "result": "live",
+      "ref": "run:7"
     },
     {
-      "branch": "drift-nodrift",
-      "playbook": "SharePoint - Permission drift baseline and remediation",
+      "branch": "drift_nodrift_prime",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "514964"
+      "status": "finished",
+      "expected_outcome": "baseline_created",
+      "result": "live",
+      "ref": "run:8"
     },
     {
-      "branch": "drift-approve",
-      "playbook": "SharePoint - Permission drift baseline and remediation",
+      "branch": "drift_nodrift",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "514979"
+      "status": "finished",
+      "expected_outcome": "no_drift",
+      "result": "live",
+      "ref": "run:9"
     },
     {
-      "branch": "drift-reject",
-      "playbook": "SharePoint - Permission drift baseline and remediation",
+      "branch": "drift_approve_prime",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "515003"
+      "status": "finished",
+      "expected_outcome": "baseline_created",
+      "result": "live",
+      "ref": "run:10"
     },
     {
-      "branch": "gov-parent-none",
-      "playbook": "SharePoint - New site governance",
+      "branch": "drift_approve",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "515015"
+      "status": "finished",
+      "expected_outcome": "revoked_and_baseline_refreshed",
+      "result": "live",
+      "ref": "run:11"
     },
     {
-      "branch": "gov-child",
-      "playbook": "SharePoint - Site governance check",
+      "branch": "drift_reject_prime",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "515027"
+      "status": "finished",
+      "expected_outcome": "baseline_created",
+      "result": "live",
+      "ref": "run:12"
     },
     {
-      "branch": "rt-match",
-      "playbook": "SharePoint - File quarantine round trip",
+      "branch": "drift_reject",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "515039"
+      "status": "finished",
+      "expected_outcome": "kept_and_baseline_held",
+      "result": "live",
+      "ref": "run:13"
     },
     {
-      "branch": "rt-mismatch",
-      "playbook": "SharePoint - File quarantine round trip",
+      "branch": "governance_parent_none",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "515050"
+      "status": "finished",
+      "expected_outcome": "no_sites",
+      "result": "live",
+      "ref": "run:14"
     },
     {
-      "branch": "rt-uploadfail",
-      "playbook": "SharePoint - File quarantine round trip",
+      "branch": "governance_child_compliant",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "515066"
+      "status": "finished",
+      "expected_outcome": "compliant",
+      "result": "live",
+      "ref": "run:15"
     },
     {
-      "branch": "od-handoff-empty",
-      "playbook": "OneDrive - Departing user handoff",
+      "branch": "quarantine_round_trip_match",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "515083"
+      "status": "finished",
+      "expected_outcome": "match",
+      "result": "live",
+      "ref": "run:16"
     },
     {
-      "branch": "od-handoff-files",
-      "playbook": "OneDrive - Departing user handoff",
+      "branch": "quarantine_round_trip_mismatch",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "515098"
+      "status": "finished",
+      "expected_outcome": "mismatch",
+      "result": "live",
+      "ref": "run:17"
     },
     {
-      "branch": "od-share-clean",
-      "playbook": "OneDrive - Sharing exposure response",
+      "branch": "quarantine_round_trip_upload_fails",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "515117"
+      "status": "finished with error",
+      "expected_outcome": "upload_failed",
+      "result": "live",
+      "ref": "run:18"
     },
     {
-      "branch": "od-share-exposed",
-      "playbook": "OneDrive - Sharing exposure response",
+      "branch": "onedrive_handoff_empty",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "515129"
+      "status": "finished",
+      "expected_outcome": "empty_source",
+      "result": "live",
+      "ref": "run:19"
     },
     {
-      "branch": "od-version-none",
-      "playbook": "OneDrive - Version rollback",
+      "branch": "onedrive_handoff_files",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "515141"
+      "status": "finished",
+      "expected_outcome": "handed_off",
+      "result": "live",
+      "ref": "run:20"
     },
     {
-      "branch": "od-version-restore",
-      "playbook": "OneDrive - Version rollback",
+      "branch": "onedrive_share_clean",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "515153"
+      "status": "finished",
+      "expected_outcome": "clean",
+      "result": "live",
+      "ref": "run:21"
     },
     {
-      "branch": "od-archive-none",
-      "playbook": "OneDrive - Search and archive",
+      "branch": "onedrive_share_exposed",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "515192"
+      "status": "finished",
+      "expected_outcome": "revoked",
+      "result": "live",
+      "ref": "run:22"
     },
     {
-      "branch": "od-archive-match",
-      "playbook": "OneDrive - Search and archive",
+      "branch": "onedrive_version_none",
       "version": "5.0.0",
-      "status": "pass",
-      "ref": "515205"
+      "status": "finished",
+      "expected_outcome": "no_prior_version",
+      "result": "live",
+      "ref": "run:23"
+    },
+    {
+      "branch": "onedrive_version_restore",
+      "version": "5.0.0",
+      "status": "finished",
+      "expected_outcome": "restored",
+      "result": "live",
+      "ref": "run:24"
+    },
+    {
+      "branch": "onedrive_archive_match",
+      "version": "5.0.0",
+      "status": "finished",
+      "expected_outcome": "archived",
+      "result": "live",
+      "ref": "run:25"
+    },
+    {
+      "branch": "onedrive_archive_none",
+      "version": "5.0.0",
+      "status": "finished",
+      "expected_outcome": "no_matches",
+      "result": "live",
+      "ref": "run:26"
+    }
+  ],
+  "not_live_testable": [
+    {
+      "item": "restore_version and revoke_permission, positive path",
+      "reason": "the version id and the permission id come from earlier outputs (list_versions, create_sharing_link); the harness does not chain outputs. tools/live_chained.py runs both positive paths live"
+    },
+    {
+      "item": "diff_sharing_snapshot, positive path",
+      "reason": "needs the snapshot_b64 outputs of two sharing_snapshot calls; tools/live_chained.py runs it live"
+    },
+    {
+      "item": "401, 403 and 429 error classes",
+      "reason": "the lab tenant does not produce them (a 401 needs a wrong client secret under a second configuration, a 403 needs a token without the scope, and 429 is not produced by the lab); the error mocks under fixtures/live/errors/status are labelled synthetic for those classes"
+    },
+    {
+      "item": "branch steps that must not run (negative assertions)",
+      "reason": "the harness checks expect_step only; the negative checks of the old live_runs.py (for example Revoke Exposures must not run on a clean folder) are not in this file. The expect_step and the outcome label cover the route taken"
     }
   ]
 }

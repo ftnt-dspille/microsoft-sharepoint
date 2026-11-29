@@ -15,7 +15,9 @@ also replaces `microsoft-onedrive-v2` (3.0.0, retired): one operation set, with 
 | `playbooks/playbooks.yaml` | Use-case playbooks (source). `playbooks/build.py` compiles to `playbooks.json`. |
 | `fixtures/live/*.json` | Sanitised live captures from the lab tenant, one per operation |
 | `tools/capture_sharepoint.py` | Creates the lab configuration on a box and re-captures fixtures (`capture-all`, `sanitize-check`) |
-| `tools/live_runs.py` | Runs every playbook branch live on a box (scratch state only, removed afterwards) |
+| `live.yaml` | The live test: operations and playbook branches for `python -m pyfsr.connector_live` (see Make targets) |
+| `tools/seed_sharepoint.py` | The `make seed` step: a tagged scratch root, attachments, a list, a group and OneDrive folders, into `scratch/seed.json` |
+| `tools/live_chained.py` | Positive paths of restore_version, revoke_permission and diff_sharing_snapshot (outputs chained) |
 | `tests/` | Offline suite: a stateful loopback Graph fake served over real HTTP, plus model and playbook checks |
 | `reference/stock-1.0.0/` | Read-only copy of the stock 1.0.0 source, for diffing |
 | `scripts/package.sh` | Builds `dist/microsoft-sharepoint-v2-<version>.tgz` |
@@ -35,6 +37,16 @@ also replaces `microsoft-onedrive-v2` (3.0.0, retired): one operation set, with 
 6. **OneDrive - Departing user handoff**, **Sharing exposure response**, **Version
    rollback**, **Search and archive**: the four OneDrive use cases, on the same
    operations (a personal OneDrive or a library is the target).
+
+## Make targets
+
+- `make test`: offline suite with the coverage gate (`COV_MIN`, default 80). No tenant, no box.
+- `make seed INSTANCE=<alias> LIVE_ENV=<envrun file> SHAREPOINT_SCRATCH_PREFIX=<prefix> SHAREPOINT_PROTECTED_PREFIXES=<prefixes>`:
+  writes `scratch/seed.json` (see setup step 7).
+- `make live INSTANCE=<alias> LIVE_ENV=<envrun file>`: runs `live.yaml` through `pyfsr.connector_live`: 33 operations,
+  their expected refusals, and the playbook branches. The tracked record is `docs/live-record.json`.
+- `make chained INSTANCE=<alias> LIVE_ENV=<envrun file>`: the three positive paths whose inputs come from earlier
+  outputs (`tools/live_chained.py`).
 
 ## Test
 
@@ -74,17 +86,18 @@ by the captured `sharingDisabled` error, not by a live link.
 6. Configure the connector: Tenant ID, Client ID, Client Secret, Default Site URL (the test site), Internal Domains
    (your own mail domains, so guest detection works; guests are also detected by `#EXT#` in the UPN), Search Region
    (`NAM` by default), and Verify SSL on. Run Health Check.
-7. Seed data. `tools/seed_sharepoint.py` creates the folder "SOC Lab Seed" with four files (a benign report, a
-   fake-PII export and a payroll draft with no link, and a malicious-document stand-in) and the folder "SOC Lab Clean"
-   with one internal file. It sets organisation and anonymous links where the tenant allows them, and invites a
-   test user to the payroll draft. Set `M365_TENANT_ID`, `M365_CLIENT_ID`, `M365_CLIENT_SECRET`,
-   `M365_SHAREPOINT_SITE_PATH` and optionally `M365_TEST_USER_UPN`. Use `--verify` to list the permissions and
-   `--clean` to remove the folders. Run it before each live branch run.
+7. Seed data. `make seed INSTANCE=<alias> LIVE_ENV=<envrun file>` writes `scratch/seed.json` (gitignored): a new
+   scratch root `SOCLive-<tag>` per run, with a folder for each branch, the attachments the upload operations need,
+   one list, one group, and two files on the scratch user's OneDrive. The envrun file holds `M365_SHAREPOINT_SITE_URL`
+   and `M365_TEST_USER_UPN` (or `M365_TEST_USERS`); the scratch user must start with the `SHAREPOINT_SCRATCH_PREFIX` you pass
+   on the make line, and any user whose name starts with a `SHAREPOINT_PROTECTED_PREFIXES` entry is refused. Both
+   are required; no user name is written in tracked files. The seed waits until the search index returns the scratch token (about 10 minutes
+   after upload in the lab). Nothing is deleted by the seed.
 8. Offline tests: `python3 -m venv .venv`, `.venv/bin/pip install -r requirements.txt pytest pydantic pyyaml`, then
    `.venv/bin/python -m pytest -q tests`. A stateful loopback Graph fake serves the requests over real HTTP.
-9. Live runs: `tools/capture_sharepoint.py` creates the lab configuration and captures the operation fixtures
-   (`capture-all`, `sanitize-check`). `tools/live_runs.py` runs every playbook branch on the box, and
-   `tools/live_sweep.py` runs the operations. Compile the playbooks with `fsrpb compile` as shown in the Test section.
+9. Live runs: `make live INSTANCE=<alias> LIVE_ENV=<envrun file>` after `make seed`. `tools/capture_sharepoint.py`
+   creates the lab configuration and captures the operation fixtures (`capture-all`, `sanitize-check`). Compile the
+   playbooks with `fsrpb compile` as shown in the Test section.
 10. Known limits. Anonymous links are refused by the tenant's sharing policy in the lab (see step 3). Drive-level
     search returned 500 for app tokens, so search goes through Microsoft Search with the configured region.
     `create_list_item` and `update_list_item` have no live proof. The "finished with error" status appears on runs
