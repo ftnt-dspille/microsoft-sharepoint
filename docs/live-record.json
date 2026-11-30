@@ -278,7 +278,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:38",
-      "id": "get_site_missing"
+      "id": "get_site_missing",
+      "error_match": "untyped"
     },
     {
       "op": "list_site_libraries",
@@ -286,7 +287,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:39",
-      "id": "list_site_libraries_missing"
+      "id": "list_site_libraries_missing",
+      "error_match": "untyped"
     },
     {
       "op": "list_drives",
@@ -294,7 +296,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:40",
-      "id": "list_drives_missing"
+      "id": "list_drives_missing",
+      "error_match": "untyped"
     },
     {
       "op": "get_drive",
@@ -302,7 +305,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:41",
-      "id": "get_drive_missing_library"
+      "id": "get_drive_missing_library",
+      "error_match": "untyped"
     },
     {
       "op": "list_folder",
@@ -310,7 +314,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:42",
-      "id": "list_folder_missing"
+      "id": "list_folder_missing",
+      "error_match": "untyped"
     },
     {
       "op": "get_file_metadata",
@@ -318,7 +323,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:43",
-      "id": "get_file_metadata_missing"
+      "id": "get_file_metadata_missing",
+      "error_match": "untyped"
     },
     {
       "op": "read_file_content",
@@ -326,7 +332,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:44",
-      "id": "read_file_content_missing"
+      "id": "read_file_content_missing",
+      "error_match": "untyped"
     },
     {
       "op": "upload_file",
@@ -334,7 +341,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:45",
-      "id": "upload_file_missing_folder"
+      "id": "upload_file_missing_folder",
+      "error_match": "untyped"
     },
     {
       "op": "delete_file",
@@ -342,7 +350,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:46",
-      "id": "delete_file_missing"
+      "id": "delete_file_missing",
+      "error_match": "untyped"
     },
     {
       "op": "list_permissions",
@@ -350,7 +359,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:47",
-      "id": "list_permissions_missing"
+      "id": "list_permissions_missing",
+      "error_match": "untyped"
     },
     {
       "op": "create_sharing_link",
@@ -358,7 +368,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:48",
-      "id": "create_sharing_link_missing"
+      "id": "create_sharing_link_missing",
+      "error_match": "untyped"
     },
     {
       "op": "revoke_permission",
@@ -366,7 +377,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:49",
-      "id": "revoke_permission_missing"
+      "id": "revoke_permission_missing",
+      "error_match": "untyped"
     },
     {
       "op": "invite_user",
@@ -374,7 +386,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:50",
-      "id": "invite_user_missing"
+      "id": "invite_user_missing",
+      "error_match": "untyped"
     },
     {
       "op": "sharing_snapshot",
@@ -382,7 +395,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:51",
-      "id": "sharing_snapshot_missing_folder"
+      "id": "sharing_snapshot_missing_folder",
+      "error_match": "untyped"
     },
     {
       "op": "audit_sharing",
@@ -390,7 +404,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:52",
-      "id": "audit_sharing_missing_folder"
+      "id": "audit_sharing_missing_folder",
+      "error_match": "untyped"
     },
     {
       "op": "create_folder",
@@ -398,7 +413,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:53",
-      "id": "create_folder_missing_parent"
+      "id": "create_folder_missing_parent",
+      "error_match": "untyped"
     },
     {
       "op": "move_item",
@@ -406,7 +422,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:54",
-      "id": "move_item_missing"
+      "id": "move_item_missing",
+      "error_match": "untyped"
     },
     {
       "op": "copy_item",
@@ -414,7 +431,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:55",
-      "id": "copy_item_missing"
+      "id": "copy_item_missing",
+      "error_match": "untyped"
     },
     {
       "op": "list_versions",
@@ -422,7 +440,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:56",
-      "id": "list_versions_missing"
+      "id": "list_versions_missing",
+      "error_match": "untyped"
     },
     {
       "op": "restore_version",
@@ -430,7 +449,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:57",
-      "id": "restore_version_missing"
+      "id": "restore_version_missing",
+      "error_match": "untyped"
     },
     {
       "op": "upload_file_large",
@@ -438,7 +458,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:58",
-      "id": "upload_file_large_missing_folder"
+      "id": "upload_file_large_missing_folder",
+      "error_match": "untyped"
     },
     {
       "op": "search_files",
@@ -446,7 +467,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:59",
-      "id": "search_files_missing_drive"
+      "id": "search_files_missing_drive",
+      "error_match": "untyped"
     },
     {
       "op": "get_lists",
@@ -454,7 +476,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:60",
-      "id": "get_lists_missing_site"
+      "id": "get_lists_missing_site",
+      "error_match": "untyped"
     },
     {
       "op": "get_list_item",
@@ -462,7 +485,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:61",
-      "id": "get_list_item_missing"
+      "id": "get_list_item_missing",
+      "error_match": "untyped"
     },
     {
       "op": "update_list_item",
@@ -470,7 +494,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:62",
-      "id": "update_list_item_missing"
+      "id": "update_list_item_missing",
+      "error_match": "untyped"
     },
     {
       "op": "create_list_item",
@@ -478,7 +503,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:63",
-      "id": "create_list_item_missing_list"
+      "id": "create_list_item_missing_list",
+      "error_match": "untyped"
     },
     {
       "op": "get_site_governance",
@@ -486,7 +512,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:64",
-      "id": "get_site_governance_missing_group"
+      "id": "get_site_governance_missing_group",
+      "error_match": "untyped"
     },
     {
       "op": "add_group_owner",
@@ -494,7 +521,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:65",
-      "id": "add_group_owner_missing_group"
+      "id": "add_group_owner_missing_group",
+      "error_match": "untyped"
     },
     {
       "op": "set_group_visibility",
@@ -502,7 +530,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:66",
-      "id": "set_group_visibility_missing_group"
+      "id": "set_group_visibility_missing_group",
+      "error_match": "untyped"
     },
     {
       "op": "list_recent_sites",
@@ -510,7 +539,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:67",
-      "id": "list_recent_sites_bad_date"
+      "id": "list_recent_sites_bad_date",
+      "error_match": "untyped"
     },
     {
       "op": "diff_sharing_snapshot",
@@ -518,7 +548,8 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:68",
-      "id": "diff_sharing_snapshot_bad_input"
+      "id": "diff_sharing_snapshot_bad_input",
+      "error_match": "untyped"
     },
     {
       "op": "execute_api_request",

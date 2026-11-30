@@ -10,7 +10,7 @@
     {
       "@type": "WorkflowCollection",
       "name": "SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)",
-      "description": "Use-case playbooks for the Microsoft SharePoint and OneDrive connector (4.0.3, Microsoft Graph): an oversharing review that revokes anonymous and organisation-wide links, a malicious-document response that preserves evidence, revokes links and quarantines the file (to the recycle bin, restorable), and the four OneDrive use cases (departing user handoff, sharing exposure response, version rollback, search and archive).",
+      "description": "Use-case playbooks for the Microsoft SharePoint and OneDrive connector (5.0.0, Microsoft Graph): an oversharing review that revokes anonymous and organisation-wide links, a malicious-document response that preserves evidence, revokes links and quarantines the file (to the recycle bin, restorable), and the four OneDrive use cases (departing user handoff, sharing exposure response, version rollback, search and archive).",
       "visible": true,
       "image": null,
       "uuid": "a7d37275-ea14-536e-92e7-16635031e597",
@@ -37,7 +37,7 @@
             "notify_to"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795904038,
+          "lastModifyDate": 1796044383,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/7db38637-657c-546d-b01e-16b4ad1c43f9",
@@ -106,7 +106,7 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "audit_sharing",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "folder_path": "{{ vars.input.params.folder_path }}",
@@ -114,7 +114,7 @@
                   "max_items": 200
                 },
                 "mock_result": "{\n  \"data\": {\n    \"folder_path\": \"SOC Lab Seed\",\n    \"drive_id\": \"b!driveFAKE\",\n    \"audited_count\": 2,\n    \"findings_count\": 1,\n    \"truncated\": false,\n    \"folders_pending\": 0,\n    \"items\": [\n      {\n        \"id\": \"01FAKE000001\",\n        \"name\": \"quarterly-report.txt\",\n        \"path\": \"SOC Lab Seed/quarterly-report.txt\",\n        \"webUrl\": \"https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/quarterly-report.txt\",\n        \"size\": 9,\n        \"isFolder\": false,\n        \"mimeType\": \"text/plain\",\n        \"permissions\": [\n          {\n            \"id\": \"perm-link-1\",\n            \"roles\": [\n              \"read\"\n            ],\n            \"linkType\": \"view\",\n            \"linkScope\": \"organization\",\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"organization_link\",\n            \"externalGrantee\": false\n          }\n        ]\n      },\n      {\n        \"id\": \"01FAKE000002\",\n        \"name\": \"internal-note.txt\",\n        \"path\": \"SOC Lab Seed/internal-note.txt\",\n        \"isFolder\": false,\n        \"permissions\": [\n          {\n            \"id\": \"perm-owner-1\",\n            \"roles\": [\n              \"owner\"\n            ],\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"direct_grant\",\n            \"externalGrantee\": false\n          }\n        ]\n      }\n    ],\n    \"findings\": [\n      {\n        \"id\": \"01FAKE000001\",\n        \"name\": \"quarterly-report.txt\",\n        \"path\": \"SOC Lab Seed/quarterly-report.txt\",\n        \"isFolder\": false,\n        \"permissions\": [\n          {\n            \"id\": \"perm-link-1\",\n            \"roles\": [\n              \"read\"\n            ],\n            \"linkType\": \"view\",\n            \"linkScope\": \"organization\",\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"organization_link\",\n            \"externalGrantee\": false\n          }\n        ],\n        \"exposures\": [\n          {\n            \"id\": \"perm-link-1\",\n            \"roles\": [\n              \"read\"\n            ],\n            \"linkType\": \"view\",\n            \"linkScope\": \"organization\",\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"organization_link\",\n            \"externalGrantee\": false\n          }\n        ]\n      }\n    ]\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Audit Sharing",
                 "step_variables": [],
@@ -161,14 +161,14 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "revoke_permission",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "file_path": "{{ vars.item.path }}",
                   "permission_id": "{{ (vars.item.exposures | selectattr('exposure', 'in', ['anonymous_link', 'organization_link']) | first).id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"revoked\": true,\n    \"file_path\": \"SOC Lab Seed/quarterly-report.txt\",\n    \"permission_id\": \"perm-link-1\"\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Revoke Permission",
                 "step_variables": [],
@@ -223,7 +223,7 @@
                 "operationTitle": "Send Email",
                 "step_variables": [],
                 "pickFromTenant": false,
-                "config": "88c3d39c-2fa9-4731-b00d-29815008f17c"
+                "config": ""
               },
               "status": null,
               "top": "770",
@@ -380,7 +380,7 @@
             "notify_to"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795904038,
+          "lastModifyDate": 1796044383,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/fe6a4a7f-395a-51a0-94fd-1e978d29285f",
@@ -449,7 +449,7 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "audit_sharing",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "folder_path": "{{ vars.input.params.folder_path }}",
@@ -457,7 +457,7 @@
                   "max_items": 200
                 },
                 "mock_result": "{\n  \"data\": {\n    \"folder_path\": \"SOC Lab Seed\",\n    \"drive_id\": \"b!driveFAKE\",\n    \"audited_count\": 2,\n    \"findings_count\": 1,\n    \"truncated\": false,\n    \"folders_pending\": 0,\n    \"items\": [\n      {\n        \"id\": \"01FAKE000001\",\n        \"name\": \"quarterly-report.txt\",\n        \"path\": \"SOC Lab Seed/quarterly-report.txt\",\n        \"webUrl\": \"https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/quarterly-report.txt\",\n        \"size\": 9,\n        \"isFolder\": false,\n        \"mimeType\": \"text/plain\",\n        \"permissions\": [\n          {\n            \"id\": \"perm-link-1\",\n            \"roles\": [\n              \"read\"\n            ],\n            \"linkType\": \"view\",\n            \"linkScope\": \"organization\",\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"organization_link\",\n            \"externalGrantee\": false\n          }\n        ]\n      },\n      {\n        \"id\": \"01FAKE000002\",\n        \"name\": \"internal-note.txt\",\n        \"path\": \"SOC Lab Seed/internal-note.txt\",\n        \"isFolder\": false,\n        \"permissions\": [\n          {\n            \"id\": \"perm-owner-1\",\n            \"roles\": [\n              \"owner\"\n            ],\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"direct_grant\",\n            \"externalGrantee\": false\n          }\n        ]\n      }\n    ],\n    \"findings\": [\n      {\n        \"id\": \"01FAKE000001\",\n        \"name\": \"quarterly-report.txt\",\n        \"path\": \"SOC Lab Seed/quarterly-report.txt\",\n        \"isFolder\": false,\n        \"permissions\": [\n          {\n            \"id\": \"perm-link-1\",\n            \"roles\": [\n              \"read\"\n            ],\n            \"linkType\": \"view\",\n            \"linkScope\": \"organization\",\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"organization_link\",\n            \"externalGrantee\": false\n          }\n        ],\n        \"exposures\": [\n          {\n            \"id\": \"perm-link-1\",\n            \"roles\": [\n              \"read\"\n            ],\n            \"linkType\": \"view\",\n            \"linkScope\": \"organization\",\n            \"inherited\": false,\n            \"grantees\": [],\n            \"exposure\": \"organization_link\",\n            \"externalGrantee\": false\n          }\n        ]\n      }\n    ]\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Audit Sharing",
                 "step_variables": [],
@@ -504,14 +504,14 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "revoke_permission",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "file_path": "{{ vars.item.path }}",
                   "permission_id": "{{ (vars.item.exposures | selectattr('exposure', 'in', ['anonymous_link']) | first).id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"revoked\": true,\n    \"file_path\": \"SOC Lab Seed/quarterly-report.txt\",\n    \"permission_id\": \"perm-link-1\"\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Revoke Permission",
                 "step_variables": [],
@@ -566,7 +566,7 @@
                 "operationTitle": "Send Email",
                 "step_variables": [],
                 "pickFromTenant": false,
-                "config": "88c3d39c-2fa9-4731-b00d-29815008f17c"
+                "config": ""
               },
               "status": null,
               "top": "770",
@@ -722,7 +722,7 @@
             "file_path"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795904038,
+          "lastModifyDate": 1796044383,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/7b98fd94-4a6a-5965-afc3-b81f209925f7",
@@ -787,14 +787,14 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "get_file_metadata",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "file_path": "{{ vars.input.params.file_path }}"
                 },
                 "ignore_errors": true,
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"01FAKE000003\",\n    \"name\": \"macro-invoice-TEST.txt\",\n    \"path\": \"SOC Lab Seed/macro-invoice-TEST.txt\",\n    \"webUrl\": \"https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/macro-invoice-TEST.txt\",\n    \"size\": 33,\n    \"isFolder\": false,\n    \"mimeType\": \"text/plain\",\n    \"driveId\": \"b!driveFAKE\"\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Get File Metadata",
                 "step_variables": [],
@@ -855,13 +855,13 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "read_file_content",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "file_path": "{{ vars.input.params.file_path }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"file_path\": \"SOC Lab Seed/macro-invoice-TEST.txt\",\n    \"name\": \"macro-invoice-TEST.txt\",\n    \"size\": 33,\n    \"sha256\": \"2f3a9c0e7b1d4a6e8f5c2b9d7e1a4c6f8b3d5e7a9c1f2b4d6e8a0c3f5b7d9e1a\",\n    \"attachment\": {\n      \"@id\": \"/api/3/attachments/evidence-1\",\n      \"id\": \"evidence-1\",\n      \"name\": \"macro-invoice-TEST.txt\"\n    }\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Download File",
                 "step_variables": [],
@@ -881,13 +881,13 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "list_permissions",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "file_path": "{{ vars.input.params.file_path }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"file_path\": \"SOC Lab Seed/macro-invoice-TEST.txt\",\n    \"count\": 2,\n    \"exposed\": true,\n    \"items\": [\n      {\n        \"id\": \"perm-link-2\",\n        \"roles\": [\n          \"read\"\n        ],\n        \"linkType\": \"view\",\n        \"linkScope\": \"organization\",\n        \"inherited\": false,\n        \"grantees\": [],\n        \"exposure\": \"organization_link\",\n        \"externalGrantee\": false\n      },\n      {\n        \"id\": \"perm-inv-7\",\n        \"roles\": [\n          \"read\"\n        ],\n        \"inherited\": false,\n        \"grantees\": [\n          {\n            \"kind\": \"grantedToIdentitiesV2\",\n            \"displayName\": \"Outside Partner\",\n            \"email\": \"partner@example.test\",\n            \"id\": \"x\"\n          }\n        ],\n        \"exposure\": \"direct_grant\",\n        \"externalGrantee\": true\n      }\n    ]\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "List Permissions",
                 "step_variables": [],
@@ -907,14 +907,14 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "revoke_permission",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "file_path": "{{ vars.input.params.file_path }}",
                   "permission_id": "{{ vars.item.id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"revoked\": true,\n    \"file_path\": \"SOC Lab Seed/macro-invoice-TEST.txt\",\n    \"permission_id\": \"perm-link-2\"\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Revoke Permission",
                 "step_variables": [],
@@ -939,13 +939,13 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "delete_file",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "file_path": "{{ vars.input.params.file_path }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"deleted\": true,\n    \"file_path\": \"SOC Lab Seed/macro-invoice-TEST.txt\",\n    \"driveId\": \"b!driveFAKE\",\n    \"note\": \"Moved to the site recycle bin; restorable by a site owner.\"\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Delete File",
                 "step_variables": [],
@@ -1125,7 +1125,7 @@
             "folder_path"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795904038,
+          "lastModifyDate": 1796044383,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/85de6bf2-35a2-51c8-afa5-947eaaa4d35c",
@@ -1190,7 +1190,7 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "sharing_snapshot",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "folder_path": "{{ vars.input.params.folder_path }}",
@@ -1198,7 +1198,7 @@
                   "max_items": 200
                 },
                 "mock_result": "{\n  \"data\": {\n    \"folder_path\": \"SOC Lab Seed\",\n    \"drive_id\": \"b!driveFAKE\",\n    \"file_count\": 2,\n    \"exposed_count\": 1,\n    \"truncated\": false,\n    \"snapshot\": \"{\\\"SOC Lab Seed/quarterly-report.txt\\\":[\\\"organization_link|perm-link-1|0\\\",\\\"direct_grant|perm-owner-1|0\\\"],\\\"SOC Lab Seed/internal-note.txt\\\":[\\\"direct_grant|perm-owner-2|0\\\"]}\",\n    \"snapshot_b64\": \"eyJTT0MgTGFiIFNlZWQvcXVhcnRlcmx5LXJlcG9ydC50eHQiOlsib3JnYW5pemF0aW9uX2xpbmt8cGVybS1saW5rLTF8MCIsImRpcmVjdF9ncmFudHxwZXJtLW93bmVyLTF8MCJdLCJTT0MgTGFiIFNlZWQvaW50ZXJuYWwtbm90ZS50eHQiOlsiZGlyZWN0X2dyYW50fHBlcm0tb3duZXItMnwwIl19\"\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Sharing Snapshot",
                 "step_variables": [],
@@ -1292,13 +1292,13 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "diff_sharing_snapshot",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "previous": "{{ vars.steps.Find_Baseline[0].description }}",
                   "current": "{{ vars.steps.Take_Snapshot.data.snapshot_b64 }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"drift_count\": 1,\n    \"added\": [\n      {\n        \"path\": \"SOC Lab Seed/internal-note.txt\",\n        \"exposure\": \"organization_link\",\n        \"permission_id\": \"perm-link-9\",\n        \"guest\": false\n      }\n    ],\n    \"removed\": [],\n    \"new_files\": [],\n    \"removed_files\": [],\n    \"remediable\": [\n      {\n        \"path\": \"SOC Lab Seed/internal-note.txt\",\n        \"permission_id\": \"perm-link-9\",\n        \"exposure\": \"organization_link\"\n      }\n    ],\n    \"guest_added\": [],\n    \"remediable_count\": 1\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Diff Sharing Snapshot",
                 "step_variables": [],
@@ -1434,14 +1434,14 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "revoke_permission",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "file_path": "{{ vars.item.path }}",
                   "permission_id": "{{ vars.item.permission_id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"revoked\": true,\n    \"file_path\": \"SOC Lab Seed/internal-note.txt\",\n    \"permission_id\": \"perm-link-9\"\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Revoke Permission",
                 "step_variables": [],
@@ -1466,7 +1466,7 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "sharing_snapshot",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "folder_path": "{{ vars.input.params.folder_path }}",
@@ -1474,7 +1474,7 @@
                   "max_items": 200
                 },
                 "mock_result": "{\n  \"data\": {\n    \"folder_path\": \"SOC Lab Seed\",\n    \"drive_id\": \"b!driveFAKE\",\n    \"file_count\": 2,\n    \"exposed_count\": 1,\n    \"truncated\": false,\n    \"snapshot\": \"{\\\"SOC Lab Seed/quarterly-report.txt\\\":[\\\"organization_link|perm-link-1|0\\\",\\\"direct_grant|perm-owner-1|0\\\"],\\\"SOC Lab Seed/internal-note.txt\\\":[\\\"direct_grant|perm-owner-2|0\\\"]}\",\n    \"snapshot_b64\": \"eyJTT0MgTGFiIFNlZWQvcXVhcnRlcmx5LXJlcG9ydC50eHQiOlsib3JnYW5pemF0aW9uX2xpbmt8cGVybS1saW5rLTF8MCIsImRpcmVjdF9ncmFudHxwZXJtLW93bmVyLTF8MCJdLCJTT0MgTGFiIFNlZWQvaW50ZXJuYWwtbm90ZS50eHQiOlsiZGlyZWN0X2dyYW50fHBlcm0tb3duZXItMnwwIl19\"\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Sharing Snapshot",
                 "step_variables": [],
@@ -1734,7 +1734,7 @@
             "notify_to"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795904038,
+          "lastModifyDate": 1796044383,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/9e9a7da5-58ac-5335-920b-a29eb7ef98ae",
@@ -1807,13 +1807,13 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "get_site_governance",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "group_id": "{{ vars.input.params.group_id }}",
                   "naming_prefix": "{{ vars.input.params.naming_prefix }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"group_id\": \"11111111-aaaa-4bbb-8ccc-000000000002\",\n    \"display_name\": \"Public Marketing TEST\",\n    \"created\": \"2026-11-27T03:00:00Z\",\n    \"visibility\": \"Public\",\n    \"owner_count\": 0,\n    \"owners\": [],\n    \"guest_count\": 0,\n    \"sensitivity_label\": null,\n    \"site_url\": null,\n    \"name_ok\": false,\n    \"findings\": [\n      \"owner_missing\",\n      \"visibility_public\",\n      \"naming_bad\"\n    ],\n    \"verdict\": \"needs_review\"\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Get Site Governance",
                 "step_variables": [],
@@ -1860,14 +1860,14 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "add_group_owner",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "group_id": "{{ vars.input.params.group_id }}",
                   "owner_upn": "{{ vars.input.params.owner_upn }}",
                   "attempts": 6
                 },
                 "mock_result": "{\n  \"data\": {\n    \"group_id\": \"11111111-aaaa-4bbb-8ccc-000000000002\",\n    \"owner_upn\": \"owner@example.test\",\n    \"added\": true,\n    \"attempts\": 1\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Add Group Owner",
                 "step_variables": [],
@@ -1985,13 +1985,13 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "set_group_visibility",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "group_id": "{{ vars.input.params.group_id }}",
                   "visibility": "Private"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"group_id\": \"11111111-aaaa-4bbb-8ccc-000000000002\",\n    \"visibility\": \"Private\"\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Set Group Visibility",
                 "step_variables": [],
@@ -2038,7 +2038,7 @@
               "arguments": {
                 "connector": "microsoft-graph-mail-v2",
                 "operation": "send_email",
-                "config": "eae04864-5a46-4059-aeee-08baedb28fbd",
+                "config": "",
                 "params": {
                   "from": "{{ vars.input.params.owner_upn }}",
                   "body_type": "Rich Text",
@@ -2047,7 +2047,7 @@
                   "body": "The group {{ vars.steps.Get_Governance.data.display_name }} does not start with {{ vars.input.params.naming_prefix }}. Rename it so the site follows the naming standard."
                 },
                 "mock_result": "{\n  \"data\": {\n    \"status\": \"success\",\n    \"message\": \"Email successfully sent\"\n  }\n}",
-                "version": "3.0.1",
+                "version": "3.0.2",
                 "name": "Microsoft Graph Mail v2",
                 "operationTitle": "Send Email",
                 "step_variables": [],
@@ -2294,7 +2294,7 @@
             "notify_to"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795904038,
+          "lastModifyDate": 1796044383,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/5b39f04f-1987-5eb6-a799-b2aab99ef57d",
@@ -2367,13 +2367,13 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "list_recent_sites",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "created_after": "{{ vars.input.params.created_after }}",
                   "limit": 100
                 },
                 "mock_result": "{\n  \"data\": {\n    \"sites\": [\n      {\n        \"group_id\": \"11111111-aaaa-4bbb-8ccc-000000000002\",\n        \"display_name\": \"Public Marketing TEST\",\n        \"created\": \"2026-11-27T03:00:00Z\",\n        \"visibility\": \"Public\"\n      }\n    ],\n    \"count\": 1,\n    \"created_after\": \"2026-11-01T00:00:00Z\",\n    \"truncated\": false\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "List Recent Sites",
                 "step_variables": [],
@@ -2599,7 +2599,7 @@
             "expected_sha256"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795904038,
+          "lastModifyDate": 1796044383,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/de6a23b4-0b95-541d-a707-0045e22bb57b",
@@ -2676,7 +2676,7 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "upload_file",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "folder_path": "{{ vars.input.params.folder_path }}",
@@ -2685,7 +2685,7 @@
                 },
                 "ignore_errors": true,
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"01UNKQDSDVN2YR4JMWYZA2BN2G37W5XYV7\",\n    \"name\": \"suspect-attachment.csv\",\n    \"path\": \"SOC Lab Seed/Quarantine/suspect-attachment.csv\",\n    \"webUrl\": \"https://contoso.sharepoint.com/sites/lab-site/Shared%20Documents/SOC%20Lab%20Seed/Quarantine/suspect-attachment.csv\",\n    \"size\": 76,\n    \"isFolder\": false,\n    \"mimeType\": \"text/csv\",\n    \"bytes\": 76,\n    \"sha256\": \"f6e23a31fe4591297cd06e08304215f37ccb1af789c4bc1f8ccd882ceb21564a\"\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Upload File",
                 "step_variables": [],
@@ -2732,13 +2732,13 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "read_file_content",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "file_path": "{{ vars.input.params.folder_path }}/{{ vars.input.params.file_name }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"file_path\": \"SOC Lab Seed/Quarantine/suspect-attachment.csv\",\n    \"name\": \"suspect-attachment.csv\",\n    \"size\": 76,\n    \"sha256\": \"f6e23a31fe4591297cd06e08304215f37ccb1af789c4bc1f8ccd882ceb21564a\",\n    \"attachment\": {\n      \"@id\": \"/api/3/attachments/readback-1\",\n      \"id\": \"readback-1\",\n      \"name\": \"suspect-attachment.csv\"\n    }\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Download File",
                 "step_variables": [],
@@ -2785,7 +2785,7 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "create_sharing_link",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "file_path": "{{ vars.input.params.folder_path }}/{{ vars.input.params.file_name }}",
@@ -2793,7 +2793,7 @@
                   "scope": "organization"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"b50d630d-f5c7-5417-a0a7-ad63f0516c51\",\n    \"roles\": [\n      \"read\"\n    ],\n    \"linkType\": \"view\",\n    \"linkScope\": \"organization\",\n    \"webUrl\": \"https://contoso.sharepoint.com/:x:/s/Lab%20Site/IQCfD1otecPyQbwKG7gWiLYZAQGPLn6TVkJOs26Nm5pgAK4\",\n    \"inherited\": false,\n    \"grantees\": [],\n    \"exposure\": \"organization_link\",\n    \"externalGrantee\": false,\n    \"expirationDateTime\": null,\n    \"file_path\": \"SOC Lab Seed/Quarantine/suspect-attachment.csv\"\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Create Sharing Link",
                 "step_variables": [],
@@ -2813,14 +2813,14 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "revoke_permission",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "file_path": "{{ vars.input.params.folder_path }}/{{ vars.input.params.file_name }}",
                   "permission_id": "{{ vars.steps.Create_Link.data.id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"revoked\": true,\n    \"file_path\": \"SOC Lab Seed/Quarantine/suspect-attachment.csv\",\n    \"permission_id\": \"b50d630d-f5c7-5417-a0a7-ad63f0516c51\"\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Revoke Permission",
                 "step_variables": [],
@@ -2840,13 +2840,13 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "delete_file",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "file_path": "{{ vars.input.params.folder_path }}/{{ vars.input.params.file_name }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"deleted\": true,\n    \"file_path\": \"SOC Lab Seed/Quarantine/suspect-attachment.csv\",\n    \"driveId\": \"b!driveFAKE\",\n    \"note\": \"Moved to the site recycle bin; restorable by a site owner.\"\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Delete File",
                 "step_variables": [],
@@ -3095,7 +3095,7 @@
             "dst_folder"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795904038,
+          "lastModifyDate": 1796044383,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/71506bb2-b5e5-5fa5-8c47-990d05b2b23a",
@@ -3172,7 +3172,7 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "list_folder",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "user_id": "{{ vars.input.params.src_user_id }}",
                   "site_url": "{{ vars.input.params.src_site_url }}",
@@ -3180,7 +3180,7 @@
                   "limit": 500
                 },
                 "mock_result": "{\n  \"data\": {\n    \"drive_id\": \"b!driveFAKE\",\n    \"folder_path\": \"SOC Lab Seed\",\n    \"count\": 2,\n    \"items\": [\n      {\n        \"id\": \"01FAKE000001\",\n        \"name\": \"quarterly-report.txt\",\n        \"path\": \"SOC Lab Seed/quarterly-report.txt\",\n        \"isFolder\": false,\n        \"size\": 9,\n        \"mimeType\": \"text/plain\"\n      },\n      {\n        \"id\": \"01FAKE000002\",\n        \"name\": \"Archive\",\n        \"path\": \"SOC Lab Seed/Archive\",\n        \"isFolder\": true,\n        \"childCount\": 0\n      }\n    ]\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "List Folder",
                 "step_variables": [],
@@ -3227,7 +3227,7 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "copy_item",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "user_id": "{{ vars.input.params.src_user_id }}",
                   "site_url": "{{ vars.input.params.src_site_url }}",
@@ -3237,7 +3237,7 @@
                   "wait": true
                 },
                 "mock_result": "{\n  \"data\": {\n    \"file_path\": \"SOC Lab Seed/quarterly-report.txt\",\n    \"destination_path\": \"SOC Lab Handoff\",\n    \"status\": \"completed\",\n    \"driveId\": \"b!driveFAKE\",\n    \"destination_drive_id\": \"b!otherlibFAKE\",\n    \"new_item\": {\n      \"id\": \"01FAKE000009\",\n      \"name\": \"quarterly-report.txt\",\n      \"path\": \"SOC Lab Handoff/quarterly-report.txt\",\n      \"isFolder\": false,\n      \"size\": 9\n    }\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Copy File",
                 "step_variables": [],
@@ -3411,7 +3411,7 @@
             "file_path"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795904038,
+          "lastModifyDate": 1796044383,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/2ff95a90-e322-5a85-a6f9-ec143f15b2ee",
@@ -3480,14 +3480,14 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "list_permissions",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "library": "{{ vars.input.params.library }}",
                   "file_path": "{{ vars.input.params.file_path }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"file_path\": \"ODV-Lab/exposed.txt\",\n    \"count\": 2,\n    \"exposed\": true,\n    \"items\": [\n      {\n        \"id\": \"perm-001\",\n        \"roles\": [\n          \"read\"\n        ],\n        \"linkType\": \"view\",\n        \"linkScope\": \"organization\",\n        \"webUrl\": \"https://contoso.sharepoint.com/:b:/s/lab-site/link-001\",\n        \"inherited\": false,\n        \"grantees\": [],\n        \"exposure\": \"organization_link\",\n        \"externalGrantee\": false\n      },\n      {\n        \"id\": \"perm-002\",\n        \"roles\": [\n          \"write\"\n        ],\n        \"linkScope\": null,\n        \"inherited\": false,\n        \"grantees\": [\n          {\n            \"kind\": \"grantedToV2\",\n            \"displayName\": \"Lab User\",\n            \"email\": \"user@example.test\",\n            \"id\": \"user-001\"\n          }\n        ],\n        \"exposure\": \"direct_grant\",\n        \"externalGrantee\": false\n      }\n    ]\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "List Permissions",
                 "step_variables": [],
@@ -3534,7 +3534,7 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "revoke_permission",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "library": "{{ vars.input.params.library }}",
@@ -3542,7 +3542,7 @@
                   "permission_id": "{{ vars.item.id }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"revoked\": true,\n    \"file_path\": \"ODV-Lab/exposed.txt\",\n    \"permission_id\": \"perm-001\"\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Revoke Permission",
                 "step_variables": [],
@@ -3716,7 +3716,7 @@
             "file_path"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795904038,
+          "lastModifyDate": 1796044383,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/e1e7d627-4ecb-55bb-b0af-5285e23b4cdd",
@@ -3785,14 +3785,14 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "list_versions",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "library": "{{ vars.input.params.library }}",
                   "file_path": "{{ vars.input.params.file_path }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"file_path\": \"ODV-Lab/versioned.txt\",\n    \"driveId\": \"driveId-001\",\n    \"count\": 3,\n    \"items\": [\n      {\n        \"id\": \"3.0\",\n        \"lastModifiedDateTime\": \"2026-01-01T00:00:00Z\",\n        \"size\": 14,\n        \"lastModifiedBy\": \"Lab Admin\"\n      },\n      {\n        \"id\": \"2.0\",\n        \"lastModifiedDateTime\": \"2026-01-01T00:00:00Z\",\n        \"size\": 12,\n        \"lastModifiedBy\": \"Lab Admin\"\n      },\n      {\n        \"id\": \"1.0\",\n        \"lastModifiedDateTime\": \"2026-01-01T00:00:00Z\",\n        \"size\": 12,\n        \"lastModifiedBy\": \"Lab Admin\"\n      }\n    ]\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "List File Versions",
                 "step_variables": [],
@@ -3839,7 +3839,7 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "restore_version",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "library": "{{ vars.input.params.library }}",
@@ -3847,7 +3847,7 @@
                   "version_id": "{{ vars.steps.List_Versions.data['items'][1]['id'] }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"restored\": true,\n    \"file_path\": \"ODV-Lab/versioned.txt\",\n    \"version_id\": \"2.0\",\n    \"driveId\": \"driveId-001\"\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Restore File Version",
                 "step_variables": [],
@@ -4017,7 +4017,7 @@
             "archive_folder"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795904038,
+          "lastModifyDate": 1796044383,
           "collection": "/api/3/workflow_collections/a7d37275-ea14-536e-92e7-16635031e597",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/eddf3e39-4e32-5233-b0fb-af442947024c",
@@ -4090,7 +4090,7 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "search_files",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "library": "{{ vars.input.params.library }}",
@@ -4098,7 +4098,7 @@
                   "limit": 50
                 },
                 "mock_result": "{\n  \"data\": {\n    \"drive_id\": \"driveId-001\",\n    \"query\": \"archive-me\",\n    \"count\": 1,\n    \"items\": [\n      {\n        \"id\": \"01FAKE000010\",\n        \"name\": \"archive-me.txt\",\n        \"path\": \"ODV-Lab/archive-me.txt\",\n        \"isFolder\": false,\n        \"size\": 21,\n        \"mimeType\": \"text/plain\"\n      }\n    ]\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Search Files",
                 "step_variables": [],
@@ -4145,7 +4145,7 @@
               "arguments": {
                 "connector": "microsoft-sharepoint-v2",
                 "operation": "move_item",
-                "config": "12d07ecf-99c6-4b69-8af1-6febb03bb727",
+                "config": "",
                 "params": {
                   "site_url": "{{ vars.input.params.site_url }}",
                   "library": "{{ vars.input.params.library }}",
@@ -4153,7 +4153,7 @@
                   "destination_folder_path": "{{ vars.input.params.archive_folder }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"driveId\": \"driveId-001\",\n    \"id\": \"01FAKE000010\",\n    \"name\": \"archive-me.txt\",\n    \"previous_path\": \"ODV-Lab/archive-me.txt\",\n    \"path\": \"ODV-Archive/archive-me.txt\",\n    \"isFolder\": false\n  }\n}",
-                "version": "4.0.3",
+                "version": "5.0.0",
                 "name": "Microsoft SharePoint and OneDrive v2",
                 "operationTitle": "Move Item",
                 "step_variables": [],
