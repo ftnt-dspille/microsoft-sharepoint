@@ -116,126 +116,157 @@ ops:
     id: get_site_missing
     params: {site_url: "${seed:site_url}-no-such-site-0"}
     expect: error
+    expect_error: {status: 400, contains: "Requested site could not be found"}
   - op: list_site_libraries
     id: list_site_libraries_missing
     params: {site_url: "${seed:site_url}-no-such-site-0"}
     expect: error
+    expect_error: {status: 400, contains: "Requested site could not be found"}
   - op: list_drives
     id: list_drives_missing
     params: {site_url: "${seed:site_url}-no-such-site-0"}
     expect: error
+    expect_error: {status: 400, contains: "Requested site could not be found"}
   - op: get_drive
     id: get_drive_missing_library
     params: {site_url: "${seed:site_url}", library: no-such-library-0}
     expect: error
+    expect_error: {status: 400, contains: "No document library named"}
   - op: list_folder
     id: list_folder_missing
     params: {site_url: "${seed:site_url}", folder_path: no-such-folder-0}
     expect: error
+    expect_error: {status: 400, contains: "The resource could not be found"}
   - op: get_file_metadata
     id: get_file_metadata_missing
     params: {site_url: "${seed:site_url}", file_path: "${seed:root}/no-such-file-0.txt"}
     expect: error
+    expect_error: {status: 400, contains: "The resource could not be found"}
   - op: read_file_content
     id: read_file_content_missing
     params: {site_url: "${seed:site_url}", file_path: "${seed:root}/no-such-file-0.txt"}
     expect: error
+    expect_error: {status: 400, contains: "The resource could not be found"}
   - op: upload_file
     id: upload_file_missing_folder
     params: {site_url: "${seed:site_url}", folder_path: no-such-folder-0, file_name: x.txt, attachment_id: "${seed:att_c}"}
     expect: error
+    expect_error: {status: 400, contains: "The resource could not be found"}
   - op: delete_file
     id: delete_file_missing
     params: {site_url: "${seed:site_url}", file_path: "${seed:root}/no-such-file-0.txt"}
     expect: error
+    expect_error: {status: 400, contains: "The resource could not be found"}
   - op: list_permissions
     id: list_permissions_missing
     params: {site_url: "${seed:site_url}", file_path: "${seed:root}/no-such-file-0.txt"}
     expect: error
+    expect_error: {status: 400, contains: "Item not found"}
   - op: create_sharing_link
     id: create_sharing_link_missing
     params: {site_url: "${seed:site_url}", file_path: "${seed:root}/no-such-file-0.txt", link_type: view, scope: organization}
     expect: error
+    expect_error: {status: 400, contains: "The resource could not be found"}
   - op: revoke_permission
     id: revoke_permission_missing
     params: {site_url: "${seed:site_url}", file_path: "${seed:root}/a.txt", permission_id: no-such-permission-0}
     expect: error
+    expect_error: {status: 400, contains: "Failed to delete the permission"}
   - op: invite_user
     id: invite_user_missing
     params: {site_url: "${seed:site_url}", file_path: "${seed:root}/no-such-file-0.txt", email: "${seed:test_user_upn}", role: read, send_invitation: false}
     expect: error
+    expect_error: {status: 400, contains: "The resource could not be found"}
   - op: sharing_snapshot
     id: sharing_snapshot_missing_folder
     params: {site_url: "${seed:site_url}", folder_path: no-such-folder-0, recursive: true, max_items: 10}
     expect: error
+    expect_error: {status: 400, contains: "The resource could not be found"}
   - op: audit_sharing
     id: audit_sharing_missing_folder
     params: {site_url: "${seed:site_url}", folder_path: no-such-folder-0, recursive: true, max_items: 10}
     expect: error
+    expect_error: {status: 400, contains: "The resource could not be found"}
   - op: create_folder
     id: create_folder_missing_parent
     params: {site_url: "${seed:site_url}", folder_path: no-such-folder-0, folder_name: x}
     expect: error
+    expect_error: {status: 400, contains: "The resource could not be found"}
   - op: move_item
     id: move_item_missing
     params: {site_url: "${seed:site_url}", file_path: "${seed:root}/no-such-file-0.txt", destination_folder_path: "${seed:dst_folder}", new_name: m.txt}
     expect: error
+    expect_error: {status: 400, contains: "The resource could not be found"}
   - op: copy_item
     id: copy_item_missing
     params: {site_url: "${seed:site_url}", file_path: "${seed:root}/no-such-file-0.txt", destination_folder_path: "${seed:dst_folder}", new_name: c.txt, wait: true}
     expect: error
+    expect_error: {status: 400, contains: "The resource could not be found"}
   - op: list_versions
     id: list_versions_missing
     params: {site_url: "${seed:site_url}", file_path: "${seed:root}/no-such-file-0.txt"}
     expect: error
+    expect_error: {status: 400, contains: "The resource could not be found"}
   - op: restore_version
     id: restore_version_missing
     params: {site_url: "${seed:site_url}", file_path: "${seed:root}/a.txt", version_id: no-such-version-0}
     expect: error
+    expect_error: {status: 400, contains: "Invalid request"}
   - op: upload_file_large
     id: upload_file_large_missing_folder
     params: {site_url: "${seed:site_url}", folder_path: no-such-folder-0, file_name: x.bin, attachment_id: "${seed:att_c}", chunk_size_kb: 320}
     expect: error
+    expect_error: {status: 400, contains: "The resource could not be found"}
   - op: search_files
     id: search_files_missing_drive
     params: {site_url: "${seed:site_url}", query: "${seed:search_token}", drive_id: no-such-drive-0}
     expect: error
+    expect_error: {status: 400, contains: "drive id appears to be malformed"}
   - op: get_lists
     id: get_lists_missing_site
     params: {site_url: "${seed:site_url}-no-such-site-0", limit: 5}
     expect: error
+    expect_error: {status: 400, contains: "Requested site could not be found"}
   - op: get_list_item
     id: get_list_item_missing
     params: {site_url: "${seed:site_url}", list_name: "${seed:list_name}", item_id: "999999"}
     expect: error
+    expect_error: {status: 400, contains: "No list named"}
   - op: update_list_item
     id: update_list_item_missing
     params: {site_url: "${seed:site_url}", list_name: "${seed:list_name}", item_id: "999999", fields: {Title: x}}
     expect: error
+    expect_error: {status: 400, contains: "No list named"}
   - op: create_list_item
     id: create_list_item_missing_list
     params: {site_url: "${seed:site_url}", list_name: no-such-list-0, fields: {Title: x}}
     expect: error
+    expect_error: {status: 400, contains: "No list named"}
   - op: get_site_governance
     id: get_site_governance_missing_group
     params: {group_id: "00000000-0000-0000-0000-000000000000", naming_prefix: "SOCLive-", require_label: false}
     expect: error
+    expect_error: {status: 400, contains: "Request_ResourceNotFound"}
   - op: add_group_owner
     id: add_group_owner_missing_group
     params: {group_id: "00000000-0000-0000-0000-000000000000", owner_upn: "${seed:owner_upn}", attempts: 1}
     expect: error
+    expect_error: {status: 400, contains: "Request_ResourceNotFound"}
   - op: set_group_visibility
     id: set_group_visibility_missing_group
     params: {group_id: "00000000-0000-0000-0000-000000000000", visibility: Private}
     expect: error
+    expect_error: {status: 400, contains: "Request_ResourceNotFound"}
   - op: list_recent_sites
     id: list_recent_sites_bad_date
     params: {created_after: not-a-date, limit: 5}
     expect: error
+    expect_error: {status: 400, contains: "must be an ISO 8601"}
   - op: diff_sharing_snapshot
     id: diff_sharing_snapshot_bad_input
     params: {previous: "%%%", current: "%%%"}
     expect: error
+    expect_error: {status: 400, contains: "must be a snapshot"}
   - op: execute_api_request
     id: execute_api_request_missing_path
     params: {method: GET, endpoint: /no-such-graph-path-0}

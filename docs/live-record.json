@@ -279,7 +279,8 @@
       "note": null,
       "ref": "op:38",
       "id": "get_site_missing",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 404 itemNotFound: Requested site could not be found Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "list_site_libraries",
@@ -288,7 +289,8 @@
       "note": null,
       "ref": "op:39",
       "id": "list_site_libraries_missing",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 404 itemNotFound: Requested site could not be found Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "list_drives",
@@ -297,7 +299,8 @@
       "note": null,
       "ref": "op:40",
       "id": "list_drives_missing",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 404 itemNotFound: Requested site could not be found Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "get_drive",
@@ -306,7 +309,8 @@
       "note": null,
       "ref": "op:41",
       "id": "get_drive_missing_library",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: No document library named 'no-such-library-0' on this site Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "list_folder",
@@ -315,7 +319,8 @@
       "note": null,
       "ref": "op:42",
       "id": "list_folder_missing",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 404 itemNotFound: The resource could not be found. Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "get_file_metadata",
@@ -324,7 +329,8 @@
       "note": null,
       "ref": "op:43",
       "id": "get_file_metadata_missing",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 404 itemNotFound: The resource could not be found. Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "read_file_content",
@@ -333,7 +339,8 @@
       "note": null,
       "ref": "op:44",
       "id": "read_file_content_missing",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 404 itemNotFound: The resource could not be found. Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "upload_file",
@@ -342,7 +349,8 @@
       "note": null,
       "ref": "op:45",
       "id": "upload_file_missing_folder",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 404 itemNotFound: The resource could not be found. Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "delete_file",
@@ -351,7 +359,8 @@
       "note": null,
       "ref": "op:46",
       "id": "delete_file_missing",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 404 itemNotFound: The resource could not be found. Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "list_permissions",
@@ -360,7 +369,8 @@
       "note": null,
       "ref": "op:47",
       "id": "list_permissions_missing",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 404 itemNotFound: Item not found Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "create_sharing_link",
@@ -369,7 +379,8 @@
       "note": null,
       "ref": "op:48",
       "id": "create_sharing_link_missing",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 404 itemNotFound: The resource could not be found. Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "revoke_permission",
@@ -378,7 +389,8 @@
       "note": null,
       "ref": "op:49",
       "id": "revoke_permission_missing",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 400 invalidRequest: Failed to delete the permission Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "invite_user",
@@ -387,7 +399,8 @@
       "note": null,
       "ref": "op:50",
       "id": "invite_user_missing",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 404 itemNotFound: The resource could not be found. Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "sharing_snapshot",
@@ -396,7 +409,8 @@
       "note": null,
       "ref": "op:51",
       "id": "sharing_snapshot_missing_folder",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 404 itemNotFound: The resource could not be found. Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "audit_sharing",
@@ -405,7 +419,8 @@
       "note": null,
       "ref": "op:52",
       "id": "audit_sharing_missing_folder",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 404 itemNotFound: The resource could not be found. Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "create_folder",
@@ -414,7 +429,8 @@
       "note": null,
       "ref": "op:53",
       "id": "create_folder_missing_parent",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 404 itemNotFound: The resource could not be found. Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "move_item",
@@ -423,7 +439,8 @@
       "note": null,
       "ref": "op:54",
       "id": "move_item_missing",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 404 itemNotFound: The resource could not be found. Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "copy_item",
@@ -432,7 +449,8 @@
       "note": null,
       "ref": "op:55",
       "id": "copy_item_missing",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 404 itemNotFound: The resource could not be found. Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "list_versions",
@@ -441,7 +459,8 @@
       "note": null,
       "ref": "op:56",
       "id": "list_versions_missing",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 404 itemNotFound: The resource could not be found. Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "restore_version",
@@ -450,7 +469,8 @@
       "note": null,
       "ref": "op:57",
       "id": "restore_version_missing",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 400 invalidRequest: Invalid request Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "upload_file_large",
@@ -459,7 +479,8 @@
       "note": null,
       "ref": "op:58",
       "id": "upload_file_large_missing_folder",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 404 itemNotFound: The resource could not be found. Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "search_files",
@@ -468,7 +489,8 @@
       "note": null,
       "ref": "op:59",
       "id": "search_files_missing_drive",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 400 invalidRequest: The provided drive id appears to be malformed, or does not represent a valid drive. Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "get_lists",
@@ -477,7 +499,8 @@
       "note": null,
       "ref": "op:60",
       "id": "get_lists_missing_site",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Graph 404 itemNotFound: Requested site could not be found Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "get_list_item",
@@ -486,7 +509,8 @@
       "note": null,
       "ref": "op:61",
       "id": "get_list_item_missing",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: No list named 'SOCLive-list-1201212815' on this site Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "update_list_item",
@@ -495,7 +519,8 @@
       "note": null,
       "ref": "op:62",
       "id": "update_list_item_missing",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: No list named 'SOCLive-list-1201212815' on this site Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "create_list_item",
@@ -504,7 +529,8 @@
       "note": null,
       "ref": "op:63",
       "id": "create_list_item_missing_list",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: No list named 'no-such-list-0' on this site Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "get_site_governance",
@@ -513,7 +539,8 @@
       "note": null,
       "ref": "op:64",
       "id": "get_site_governance_missing_group",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 Request_ResourceNotFound APIError: Graph 404 : Resource '<uuid>' does not exist or one of its queried reference-property objects are not present. Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "add_group_owner",
@@ -522,7 +549,8 @@
       "note": null,
       "ref": "op:65",
       "id": "add_group_owner_missing_group",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 Request_ResourceNotFound APIError: Graph 404 : Resource '<uuid>' does not exist or one of its queried reference-property objects are not present. Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "set_group_visibility",
@@ -531,7 +559,8 @@
       "note": null,
       "ref": "op:66",
       "id": "set_group_visibility_missing_group",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 Request_ResourceNotFound APIError: Graph 404 : Resource '<uuid>' does not exist or one of its queried reference-property objects are not present. Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "list_recent_sites",
@@ -540,7 +569,8 @@
       "note": null,
       "ref": "op:67",
       "id": "list_recent_sites_bad_date",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: created_after must be an ISO 8601 date or timestamp, for example 2026-11-01T00:00:00Z Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "diff_sharing_snapshot",
@@ -549,7 +579,8 @@
       "note": null,
       "ref": "op:68",
       "id": "diff_sharing_snapshot_bad_input",
-      "error_match": "untyped"
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: previous must be a snapshot (snapshot_b64 or snapshot JSON): Expecting value: line 1 column 1 (char 0) Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "execute_api_request",
