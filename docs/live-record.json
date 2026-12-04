@@ -570,7 +570,7 @@
       "ref": "op:67",
       "id": "list_recent_sites_bad_date",
       "error_match": "typed",
-      "error": "HTTP 400 APIError: created_after must be an ISO 8601 date or timestamp, for example 2026-11-01T00:00:00Z Connector :: microsoft-sharepoint-v2V5.0.0"
+      "error": "HTTP 400 APIError: created_after must be an ISO 8601 date or timestamp, for example YYYY-MM-DDTHH:MM:SSZ Connector :: microsoft-sharepoint-v2V5.0.0"
     },
     {
       "op": "diff_sharing_snapshot",
