@@ -1,0 +1,84 @@
+{
+  "name": "list_versions ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "c90f9791-d735-5576-a6e0-a92c522423a8"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_versions",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "site_url": "https://example.sharepoint.com/sites/example",
+          "internal_domains": "ID025dc1c60a0a61",
+          "verify_ssl": true,
+          "search_region": "NAM",
+          "timeout": 60,
+          "access_token": "REDACTED",
+          "expires_on": 1797614758.4161952
+        },
+        "params": {
+          "drive_id": "ID1ac648f0e72eeb",
+          "file_path": "ID58d36b43123b23/restore.txt",
+          "limit": 5
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "file_path": "ID58d36b43123b23/restore.txt",
+          "driveId": "ID1ac648f0e72eeb",
+          "items": [
+            {
+              "id": "2.0",
+              "lastModifiedDateTime": "1970-01-01T16:15:05Z",
+              "size": 25,
+              "lastModifiedBy": "SharePoint App"
+            },
+            {
+              "id": "1.0",
+              "lastModifiedDateTime": "1970-01-01T16:15:04Z",
+              "size": 26,
+              "lastModifiedBy": "SharePoint App"
+            }
+          ],
+          "count": 2
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "list_versions--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

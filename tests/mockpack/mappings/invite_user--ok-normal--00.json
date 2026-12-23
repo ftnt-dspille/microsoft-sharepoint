@@ -1,0 +1,95 @@
+{
+  "name": "invite_user ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "a215b1dc-40dc-52cf-89e4-fd3086583838"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "invite_user",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "site_url": "https://example.sharepoint.com/sites/example",
+          "internal_domains": "ID025dc1c60a0a61",
+          "verify_ssl": true,
+          "search_region": "NAM",
+          "timeout": 60,
+          "access_token": "REDACTED",
+          "expires_on": 1797614804.989656
+        },
+        "params": {
+          "drive_id": "ID1ac648f0e72eeb",
+          "file_path": "ID58d36b43123b23/share.txt",
+          "email": "user-5c23d7ce@example.com",
+          "role": "read",
+          "send_invitation": false
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "file_path": "ID58d36b43123b23/share.txt",
+          "email": "user-5c23d7ce@example.com",
+          "items": [
+            {
+              "id": "IDca93a81323a42e",
+              "roles": [
+                "read"
+              ],
+              "linkType": null,
+              "linkScope": null,
+              "webUrl": null,
+              "inherited": false,
+              "grantees": [
+                {
+                  "kind": "grantedToV2",
+                  "displayName": "person-4f5d6e0a",
+                  "email": "user-5c23d7ce@example.com",
+                  "id": "aa086e6c-38fa-5554-9b84-ad487a4deeb6"
+                }
+              ],
+              "exposure": "direct_grant",
+              "externalGrantee": false,
+              "expirationDateTime": null
+            }
+          ],
+          "count": 1
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "invite_user--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

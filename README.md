@@ -102,3 +102,5 @@ by the captured `sharingDisabled` error, not by a live link.
     search returned 500 for app tokens, so search goes through Microsoft Search with the configured region.
     `create_list_item` and `update_list_item` have no live proof. The "finished with error" status appears on runs
     where an ignored 404 step ran, because the platform flags an ignored step error at run level.
+
+The exact permission each operation needs, with the requests it makes: [docs/permissions.md](docs/permissions.md).

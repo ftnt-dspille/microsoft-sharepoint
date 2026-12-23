@@ -1,0 +1,47 @@
+{
+  "name": "get_site err-400 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/sites/example.sharepoint.com:/sites/zzz"
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "75e8e2f7-9e84-5a90-9c04-0c6b51cef80b",
+      "client-request-id": "75e8e2f7-9e84-5a90-9c04-0c6b51cef80b"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "invalidRequest",
+        "message": "Invalid hostname for this tenancy",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "75e8e2f7-9e84-5a90-9c04-0c6b51cef80b",
+          "client-request-id": "75e8e2f7-9e84-5a90-9c04-0c6b51cef80b"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_site",
+      "case": "err-400",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_site--err-400",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

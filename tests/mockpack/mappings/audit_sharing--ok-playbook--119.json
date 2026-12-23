@@ -1,0 +1,142 @@
+{
+  "name": "audit_sharing ok-playbook step 119",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/root:/SOCLive-1129191150/dst:/children"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "52b71c61-d51d-55a0-8094-e89565a7bad8",
+      "client-request-id": "52b71c61-d51d-55a0-8094-e89565a7bad8"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#Collection(driveItem)",
+      "value": [
+        {
+          "@microsoft.graph.downloadUrl": "{{pack.base_url}}/sharepoint/sites/soarlab/_layouts/15/download.aspx?UniqueId=746b109b-ede3-57d0-95be-2b45ff3d0a01&Translate=false&tempauth=v1.REDACTED-JWT&ApiVersion=2.0",
+          "@microsoft.graph.downloadUrlNoAuth": "{{pack.base_url}}/sharepoint/sites/soarlab/_layouts/15/download.aspx?UniqueId=746b109b-ede3-57d0-95be-2b45ff3d0a01&Translate=false&ApiVersion=2.0",
+          "createdBy": {
+            "user": {
+              "displayName": "person-c3d7efec"
+            }
+          },
+          "createdDateTime": "1970-01-01T19:14:37Z",
+          "eTag": "\"{746b109b-ede3-57d0-95be-2b45ff3d0a01},1\"",
+          "id": "01UNKQDSDCGMAF5VRPE5F2VRFOSACTCROB",
+          "lastModifiedBy": {
+            "user": {
+              "displayName": "person-c3d7efec"
+            }
+          },
+          "lastModifiedDateTime": "1970-01-01T19:15:35Z",
+          "name": "a-copy.txt",
+          "parentReference": {
+            "driveType": "documentLibrary",
+            "driveId": "ID1ac648f0e72eeb",
+            "id": "01UNKQDSE3Q2VRHL6SVBG2V4MJ4PPAV4TJ",
+            "name": "dst",
+            "path": "/drives/ID1ac648f0e72eeb/root:/SOCLive-1129191150/dst",
+            "siteId": "758dea61-534b-5df2-a6d3-9df5bc2970f8"
+          },
+          "webUrl": "{{pack.base_url}}/sharepoint/sites/soarlab/Shared%20Documents/SOCLive-1129191150/dst/a-copy.txt",
+          "cTag": "\"c:{746b109b-ede3-57d0-95be-2b45ff3d0a01},2\"",
+          "file": {
+            "fileExtension": ".txt",
+            "hashes": {
+              "quickXorHash": "YWADHNAQBhDYQQYKCQAAAAAAAAA="
+            },
+            "mimeType": "text/plain"
+          },
+          "fileSystemInfo": {
+            "createdDateTime": "1970-01-01T19:14:37Z",
+            "lastModifiedDateTime": "1970-01-01T19:15:35Z"
+          },
+          "isAuthoritative": false,
+          "shared": {
+            "scope": "users"
+          },
+          "size": 9
+        },
+        {
+          "@microsoft.graph.downloadUrl": "{{pack.base_url}}/sharepoint/sites/soarlab/_layouts/15/download.aspx?UniqueId=6792ff43-9a54-5357-9878-5e4c00257899&Translate=false&tempauth=v1.REDACTED-JWT&ApiVersion=2.0",
+          "@microsoft.graph.downloadUrlNoAuth": "{{pack.base_url}}/sharepoint/sites/soarlab/_layouts/15/download.aspx?UniqueId=6792ff43-9a54-5357-9878-5e4c00257899&Translate=false&ApiVersion=2.0",
+          "createdBy": {
+            "application": {
+              "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+              "displayName": "person-7bcbfa50"
+            },
+            "user": {
+              "displayName": "person-c3d7efec"
+            }
+          },
+          "createdDateTime": "1970-01-01T19:14:42Z",
+          "eTag": "\"{6792ff43-9a54-5357-9878-5e4c00257899},2\"",
+          "id": "01UNKQDSDBFRY3KTXO3BCZYZC73F7KJVLR",
+          "lastModifiedBy": {
+            "application": {
+              "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+              "displayName": "person-7bcbfa50"
+            },
+            "user": {
+              "displayName": "person-c3d7efec"
+            }
+          },
+          "lastModifiedDateTime": "1970-01-01T19:15:32Z",
+          "name": "b-moved.txt",
+          "parentReference": {
+            "driveType": "documentLibrary",
+            "driveId": "ID1ac648f0e72eeb",
+            "id": "01UNKQDSE3Q2VRHL6SVBG2V4MJ4PPAV4TJ",
+            "name": "dst",
+            "path": "/drives/ID1ac648f0e72eeb/root:/SOCLive-1129191150/dst",
+            "siteId": "758dea61-534b-5df2-a6d3-9df5bc2970f8"
+          },
+          "webUrl": "{{pack.base_url}}/sharepoint/sites/soarlab/Shared%20Documents/SOCLive-1129191150/dst/b-moved.txt",
+          "cTag": "\"c:{6792ff43-9a54-5357-9878-5e4c00257899},1\"",
+          "file": {
+            "fileExtension": ".txt",
+            "hashes": {
+              "quickXorHash": "YlAAAAAAAAAAAAAAAgAAAAAAAAA="
+            },
+            "mimeType": "text/plain"
+          },
+          "fileSystemInfo": {
+            "createdDateTime": "1970-01-01T19:14:42Z",
+            "lastModifiedDateTime": "1970-01-01T19:15:32Z"
+          },
+          "isAuthoritative": false,
+          "shared": {
+            "scope": "users"
+          },
+          "size": 2
+        }
+      ]
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "audit_sharing",
+      "case": "ok-playbook",
+      "step": 119,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "audit_sharing--ok-playbook",
+  "requiredScenarioState": "step-119",
+  "newScenarioState": "step-120"
+}

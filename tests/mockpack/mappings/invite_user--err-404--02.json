@@ -1,0 +1,42 @@
+{
+  "name": "invite_user err-404 step 2",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/root:/ID58d36b43123b23/nosuchfile.txt"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "d04f7fac-f64f-551e-93d3-a07a619864fe",
+      "client-request-id": "d04f7fac-f64f-551e-93d3-a07a619864fe"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "itemNotFound",
+        "message": "The resource could not be found."
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "invite_user",
+      "case": "err-404",
+      "step": 2,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "invite_user--err-404",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

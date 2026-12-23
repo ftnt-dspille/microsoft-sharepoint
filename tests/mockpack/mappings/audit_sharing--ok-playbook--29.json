@@ -1,0 +1,394 @@
+{
+  "name": "audit_sharing ok-playbook step 29",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/root:/SOC%20Lab%20Seed:/children"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "fa007423-4280-5614-8944-a42009b4b4ad",
+      "client-request-id": "fa007423-4280-5614-8944-a42009b4b4ad"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#Collection(driveItem)",
+      "value": [
+        {
+          "createdBy": {
+            "application": {
+              "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+              "displayName": "person-7bcbfa50"
+            },
+            "user": {
+              "displayName": "person-c3d7efec"
+            }
+          },
+          "createdDateTime": "1970-01-01T17:45:47Z",
+          "eTag": "\"{f83481a3-43a1-5bd4-8b80-c4a1b51875b1},2\"",
+          "id": "01UNKQDSAGHSHPPGONYNEJ7NQA6VRENK4O",
+          "lastModifiedBy": {
+            "application": {
+              "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+              "displayName": "person-7bcbfa50"
+            },
+            "user": {
+              "displayName": "person-c3d7efec"
+            }
+          },
+          "lastModifiedDateTime": "1970-01-01T17:45:47Z",
+          "name": "LiveRun-archive-1128-174543",
+          "parentReference": {
+            "driveType": "documentLibrary",
+            "driveId": "ID1ac648f0e72eeb",
+            "id": "01UNKQDSGUF7KACA3ONBH3QHJ4UBZNSNDK",
+            "name": "SOC Lab Seed",
+            "path": "/drives/ID1ac648f0e72eeb/root:/SOC Lab Seed",
+            "siteId": "758dea61-534b-5df2-a6d3-9df5bc2970f8"
+          },
+          "webUrl": "{{pack.base_url}}/sharepoint/sites/soarlab/Shared%20Documents/SOC%20Lab%20Seed/LiveRun-archive-1128-174543",
+          "fileSystemInfo": {
+            "createdDateTime": "1970-01-01T17:45:47Z",
+            "lastModifiedDateTime": "1970-01-01T17:45:47Z"
+          },
+          "folder": {
+            "childCount": 0
+          },
+          "isAuthoritative": false,
+          "shared": {
+            "scope": "users"
+          },
+          "size": 0
+        },
+        {
+          "createdBy": {
+            "application": {
+              "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+              "displayName": "person-7bcbfa50"
+            },
+            "user": {
+              "displayName": "person-c3d7efec"
+            }
+          },
+          "createdDateTime": "1970-01-01T18:53:51Z",
+          "eTag": "\"{1e001433-83e3-536c-a981-70e068d8c7e2},2\"",
+          "id": "01UNKQDSCZFCOFQ7XO4RBLTVZGADYA2WVB",
+          "lastModifiedBy": {
+            "application": {
+              "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+              "displayName": "person-7bcbfa50"
+            },
+            "user": {
+              "displayName": "person-c3d7efec"
+            }
+          },
+          "lastModifiedDateTime": "1970-01-01T18:53:51Z",
+          "name": "LiveRun-archive-1128-185349",
+          "parentReference": {
+            "driveType": "documentLibrary",
+            "driveId": "ID1ac648f0e72eeb",
+            "id": "01UNKQDSGUF7KACA3ONBH3QHJ4UBZNSNDK",
+            "name": "SOC Lab Seed",
+            "path": "/drives/ID1ac648f0e72eeb/root:/SOC Lab Seed",
+            "siteId": "758dea61-534b-5df2-a6d3-9df5bc2970f8"
+          },
+          "webUrl": "{{pack.base_url}}/sharepoint/sites/soarlab/Shared%20Documents/SOC%20Lab%20Seed/LiveRun-archive-1128-185349",
+          "fileSystemInfo": {
+            "createdDateTime": "1970-01-01T18:53:51Z",
+            "lastModifiedDateTime": "1970-01-01T18:53:51Z"
+          },
+          "folder": {
+            "childCount": 2
+          },
+          "isAuthoritative": false,
+          "shared": {
+            "scope": "users"
+          },
+          "size": 8
+        },
+        {
+          "createdBy": {
+            "application": {
+              "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+              "displayName": "person-7bcbfa50"
+            },
+            "user": {
+              "displayName": "person-c3d7efec"
+            }
+          },
+          "createdDateTime": "1970-01-01T17:45:46Z",
+          "eTag": "\"{952bbaf6-868c-5a17-a38b-cee5f93fcf24},2\"",
+          "id": "01UNKQDSEJH5YSSEV6PRCKSAC42GZ2DPQX",
+          "lastModifiedBy": {
+            "application": {
+              "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+              "displayName": "person-7bcbfa50"
+            },
+            "user": {
+              "displayName": "person-c3d7efec"
+            }
+          },
+          "lastModifiedDateTime": "1970-01-01T17:45:46Z",
+          "name": "LiveRun-odar-1128-174543",
+          "parentReference": {
+            "driveType": "documentLibrary",
+            "driveId": "ID1ac648f0e72eeb",
+            "id": "01UNKQDSGUF7KACA3ONBH3QHJ4UBZNSNDK",
+            "name": "SOC Lab Seed",
+            "path": "/drives/ID1ac648f0e72eeb/root:/SOC Lab Seed",
+            "siteId": "758dea61-534b-5df2-a6d3-9df5bc2970f8"
+          },
+          "webUrl": "{{pack.base_url}}/sharepoint/sites/soarlab/Shared%20Documents/SOC%20Lab%20Seed/LiveRun-odar-1128-174543",
+          "fileSystemInfo": {
+            "createdDateTime": "1970-01-01T17:45:46Z",
+            "lastModifiedDateTime": "1970-01-01T17:45:46Z"
+          },
+          "folder": {
+            "childCount": 0
+          },
+          "isAuthoritative": false,
+          "shared": {
+            "scope": "users"
+          },
+          "size": 0
+        },
+        {
+          "@microsoft.graph.downloadUrl": "{{pack.base_url}}/sharepoint/sites/soarlab/_layouts/15/download.aspx?UniqueId=a8399d76-d45f-58bf-93b6-166bb468857e&Translate=false&tempauth=v1.REDACTED-JWT&ApiVersion=2.0",
+          "@microsoft.graph.downloadUrlNoAuth": "{{pack.base_url}}/sharepoint/sites/soarlab/_layouts/15/download.aspx?UniqueId=a8399d76-d45f-58bf-93b6-166bb468857e&Translate=false&ApiVersion=2.0",
+          "createdBy": {
+            "application": {
+              "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+              "displayName": "person-7bcbfa50"
+            },
+            "user": {
+              "displayName": "person-c3d7efec"
+            }
+          },
+          "createdDateTime": "1970-01-01T14:00:08Z",
+          "eTag": "\"{a8399d76-d45f-58bf-93b6-166bb468857e},1\"",
+          "id": "01UNKQDSCB5NUC7YZ7MBGKF4QG4EAOVGA7",
+          "lastModifiedBy": {
+            "application": {
+              "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+              "displayName": "person-7bcbfa50"
+            },
+            "user": {
+              "displayName": "person-c3d7efec"
+            }
+          },
+          "lastModifiedDateTime": "1970-01-01T14:00:08Z",
+          "name": "customer-export-TEST.csv",
+          "parentReference": {
+            "driveType": "documentLibrary",
+            "driveId": "ID1ac648f0e72eeb",
+            "id": "01UNKQDSGUF7KACA3ONBH3QHJ4UBZNSNDK",
+            "name": "SOC Lab Seed",
+            "path": "/drives/ID1ac648f0e72eeb/root:/SOC Lab Seed",
+            "siteId": "758dea61-534b-5df2-a6d3-9df5bc2970f8"
+          },
+          "webUrl": "{{pack.base_url}}/sharepoint/sites/soarlab/_layouts/15/Doc.aspx?sourcedoc=%7B2F68EB41-3FE3-4C60-A2F2-06E100EA981F%7D&file=customer-export-TEST.csv&action=default&mobileredirect=true",
+          "cTag": "\"c:{a8399d76-d45f-58bf-93b6-166bb468857e},1\"",
+          "file": {
+            "fileExtension": ".csv",
+            "hashes": {
+              "quickXorHash": "RUjk7lodMu2U/KAf0QU7t9yExh4="
+            },
+            "mimeType": "application/vnd.ms-excel"
+          },
+          "fileSystemInfo": {
+            "createdDateTime": "1970-01-01T14:00:08Z",
+            "lastModifiedDateTime": "1970-01-01T14:00:08Z"
+          },
+          "isAuthoritative": false,
+          "shared": {
+            "scope": "users"
+          },
+          "size": 76
+        },
+        {
+          "@microsoft.graph.downloadUrl": "{{pack.base_url}}/sharepoint/sites/soarlab/_layouts/15/download.aspx?UniqueId=4074b47b-4574-58ac-9876-16b8ec6c2aef&Translate=false&tempauth=v1.REDACTED-JWT&ApiVersion=2.0",
+          "@microsoft.graph.downloadUrlNoAuth": "{{pack.base_url}}/sharepoint/sites/soarlab/_layouts/15/download.aspx?UniqueId=4074b47b-4574-58ac-9876-16b8ec6c2aef&Translate=false&ApiVersion=2.0",
+          "createdBy": {
+            "application": {
+              "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+              "displayName": "person-7bcbfa50"
+            },
+            "user": {
+              "displayName": "person-c3d7efec"
+            }
+          },
+          "createdDateTime": "1970-01-01T14:00:11Z",
+          "eTag": "\"{4074b47b-4574-58ac-9876-16b8ec6c2aef},1\"",
+          "id": "01UNKQDSBX3FWIAWVCR5DYAE4M6AHFTSJN",
+          "lastModifiedBy": {
+            "application": {
+              "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+              "displayName": "person-7bcbfa50"
+            },
+            "user": {
+              "displayName": "person-c3d7efec"
+            }
+          },
+          "lastModifiedDateTime": "1970-01-01T14:00:11Z",
+          "name": "macro-invoice-TEST.txt",
+          "parentReference": {
+            "driveType": "documentLibrary",
+            "driveId": "ID1ac648f0e72eeb",
+            "id": "01UNKQDSGUF7KACA3ONBH3QHJ4UBZNSNDK",
+            "name": "SOC Lab Seed",
+            "path": "/drives/ID1ac648f0e72eeb/root:/SOC Lab Seed",
+            "siteId": "758dea61-534b-5df2-a6d3-9df5bc2970f8"
+          },
+          "webUrl": "{{pack.base_url}}/sharepoint/sites/soarlab/Shared%20Documents/SOC%20Lab%20Seed/macro-invoice-TEST.txt",
+          "cTag": "\"c:{4074b47b-4574-58ac-9876-16b8ec6c2aef},1\"",
+          "file": {
+            "fileExtension": ".txt",
+            "hashes": {
+              "quickXorHash": "sNwgR7ep6UwakwJVw5y6rVrjBf8="
+            },
+            "mimeType": "text/plain"
+          },
+          "fileSystemInfo": {
+            "createdDateTime": "1970-01-01T14:00:11Z",
+            "lastModifiedDateTime": "1970-01-01T14:00:11Z"
+          },
+          "isAuthoritative": false,
+          "shared": {
+            "scope": "users"
+          },
+          "size": 72
+        },
+        {
+          "@microsoft.graph.downloadUrl": "{{pack.base_url}}/sharepoint/sites/soarlab/_layouts/15/download.aspx?UniqueId=4360be58-f818-5863-83f4-a7ce69381ae5&Translate=false&tempauth=v1.REDACTED-JWT&ApiVersion=2.0",
+          "@microsoft.graph.downloadUrlNoAuth": "{{pack.base_url}}/sharepoint/sites/soarlab/_layouts/15/download.aspx?UniqueId=4360be58-f818-5863-83f4-a7ce69381ae5&Translate=false&ApiVersion=2.0",
+          "createdBy": {
+            "application": {
+              "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+              "displayName": "person-7bcbfa50"
+            },
+            "user": {
+              "displayName": "person-c3d7efec"
+            }
+          },
+          "createdDateTime": "1970-01-01T14:00:10Z",
+          "eTag": "\"{4360be58-f818-5863-83f4-a7ce69381ae5},1\"",
+          "id": "01UNKQDSEUNN3TMTCALRHKIGBGURHGB7VD",
+          "lastModifiedBy": {
+            "application": {
+              "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+              "displayName": "person-7bcbfa50"
+            },
+            "user": {
+              "displayName": "person-c3d7efec"
+            }
+          },
+          "lastModifiedDateTime": "1970-01-01T14:00:10Z",
+          "name": "payroll-draft-TEST.txt",
+          "parentReference": {
+            "driveType": "documentLibrary",
+            "driveId": "ID1ac648f0e72eeb",
+            "id": "01UNKQDSGUF7KACA3ONBH3QHJ4UBZNSNDK",
+            "name": "SOC Lab Seed",
+            "path": "/drives/ID1ac648f0e72eeb/root:/SOC Lab Seed",
+            "siteId": "758dea61-534b-5df2-a6d3-9df5bc2970f8"
+          },
+          "webUrl": "{{pack.base_url}}/sharepoint/sites/soarlab/Shared%20Documents/SOC%20Lab%20Seed/payroll-draft-TEST.txt",
+          "cTag": "\"c:{4360be58-f818-5863-83f4-a7ce69381ae5},1\"",
+          "file": {
+            "fileExtension": ".txt",
+            "hashes": {
+              "quickXorHash": "ShJ9UL/jauJUJY1t5Uh6YhAMnA0="
+            },
+            "mimeType": "text/plain"
+          },
+          "fileSystemInfo": {
+            "createdDateTime": "1970-01-01T14:00:10Z",
+            "lastModifiedDateTime": "1970-01-01T14:00:10Z"
+          },
+          "isAuthoritative": false,
+          "shared": {
+            "scope": "users"
+          },
+          "size": 60
+        },
+        {
+          "@microsoft.graph.downloadUrl": "{{pack.base_url}}/sharepoint/sites/soarlab/_layouts/15/download.aspx?UniqueId=2fba20cc-acd2-541a-bc4c-fa3c2ee146f5&Translate=false&tempauth=v1.REDACTED-JWT&ApiVersion=2.0",
+          "@microsoft.graph.downloadUrlNoAuth": "{{pack.base_url}}/sharepoint/sites/soarlab/_layouts/15/download.aspx?UniqueId=2fba20cc-acd2-541a-bc4c-fa3c2ee146f5&Translate=false&ApiVersion=2.0",
+          "createdBy": {
+            "application": {
+              "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+              "displayName": "person-7bcbfa50"
+            },
+            "user": {
+              "displayName": "person-c3d7efec"
+            }
+          },
+          "createdDateTime": "1970-01-01T14:00:07Z",
+          "eTag": "\"{2fba20cc-acd2-541a-bc4c-fa3c2ee146f5},1\"",
+          "id": "01UNKQDSB34VLY5UL3FJH2MDNYUAD4YKME",
+          "lastModifiedBy": {
+            "application": {
+              "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+              "displayName": "person-7bcbfa50"
+            },
+            "user": {
+              "displayName": "person-c3d7efec"
+            }
+          },
+          "lastModifiedDateTime": "1970-01-01T14:00:07Z",
+          "name": "quarterly-report.txt",
+          "parentReference": {
+            "driveType": "documentLibrary",
+            "driveId": "ID1ac648f0e72eeb",
+            "id": "01UNKQDSGUF7KACA3ONBH3QHJ4UBZNSNDK",
+            "name": "SOC Lab Seed",
+            "path": "/drives/ID1ac648f0e72eeb/root:/SOC Lab Seed",
+            "siteId": "758dea61-534b-5df2-a6d3-9df5bc2970f8"
+          },
+          "webUrl": "{{pack.base_url}}/sharepoint/sites/soarlab/Shared%20Documents/SOC%20Lab%20Seed/quarterly-report.txt",
+          "cTag": "\"c:{2fba20cc-acd2-541a-bc4c-fa3c2ee146f5},1\"",
+          "file": {
+            "fileExtension": ".txt",
+            "hashes": {
+              "quickXorHash": "Qbb8Wg9kjVeDVFOzb1Db/DY15+c="
+            },
+            "mimeType": "text/plain"
+          },
+          "fileSystemInfo": {
+            "createdDateTime": "1970-01-01T14:00:07Z",
+            "lastModifiedDateTime": "1970-01-01T14:00:07Z"
+          },
+          "isAuthoritative": false,
+          "shared": {
+            "scope": "users"
+          },
+          "size": 72
+        }
+      ]
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "audit_sharing",
+      "case": "ok-playbook",
+      "step": 29,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "audit_sharing--ok-playbook",
+  "requiredScenarioState": "step-29",
+  "newScenarioState": "step-30"
+}

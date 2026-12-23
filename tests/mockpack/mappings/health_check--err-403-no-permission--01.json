@@ -1,0 +1,47 @@
+{
+  "name": "health_check err-403-no-permission step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/sites/root"
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "dcf6195c-4f16-5439-85ed-2c9c71baea77",
+      "client-request-id": "dcf6195c-4f16-5439-85ed-2c9c71baea77"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "accessDenied",
+        "message": "Access denied",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "dcf6195c-4f16-5439-85ed-2c9c71baea77",
+          "client-request-id": "dcf6195c-4f16-5439-85ed-2c9c71baea77"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "health_check",
+      "case": "err-403-no-permission",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "health_check--err-403-no-permission",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

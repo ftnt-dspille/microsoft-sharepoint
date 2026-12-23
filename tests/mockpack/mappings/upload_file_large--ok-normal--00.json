@@ -1,0 +1,41 @@
+{
+  "name": "upload_file_large ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "uploadUrl": "https://sp.example.com/upload/mockpack",
+      "expirationDateTime": "1970-01-01T00:00:00Z"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "upload_file_large",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "step": 0,
+      "case": "ok-normal",
+      "kind": "success",
+      "provenance": "derived",
+      "case_meta": {
+        "variant": "normal",
+        "note": "DERIVED success mock. The request shape comes from a recorded refusal of the same operation; the success response is written from the vendor docs because the test tenant could not produce it (no licence, role or throwaway object).",
+        "result": null,
+        "error": null
+      }
+    }
+  }
+}

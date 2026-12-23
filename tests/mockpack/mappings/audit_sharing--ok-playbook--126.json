@@ -1,0 +1,40 @@
+{
+  "name": "audit_sharing ok-playbook step 126",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/root:/SOCLive-1129191150/made-sub:/children"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "b252b589-6694-5b2a-8301-62af0fca3393",
+      "client-request-id": "b252b589-6694-5b2a-8301-62af0fca3393"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#Collection(driveItem)",
+      "value": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "audit_sharing",
+      "case": "ok-playbook",
+      "step": 126,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "audit_sharing--ok-playbook",
+  "requiredScenarioState": "step-126",
+  "newScenarioState": "step-127"
+}

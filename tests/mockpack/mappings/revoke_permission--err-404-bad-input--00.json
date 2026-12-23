@@ -1,0 +1,69 @@
+{
+  "name": "revoke_permission err-404-bad-input step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "f50d6d0e-1586-53b4-96d9-ce47a307824c"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "revoke_permission",
+      "case": "err-404-bad-input",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "site_url": "https://example.sharepoint.com/sites/soarlab",
+          "internal_domains": "ID025dc1c60a0a61",
+          "verify_ssl": true,
+          "search_region": "NAM",
+          "timeout": 60,
+          "access_token": "REDACTED",
+          "expires_on": 1797780017.3655
+        },
+        "params": {
+          "drive_id": "ID1ac648f0e72eeb",
+          "file_path": "mockpack-nosuch/none.txt",
+          "permission_id": "nosuch"
+        },
+        "variant": "404",
+        "data_class": "tenant",
+        "note": "A file that does not exist.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Graph 404 itemNotFound: Item not found"
+        }
+      }
+    }
+  },
+  "scenarioName": "revoke_permission--err-404-bad-input",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

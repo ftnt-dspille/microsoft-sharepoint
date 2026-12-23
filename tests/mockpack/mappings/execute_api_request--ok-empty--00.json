@@ -1,0 +1,82 @@
+{
+  "name": "execute_api_request ok-empty step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "8dc2930e-8cb2-55f9-8c84-fe8236b54589"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "ok-empty",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "site_url": "https://example.sharepoint.com/sites/example",
+          "internal_domains": "ID025dc1c60a0a61",
+          "verify_ssl": true,
+          "search_region": "NAM",
+          "timeout": 60,
+          "access_token": "REDACTED",
+          "expires_on": 1797614785.577276
+        },
+        "params": {
+          "method": "GET",
+          "endpoint": "/sites",
+          "query_params": "{\"search\":\"zzznomatchmockpack\"}"
+        },
+        "variant": "empty",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "method": "GET",
+          "endpoint": "/sites",
+          "status_code": 500,
+          "ok": false,
+          "body": {
+            "error": {
+              "code": "generalException",
+              "message": "General exception while processing",
+              "innerError": {
+                "date": "1970-01-01T00:00:00",
+                "request-id": "fcb1fd39-51c9-5fd2-8018-24b4bd5c0f82",
+                "client-request-id": "fcb1fd39-51c9-5fd2-8018-24b4bd5c0f82"
+              }
+            }
+          }
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "execute_api_request--ok-empty",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

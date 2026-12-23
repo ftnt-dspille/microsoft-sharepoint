@@ -1,0 +1,47 @@
+{
+  "name": "list_drives err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/IDd686f0af9c6b20/drives"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "b2f0b8f3-b252-5736-ac3a-5f1c6aef0c27",
+      "client-request-id": "b2f0b8f3-b252-5736-ac3a-5f1c6aef0c27"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "ResourceNotFound",
+        "message": "User's mysite not found.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "b2f0b8f3-b252-5736-ac3a-5f1c6aef0c27",
+          "client-request-id": "b2f0b8f3-b252-5736-ac3a-5f1c6aef0c27"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_drives",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_drives--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

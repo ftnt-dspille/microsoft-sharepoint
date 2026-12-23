@@ -1,0 +1,71 @@
+{
+  "name": "upload_file_large err-refused-upload-host step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "2729cd38-63cd-5165-848e-f0d9803f138a"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "upload_file_large",
+      "case": "err-refused-upload-host",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "site_url": "https://example.sharepoint.com/sites/example",
+          "internal_domains": "ID025dc1c60a0a61",
+          "verify_ssl": true,
+          "search_region": "NAM",
+          "timeout": 60,
+          "access_token": "REDACTED",
+          "expires_on": 1797614793.467799
+        },
+        "params": {
+          "drive_id": "ID1ac648f0e72eeb",
+          "folder_path": "ID58d36b43123b23",
+          "file_name": "uploaded-large.txt",
+          "attachment_id": "/api/3/files/mockpack",
+          "chunk_size_kb": 320
+        },
+        "variant": "refused-upload-host",
+        "data_class": "tenant",
+        "note": "The connector refuses the upload session host after the session request; the success shape is derived.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Refusing upload to a host outside Graph and the site (example.sharepoint.com)"
+        }
+      }
+    }
+  },
+  "scenarioName": "upload_file_large--err-refused-upload-host",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

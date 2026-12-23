@@ -1,0 +1,54 @@
+{
+  "name": "execute_api_request err-400 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/sites",
+    "queryParameters": {
+      "$filter": {
+        "equalTo": "notAProperty eq 1"
+      }
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "46b6c485-d40a-5684-b573-b907a7a36813",
+      "client-request-id": "46b6c485-d40a-5684-b573-b907a7a36813"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "BadRequest",
+        "message": "Invalid filter clause: Could not find a property named 'notAProperty' on type 'microsoft.graph.site'.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "46b6c485-d40a-5684-b573-b907a7a36813",
+          "client-request-id": "46b6c485-d40a-5684-b573-b907a7a36813"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "err-400",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$filter": "notAProperty eq 1"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "execute_api_request--err-400",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,81 @@
+{
+  "name": "execute_api_request err-404 step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "93b37d2d-809b-5417-be59-41b4192fd3aa"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "err-404",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "site_url": "https://example.sharepoint.com/sites/example",
+          "internal_domains": "ID025dc1c60a0a61",
+          "verify_ssl": true,
+          "search_region": "NAM",
+          "timeout": 60,
+          "access_token": "REDACTED",
+          "expires_on": 1797614788.399498
+        },
+        "params": {
+          "method": "GET",
+          "endpoint": "/sites/507a05db-6466-5486-bcbe-5151ab900e1a"
+        },
+        "variant": "404",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "method": "GET",
+          "endpoint": "/sites/507a05db-6466-5486-bcbe-5151ab900e1a",
+          "status_code": 404,
+          "ok": false,
+          "body": {
+            "error": {
+              "code": "itemNotFound",
+              "message": "Requested site could not be found",
+              "innerError": {
+                "date": "1970-01-01T00:00:00",
+                "request-id": "184c2a62-2f2e-50d2-bf2f-ce4190225ffa",
+                "client-request-id": "184c2a62-2f2e-50d2-bf2f-ce4190225ffa"
+              }
+            }
+          }
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "execute_api_request--err-404",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

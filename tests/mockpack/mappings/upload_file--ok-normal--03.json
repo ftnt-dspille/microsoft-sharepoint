@@ -1,0 +1,90 @@
+{
+  "name": "upload_file ok-normal step 3",
+  "priority": 5,
+  "request": {
+    "method": "PUT",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/root:/ID58d36b43123b23/uploaded.txt:/content"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "37979913-2a72-521c-9d63-77329f2b1ee9",
+      "client-request-id": "37979913-2a72-521c-9d63-77329f2b1ee9",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#drives('ID1ac648f0e72eeb')/root/$entity",
+      "@microsoft.graph.downloadUrl": "https://example.sharepoint.com/sites/example/_layouts/15/download.aspx?UniqueId=4ada874f-92ea-569b-8272-b5c9be71a8a5&Translate=false&tempauth=v1.REDACTED-JWT&ApiVersion=2.0",
+      "createdDateTime": "1970-01-01T16:23:32Z",
+      "eTag": "\"{4ada874f-92ea-569b-8272-b5c9be71a8a5},1\"",
+      "id": "01UNKQDSATGN6MP7DIDJFLZDU2SEQHNJ77",
+      "lastModifiedDateTime": "1970-01-01T16:23:32Z",
+      "name": "uploaded.txt",
+      "webUrl": "https://example.sharepoint.com/sites/example/Shared%20library-example-2/ID58d36b43123b23/uploaded.txt",
+      "cTag": "\"c:{4ada874f-92ea-569b-8272-b5c9be71a8a5},1\"",
+      "isAuthoritative": false,
+      "size": 30,
+      "createdBy": {
+        "application": {
+          "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "displayName": "person-7bcbfa50"
+        },
+        "user": {
+          "displayName": "person-c3d7efec"
+        }
+      },
+      "lastModifiedBy": {
+        "application": {
+          "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "displayName": "person-7bcbfa50"
+        },
+        "user": {
+          "displayName": "person-c3d7efec"
+        }
+      },
+      "parentReference": {
+        "driveType": "documentLibrary",
+        "driveId": "ID1ac648f0e72eeb",
+        "id": "01UNKQDSAZBJIVNCM7BNDI6UTDFOAN62QP",
+        "name": "ID58d36b43123b23",
+        "path": "/drives/ID1ac648f0e72eeb/root:/ID58d36b43123b23",
+        "siteId": "fe8a43fa-0202-5556-8f94-8a22be62316f"
+      },
+      "file": {
+        "mimeType": "text/plain",
+        "hashes": {
+          "quickXorHash": "yHazeBUbRXCKcYHBk+28nTlacoc="
+        }
+      },
+      "fileSystemInfo": {
+        "createdDateTime": "1970-01-01T16:23:32Z",
+        "lastModifiedDateTime": "1970-01-01T16:23:32Z"
+      },
+      "shared": {
+        "scope": "users"
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "upload_file",
+      "case": "ok-normal",
+      "step": 3,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/octet-stream"
+        },
+        "request_body": "mockpack probe upload content\n"
+      }
+    }
+  },
+  "scenarioName": "upload_file--ok-normal",
+  "requiredScenarioState": "step-3",
+  "newScenarioState": "step-4"
+}

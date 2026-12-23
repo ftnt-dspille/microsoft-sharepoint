@@ -25,7 +25,6 @@ from urllib.parse import unquote, urlparse
 from connectors.core.connector import ConnectorError, get_logger
 
 from . import graph
-from .auth import GRAPH_BASE
 from .graph import GraphClient, encode_item_path, encode_path
 
 logger = get_logger('microsoft-sharepoint-v2')
@@ -798,7 +797,7 @@ def add_group_owner(config, params, **kwargs):
     if '@' not in upn or '/' in upn or ' ' in upn:
         raise ConnectorError('owner_upn must be a user principal name')
     attempts = _int(params, 'attempts', 6, 20)
-    body = {'@odata.id': GRAPH_BASE + '/users/' + encode_path(upn)}
+    body = {'@odata.id': client.graph_base + '/users/' + encode_path(upn)}
     for attempt in range(attempts):
         try:
             client.request('POST', f'/groups/{group_id}/owners/$ref', json_body=body, expect_json=False)
@@ -876,7 +875,7 @@ def _monitor_result(client: GraphClient, drive_id: str, location: str, allowed: 
             if result.get('resourceId'):
                 return client.request('GET', '/drives/{0}/items/{1}'.format(drive_id, result['resourceId']))
             target = result.get('resourceLocation') or ''
-            if target.startswith(graph.graph_base()):
+            if target.startswith(client.graph_base):
                 return client.request('GET', target)
             return {}
         time.sleep(COPY_POLL_SECONDS)
@@ -929,7 +928,7 @@ def copy_item(config, params, **kwargs):
         raise ConnectorError('Graph accepted the copy without a monitor URL')
     new_item = None
     status = 'accepted'
-    allowed = {urlparse(graph.graph_base()).netloc, urlparse(drive.get('webUrl') or '').netloc}
+    allowed = {urlparse(client.graph_base).netloc, urlparse(drive.get('webUrl') or '').netloc}
     if wait:
         new_item = _monitor_result(client, drive['id'], location, allowed) or None
         status = 'completed' if new_item else 'inProgress'
@@ -1040,7 +1039,7 @@ def upload_file_large(config, params, **kwargs):
     upload_url = session.get('uploadUrl') or ''
     if not upload_url:
         raise ConnectorError('Graph did not return an upload URL')
-    allowed = {urlparse(graph.graph_base()).netloc, urlparse(_text(params, 'site_url')).netloc}
+    allowed = {urlparse(client.graph_base).netloc, urlparse(_text(params, 'site_url')).netloc}
     total, sent, final, chunks = len(content), 0, None, 0
     try:
         while sent < total:
@@ -1068,10 +1067,11 @@ def execute_api_request(config, params, **kwargs):
     """
     method = _choice(params, 'method', EXECUTE_METHODS, 'GET')
     target = _text(params, 'endpoint', required=True)
+    client = GraphClient(config, kwargs.get('connector_info'))
     if '://' in target:
-        if not target.startswith(graph.graph_base() + '/'):
+        if not target.startswith(client.graph_base + '/'):
             raise ConnectorError('endpoint must be a Graph v1.0 path (or a URL under the Graph base)')
-        target = target[len(graph.graph_base()):]
+        target = target[len(client.graph_base):]
     if not target.startswith('/'):
         target = '/' + target
     query = params.get('query_params')
@@ -1082,7 +1082,6 @@ def execute_api_request(config, params, **kwargs):
     body = params.get('payload')
     if isinstance(body, str) and body.strip():
         body = json.loads(body)
-    client = GraphClient(config, kwargs.get('connector_info'))
     response = client.request(method, target, params=query or None,
                               json_body=body if body not in (None, '') else None,
                               expect_json=False, allow=tuple(range(400, 600)))

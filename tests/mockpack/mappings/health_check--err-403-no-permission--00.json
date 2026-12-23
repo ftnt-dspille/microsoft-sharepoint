@@ -1,0 +1,65 @@
+{
+  "name": "health_check err-403-no-permission step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "0666a20a-4803-570f-b55c-f0fd131a2513"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "health_check",
+      "case": "err-403-no-permission",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=4d25dd03-d466-5dca-8a41-848c82eac040&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "4d25dd03-d466-5dca-8a41-848c82eac040",
+          "client_secret": "REDACTED",
+          "site_url": "https://example.sharepoint.com/sites/soarlab",
+          "internal_domains": "ID025dc1c60a0a61",
+          "verify_ssl": true,
+          "search_region": "NAM",
+          "timeout": 60,
+          "access_token": "REDACTED",
+          "expires_on": 1797779984.194335
+        },
+        "params": {},
+        "variant": "403",
+        "data_class": "tenant",
+        "note": "A second app registration without this permission: the API refuses it.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Graph 403 accessDenied: Access denied"
+        }
+      }
+    }
+  },
+  "scenarioName": "health_check--err-403-no-permission",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

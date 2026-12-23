@@ -1,0 +1,1835 @@
+{
+  "_about": "Recording plan for mockpack record. Values written as $env:NAME come from a local env file at run time and are never stored. Every case is read-only unless it says writes.",
+  "connector_config": {
+    "tenant_id": "$env:M365_TENANT_ID",
+    "client_id": "$env:M365_CLIENT_ID",
+    "client_secret": "$env:M365_CLIENT_SECRET",
+    "site_url": "$env:M365_SHAREPOINT_SITE_URL",
+    "internal_domains": "$env:M365_INTERNAL_DOMAINS",
+    "verify_ssl": true,
+    "search_region": "NAM",
+    "timeout": 60
+  },
+  "data_class": "tenant",
+  "source": {
+    "vendor": "Microsoft Graph (SharePoint and OneDrive)",
+    "api_version": "v1.0"
+  },
+  "cases": [
+    {
+      "operation": "health_check",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {}
+    },
+    {
+      "operation": "health_check",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {},
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "get_site",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "site_url": "$env:M365_SHAREPOINT_SITE_URL"
+      }
+    },
+    {
+      "operation": "get_site",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "site_url": "$env:M365_SHAREPOINT_SITE_URL"
+      },
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "get_site",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "site_url": "https://example.sharepoint.com/sites/zzz"
+      }
+    },
+    {
+      "operation": "get_lists",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "site_url": "$env:M365_SHAREPOINT_SITE_URL",
+        "limit": 5
+      }
+    },
+    {
+      "operation": "get_lists",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "site_url": "$env:M365_SHAREPOINT_SITE_URL",
+        "limit": 5
+      },
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "get_lists",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "site_url": "$env:M365_SHAREPOINT_SITE_URL-nosuchsite"
+      }
+    },
+    {
+      "operation": "list_site_libraries",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "site_url": "$env:M365_SHAREPOINT_SITE_URL"
+      }
+    },
+    {
+      "operation": "list_site_libraries",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "site_url": "$env:M365_SHAREPOINT_SITE_URL"
+      },
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "list_drives",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "site_url": "$env:M365_SHAREPOINT_SITE_URL"
+      }
+    },
+    {
+      "operation": "list_drives",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "site_url": "$env:M365_SHAREPOINT_SITE_URL"
+      },
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "list_drives",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "user_id": "$env:TM_USER2_ID"
+      },
+      "note": "A user without a OneDrive."
+    },
+    {
+      "operation": "get_drive",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "drive_id": "$env:SP_DRIVE"
+      }
+    },
+    {
+      "operation": "get_drive",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "drive_id": "$env:SP_DRIVE"
+      },
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "get_drive",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "drive_id": "b!nosuchdrivemockpack"
+      }
+    },
+    {
+      "operation": "list_folder",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "folder_path": "$env:SP_FOLDER",
+        "limit": 5
+      }
+    },
+    {
+      "operation": "list_folder",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "folder_path": "$env:SP_FOLDER",
+        "limit": 5
+      },
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "list_folder",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "folder_path": "$env:SP_FOLDER-empty",
+        "limit": 5
+      }
+    },
+    {
+      "operation": "list_folder",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "folder_path": "mockpack-nosuchfolder"
+      }
+    },
+    {
+      "operation": "search_files",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "query": "mockpack",
+        "limit": 5
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "search_files",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "query": "mockpack",
+        "limit": 5
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "search_files",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "query": "zzznomatchmockpack",
+        "limit": 5
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ],
+      "note": "search/query is a POST that only reads."
+    },
+    {
+      "operation": "get_file_metadata",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/a.txt"
+      }
+    },
+    {
+      "operation": "get_file_metadata",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/a.txt"
+      },
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "get_file_metadata",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/nosuchfile.txt"
+      }
+    },
+    {
+      "operation": "read_file_content",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/a.txt"
+      }
+    },
+    {
+      "operation": "read_file_content",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/a.txt"
+      },
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "read_file_content",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/nosuchfile.txt"
+      }
+    },
+    {
+      "operation": "upload_file",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "folder_path": "$env:SP_FOLDER",
+        "file_name": "uploaded.txt",
+        "attachment_id": "/api/3/files/mockpack"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "upload_file",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "folder_path": "$env:SP_FOLDER",
+        "file_name": "uploaded.txt",
+        "attachment_id": "/api/3/files/mockpack"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "upload_file",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "folder_path": "mockpack-nosuchfolder",
+        "file_name": "uploaded.txt",
+        "attachment_id": "/api/3/files/mockpack"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "upload_file_large",
+      "case": "err-refused-upload-host",
+      "kind": "error",
+      "variant": "refused-upload-host",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "folder_path": "$env:SP_FOLDER",
+        "file_name": "uploaded-large.txt",
+        "attachment_id": "/api/3/files/mockpack",
+        "chunk_size_kb": 320
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ],
+      "note": "The connector refuses the upload session host after the session request; the success shape is derived."
+    },
+    {
+      "operation": "upload_file_large",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "folder_path": "$env:SP_FOLDER",
+        "file_name": "uploaded-large.txt",
+        "attachment_id": "/api/3/files/mockpack",
+        "chunk_size_kb": 320
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "delete_file",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/del.txt"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "delete_file",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/del.txt"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "delete_file",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/del.txt"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "list_permissions",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/share.txt"
+      }
+    },
+    {
+      "operation": "list_permissions",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/share.txt"
+      },
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "list_permissions",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/nosuchfile.txt"
+      }
+    },
+    {
+      "operation": "create_sharing_link",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/share.txt",
+        "link_type": "view",
+        "scope": "organization"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "create_sharing_link",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/share.txt",
+        "link_type": "view",
+        "scope": "organization"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "create_sharing_link",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/nosuchfile.txt",
+        "link_type": "view",
+        "scope": "organization"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "revoke_permission",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/b.txt",
+        "permission_id": "$env:SP_PERM"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "revoke_permission",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/b.txt",
+        "permission_id": "$env:SP_PERM"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "revoke_permission",
+      "case": "ok-already-revoked",
+      "kind": "success",
+      "variant": "already-revoked",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/b.txt",
+        "permission_id": "$env:SP_PERM"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ],
+      "note": "Revoking an already revoked permission still answers success."
+    },
+    {
+      "operation": "invite_user",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/share.txt",
+        "email": "$env:M365_TEST_USER_UPN",
+        "role": "read",
+        "send_invitation": false
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "invite_user",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/share.txt",
+        "email": "$env:M365_TEST_USER_UPN",
+        "role": "read",
+        "send_invitation": false
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "invite_user",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/nosuchfile.txt",
+        "email": "$env:M365_TEST_USER_UPN",
+        "role": "read",
+        "send_invitation": false
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "sharing_snapshot",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "folder_path": "$env:SP_FOLDER"
+      }
+    },
+    {
+      "operation": "sharing_snapshot",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "folder_path": "$env:SP_FOLDER"
+      },
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "audit_sharing",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "folder_path": "$env:SP_FOLDER"
+      }
+    },
+    {
+      "operation": "audit_sharing",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "folder_path": "$env:SP_FOLDER"
+      },
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "sharing_snapshot",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "folder_path": "mockpack-nosuchfolder"
+      }
+    },
+    {
+      "operation": "diff_sharing_snapshot",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "previous": "{\"a.txt\":[\"direct_grant|x|0\"]}",
+        "current": "{\"a.txt\":[\"direct_grant|x|0\",\"link|y|1\"]}"
+      },
+      "note": "Pure local computation; no vendor call."
+    },
+    {
+      "operation": "list_recent_sites",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "created_after": "2026-01-01",
+        "limit": 3
+      }
+    },
+    {
+      "operation": "list_recent_sites",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "created_after": "2026-01-01",
+        "limit": 3
+      },
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "list_recent_sites",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "created_after": "2099-01-01",
+        "limit": 3
+      }
+    },
+    {
+      "operation": "get_site_governance",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "group_id": "$env:TM_TEAM_ID"
+      }
+    },
+    {
+      "operation": "get_site_governance",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "group_id": "$env:TM_TEAM_ID"
+      },
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "get_site_governance",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "group_id": "507a05db-6466-5486-bcbe-5151ab900e1a"
+      }
+    },
+    {
+      "operation": "add_group_owner",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "group_id": "$env:TM_TEAM_ID",
+        "owner_upn": "$env:TM_USER_UPN",
+        "attempts": 1
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "add_group_owner",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "group_id": "$env:TM_TEAM_ID",
+        "owner_upn": "$env:TM_USER_UPN",
+        "attempts": 1
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "add_group_owner",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "group_id": "507a05db-6466-5486-bcbe-5151ab900e1a",
+        "owner_upn": "$env:TM_USER_UPN",
+        "attempts": 1
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "set_group_visibility",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "group_id": "$env:TM_TEAM_ID",
+        "visibility": "Private"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "set_group_visibility",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "group_id": "$env:TM_TEAM_ID",
+        "visibility": "Private"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "set_group_visibility",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "group_id": "507a05db-6466-5486-bcbe-5151ab900e1a",
+        "visibility": "Private"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "create_folder",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "folder_path": "$env:SP_FOLDER",
+        "folder_name": "created",
+        "conflict_behavior": "rename"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "create_folder",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "folder_path": "$env:SP_FOLDER",
+        "folder_name": "created",
+        "conflict_behavior": "rename"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "create_folder",
+      "case": "err-409",
+      "kind": "error",
+      "variant": "409",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "folder_path": "$env:SP_FOLDER",
+        "folder_name": "created",
+        "conflict_behavior": "fail"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ],
+      "note": "A folder with that name already exists."
+    },
+    {
+      "operation": "move_item",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/move.txt",
+        "destination_folder_path": "$env:SP_FOLDER-empty"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "move_item",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/move.txt",
+        "destination_folder_path": "$env:SP_FOLDER-empty"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "move_item",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/nosuchfile.txt",
+        "destination_folder_path": "$env:SP_FOLDER-empty"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "copy_item",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/copy.txt",
+        "destination_folder_path": "$env:SP_FOLDER-empty",
+        "wait": true
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "copy_item",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/copy.txt",
+        "destination_folder_path": "$env:SP_FOLDER-empty",
+        "wait": true
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "copy_item",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/nosuchfile.txt",
+        "destination_folder_path": "$env:SP_FOLDER-empty",
+        "wait": true
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "list_versions",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/restore.txt",
+        "limit": 5
+      }
+    },
+    {
+      "operation": "list_versions",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/restore.txt",
+        "limit": 5
+      },
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "list_versions",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/nosuchfile.txt",
+        "limit": 5
+      }
+    },
+    {
+      "operation": "restore_version",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/restore.txt",
+        "version_id": "1.0"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "restore_version",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/restore.txt",
+        "version_id": "1.0"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "restore_version",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "$env:SP_FOLDER/restore.txt",
+        "version_id": "99.0"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "get_list_item",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "site_url": "$env:M365_SHAREPOINT_SITE_URL",
+        "list_name": "$env:SP_LIST",
+        "item_id": "$env:SP_ITEM"
+      }
+    },
+    {
+      "operation": "get_list_item",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "site_url": "$env:M365_SHAREPOINT_SITE_URL",
+        "list_name": "$env:SP_LIST",
+        "item_id": "$env:SP_ITEM"
+      },
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "get_list_item",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "site_url": "$env:M365_SHAREPOINT_SITE_URL",
+        "list_name": "$env:SP_LIST",
+        "item_id": "99999"
+      }
+    },
+    {
+      "operation": "create_list_item",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "site_url": "$env:M365_SHAREPOINT_SITE_URL",
+        "list_name": "$env:SP_LIST",
+        "fields": "{\"Title\":\"mockpack created item\",\"Note\":\"probe\"}"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "create_list_item",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "site_url": "$env:M365_SHAREPOINT_SITE_URL",
+        "list_name": "$env:SP_LIST",
+        "fields": "{\"Title\":\"mockpack created item\",\"Note\":\"probe\"}"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "create_list_item",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "site_url": "$env:M365_SHAREPOINT_SITE_URL",
+        "list_name": "$env:SP_LIST",
+        "fields": "{\"NoSuchColumn\":\"x\"}"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "update_list_item",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "site_url": "$env:M365_SHAREPOINT_SITE_URL",
+        "list_name": "$env:SP_LIST",
+        "item_id": "$env:SP_ITEM",
+        "fields": "{\"Note\":\"updated\"}"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "update_list_item",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "site_url": "$env:M365_SHAREPOINT_SITE_URL",
+        "list_name": "$env:SP_LIST",
+        "item_id": "$env:SP_ITEM",
+        "fields": "{\"Note\":\"updated\"}"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ],
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "update_list_item",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "site_url": "$env:M365_SHAREPOINT_SITE_URL",
+        "list_name": "$env:SP_LIST",
+        "item_id": "99999",
+        "fields": "{\"Note\":\"x\"}"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_FOLDER",
+        "/lists/",
+        "$env:TM_TEAM_ID",
+        "/groups/",
+        "/createLink",
+        "/invite",
+        "/permissions",
+        "/search/query",
+        "/createUploadSession",
+        "/items/"
+      ]
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "method": "GET",
+        "endpoint": "/sites/root"
+      }
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED"
+      },
+      "params": {
+        "method": "GET",
+        "endpoint": "/sites/root"
+      },
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client)."
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "method": "GET",
+        "endpoint": "/sites",
+        "query_params": "{\"search\":\"zzznomatchmockpack\"}"
+      }
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "method": "GET",
+        "endpoint": "/security/secureScores"
+      },
+      "note": "Needs SecurityEvents.Read.All, which the test app does not have."
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "method": "GET",
+        "endpoint": "/sites/507a05db-6466-5486-bcbe-5151ab900e1a"
+      }
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "method": "GET",
+        "endpoint": "/sites",
+        "query_params": "{\"$filter\":\"notAProperty eq 1\"}"
+      }
+    },
+    {
+      "operation": "list_site_libraries",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "site_url": "$env:SP_MISSING_SITE_URL"
+      },
+      "note": "A site collection that does not exist.",
+      "writes": false
+    },
+    {
+      "operation": "search_files",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "drive_id": "$env:SP_MISSING_DRIVE",
+        "query": "mockpack",
+        "limit": 5
+      },
+      "note": "A drive id Graph cannot parse.",
+      "writes": false
+    },
+    {
+      "operation": "audit_sharing",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "drive_id": "$env:SP_MISSING_DRIVE"
+      },
+      "note": "A drive id Graph cannot parse.",
+      "writes": false
+    },
+    {
+      "operation": "health_check",
+      "case": "err-403-no-permission",
+      "kind": "error",
+      "variant": "403",
+      "config": {
+        "client_id": "$env:RH_CLIENT_ID",
+        "client_secret": "$env:RH_CLIENT_SECRET"
+      },
+      "params": {},
+      "note": "A second app registration without this permission: the API refuses it."
+    },
+    {
+      "operation": "revoke_permission",
+      "case": "err-404-bad-input",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "drive_id": "$env:SP_DRIVE",
+        "file_path": "mockpack-nosuch/none.txt",
+        "permission_id": "nosuch"
+      },
+      "note": "A file that does not exist.",
+      "writes": true,
+      "throwaway_ids": [
+        "$env:SP_DRIVE"
+      ]
+    },
+    {
+      "operation": "get_site_governance",
+      "case": "ok-check",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "group_id": "$env:EN_GROUP_ID",
+        "naming_prefix": "p"
+      }
+    },
+    {
+      "operation": "audit_sharing",
+      "case": "ok-playbook",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "site_url": "$env:M365_SHAREPOINT_SITE_URL",
+        "folder_path": "",
+        "recursive": true,
+        "max_items": 200
+      }
+    }
+  ]
+}

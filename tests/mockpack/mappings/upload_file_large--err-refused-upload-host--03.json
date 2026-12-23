@@ -1,0 +1,47 @@
+{
+  "name": "upload_file_large err-refused-upload-host step 3",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/root:/ID58d36b43123b23/uploaded-large.txt:/createUploadSession"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "location": "https://graph.microsoft.com",
+      "request-id": "c1f88954-1a14-55b2-a25a-c9af05becefd",
+      "client-request-id": "c1f88954-1a14-55b2-a25a-c9af05becefd",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#microsoft.graph.uploadSession",
+      "expirationDateTime": "1970-01-01T16:41:35.669Z",
+      "nextExpectedRanges": [
+        "0-"
+      ],
+      "uploadUrl": "https://example.sharepoint.com/sites/example/_api/v2.0/drives/ID1ac648f0e72eeb/items/01UNKQDSFC6EVC6D7Z3JDJ2MXBE3OZ7GGC/uploadSession?guid='3866c306-2832-5d66-9ba3-7f57edd95e7e'&overwrite=True&rename=False&dc=0&tempauth=v1.REDACTED-JWT"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "upload_file_large",
+      "case": "err-refused-upload-host",
+      "step": 3,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"item\":{\"@microsoft.graph.conflictBehavior\":\"replace\",\"name\":\"uploaded-large.txt\"}}"
+      }
+    }
+  },
+  "scenarioName": "upload_file_large--err-refused-upload-host",
+  "requiredScenarioState": "step-3",
+  "newScenarioState": "step-4"
+}

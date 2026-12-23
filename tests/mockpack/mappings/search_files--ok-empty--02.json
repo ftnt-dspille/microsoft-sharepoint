@@ -1,0 +1,53 @@
+{
+  "name": "search_files ok-empty step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/search/query"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "request-id": "9326ed83-3460-569a-b170-809fb609d22f",
+      "client-request-id": "9326ed83-3460-569a-b170-809fb609d22f"
+    },
+    "jsonBody": {
+      "value": [
+        {
+          "searchTerms": [
+            "zzznomatchmockpack"
+          ],
+          "hitsContainers": [
+            {
+              "total": 0,
+              "moreResultsAvailable": false
+            }
+          ]
+        }
+      ],
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#Collection(microsoft.graph.searchResponse)"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "search_files",
+      "case": "ok-empty",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"requests\":[{\"entityTypes\":[\"driveItem\"],\"query\":{\"queryString\":\"(zzznomatchmockpack) path:\\\"https://example.sharepoint.com/sites/example/Shared%20library-example-2\\\"\"},\"from\":0,\"size\":5,\"region\":\"NAM\"}]}"
+      }
+    }
+  },
+  "scenarioName": "search_files--ok-empty",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

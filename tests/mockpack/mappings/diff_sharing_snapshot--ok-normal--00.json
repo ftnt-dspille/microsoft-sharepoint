@@ -1,0 +1,61 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/__local/diff_sharing_snapshot/ok-normal"
+  },
+  "response": {
+    "status": 204
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "diff_sharing_snapshot",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "local": {
+        "reason": "the case ends inside the connector"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "site_url": "https://example.sharepoint.com/sites/example",
+          "internal_domains": "ID025dc1c60a0a61",
+          "verify_ssl": true,
+          "search_region": "NAM",
+          "timeout": 60
+        },
+        "params": {
+          "previous": "{\"a.txt\":[\"direct_grant|x|0\"]}",
+          "current": "{\"a.txt\":[\"direct_grant|x|0\",\"link|y|1\"]}"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Pure local computation; no vendor call.",
+        "result": {
+          "drift_count": 1,
+          "added": [
+            {
+              "path": "a.txt",
+              "exposure": "link",
+              "permission_id": "y",
+              "guest": true
+            }
+          ],
+          "removed": [],
+          "new_files": [],
+          "removed_files": [],
+          "remediable": [],
+          "guest_added": [
+            "a.txt"
+          ],
+          "remediable_count": 0
+        },
+        "error": null
+      }
+    }
+  }
+}

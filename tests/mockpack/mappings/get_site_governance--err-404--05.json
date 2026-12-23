@@ -1,0 +1,54 @@
+{
+  "name": "get_site_governance err-404 step 5",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/groups/507a05db-6466-5486-bcbe-5151ab900e1a",
+    "queryParameters": {
+      "$select": {
+        "equalTo": "id,displayName,mailNickname,createdDateTime,visibility,assignedLabels"
+      }
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "4110447d-e4ba-5aea-8abd-d9ae2a8a454b",
+      "client-request-id": "4110447d-e4ba-5aea-8abd-d9ae2a8a454b"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Request_ResourceNotFound",
+        "message": "Resource '507a05db-6466-5486-bcbe-5151ab900e1a' does not exist or one of its queried reference-property objects are not present.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "4110447d-e4ba-5aea-8abd-d9ae2a8a454b",
+          "client-request-id": "4110447d-e4ba-5aea-8abd-d9ae2a8a454b"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_site_governance",
+      "case": "err-404",
+      "step": 5,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$select": "id,displayName,mailNickname,createdDateTime,visibility,assignedLabels"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_site_governance--err-404",
+  "requiredScenarioState": "step-5",
+  "newScenarioState": "step-6"
+}

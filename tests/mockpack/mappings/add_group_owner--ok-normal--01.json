@@ -1,0 +1,36 @@
+{
+  "name": "add_group_owner ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/groups/ID18930f94c9c6ec/owners/$ref"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "d13052ad-9459-522b-ae3d-094da4eb7957",
+      "client-request-id": "d13052ad-9459-522b-ae3d-094da4eb7957"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "add_group_owner",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"@odata.id\":\"https://graph.microsoft.com/v1.0/users/user-0e3e4a94@example.com\"}"
+      }
+    }
+  },
+  "scenarioName": "add_group_owner--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

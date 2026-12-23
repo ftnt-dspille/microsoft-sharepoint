@@ -1,0 +1,101 @@
+{
+  "name": "update_list_item ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "0c52914e-ad22-52bf-a227-381023b55df4"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "update_list_item",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "site_url": "https://example.sharepoint.com/sites/example",
+          "internal_domains": "ID025dc1c60a0a61",
+          "verify_ssl": true,
+          "search_region": "NAM",
+          "timeout": 60,
+          "access_token": "REDACTED",
+          "expires_on": 1797614778.6809149
+        },
+        "params": {
+          "site_url": "https://example.sharepoint.com/sites/example",
+          "list_name": "ID35bbea22536cba",
+          "item_id": "1",
+          "fields": "{\"Note\":\"updated\"}"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "id": "1",
+          "list_id": "6d7c1099-5e70-5898-ae54-bc5b3799f273",
+          "webUrl": "https://example.sharepoint.com/sites/example/Lists/ID35bbea22536cba/1_.000",
+          "createdDateTime": "1970-01-01T16:15:07Z",
+          "lastModifiedDateTime": "1970-01-01T16:26:21Z",
+          "fields": {
+            "@odata.etag": "\"fb937569-dc59-52b4-bb60-62378d4dbc3d,2\"",
+            "Title": "mockpack item",
+            "Note": "updated",
+            "id": "1",
+            "ContentType": "Item",
+            "Modified": "1970-01-01T16:26:21Z",
+            "Created": "1970-01-01T16:15:07Z",
+            "AuthorLookupId": "1073741822",
+            "EditorLookupId": "1073741822",
+            "_UIVersionString": "2.0",
+            "Attachments": false,
+            "Edit": "",
+            "LinkTitleNoMenu": "mockpack item",
+            "LinkTitle": "mockpack item",
+            "ItemChildCount": "0",
+            "FolderChildCount": "0",
+            "_ComplianceFlags": "",
+            "_ComplianceTag": "",
+            "_ComplianceTagWrittenTime": "",
+            "_ComplianceTagUserId": "",
+            "AppAuthorLookupId": "1",
+            "AppEditorLookupId": "1"
+          },
+          "list_name": "ID35bbea22536cba",
+          "updated_fields": [
+            "Note"
+          ]
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "update_list_item--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

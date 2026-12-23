@@ -1,0 +1,54 @@
+{
+  "name": "audit_sharing ok-playbook step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/sites/example.sharepoint.com:/sites/soarlab"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "3d187d06-e498-58b0-a75d-1d2ff4ff9d97",
+      "client-request-id": "3d187d06-e498-58b0-a75d-1d2ff4ff9d97",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#sites/$entity",
+      "createdDateTime": "1970-01-01T18:32:07.17Z",
+      "description": "M365 trial program lab team",
+      "id": "example.sharepoint.com,758dea61-534b-5df2-a6d3-9df5bc2970f8,4f4c1e9b-eb02-56b0-a8b8-ac9fc20bf5d9",
+      "lastModifiedDateTime": "1970-01-01T01:30:30Z",
+      "name": "soarlab",
+      "webUrl": "{{pack.base_url}}/sharepoint/sites/soarlab",
+      "displayName": "person-c035a43c",
+      "root": {},
+      "siteCollection": {
+        "hostname": "example.sharepoint.com"
+      }
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "audit_sharing",
+      "case": "ok-playbook",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "audit_sharing--ok-playbook",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,71 @@
+{
+  "name": "delete_file err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "50993921-0510-5ce2-93f7-da8981426563",
+      "client-request-id": "50993921-0510-5ce2-93f7-da8981426563",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#drives/$entity",
+      "createdDateTime": "1970-01-01T03:12:49Z",
+      "description": "",
+      "id": "ID1ac648f0e72eeb",
+      "lastModifiedDateTime": "1970-01-01T16:14:55Z",
+      "name": "library-example-2",
+      "webUrl": "https://example.sharepoint.com/sites/example/Shared%20library-example-2",
+      "driveType": "documentLibrary",
+      "createdBy": {
+        "user": {
+          "displayName": "person-1c13dd46"
+        }
+      },
+      "lastModifiedBy": {
+        "user": {
+          "displayName": "person-1c13dd46"
+        }
+      },
+      "owner": {
+        "group": {
+          "email": "user-e18af556@example.com",
+          "id": "be141967-a44a-5fa2-b9b8-8bd24d890d40",
+          "displayName": "person-249036a9"
+        }
+      },
+      "quota": {
+        "deleted": 8579421,
+        "remaining": 27487776537499,
+        "state": "normal",
+        "total": 27487790694400,
+        "used": 5577480
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_file",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "delete_file--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

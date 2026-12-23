@@ -14,7 +14,7 @@
 
 collection: SOC Use Cases - Microsoft SharePoint and OneDrive v2 (lab)
 description: >-
-  Use-case playbooks for the Microsoft SharePoint and OneDrive connector (5.0.0,
+  Use-case playbooks for the Microsoft SharePoint and OneDrive connector (5.0.1,
   Microsoft Graph): an oversharing review that revokes anonymous and
   organisation-wide links, a malicious-document response that preserves
   evidence, revokes links and quarantines the file (to the recycle bin,

@@ -1,0 +1,33 @@
+{
+ "name": "revoke_permission ok-normal step 9 (revoke SOCLive-1130133950/a.txt)",
+ "priority": 5,
+ "request": {
+  "method": "DELETE",
+  "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/root:/SOCLive-1130133950/a.txt:/permissions/7b12bf88-3738-584b-a6ea-3e47804a6a66"
+ },
+ "response": {
+  "status": 204,
+  "headers": {
+   "request-id": "576e4c9d-4518-575a-9fe3-e1cb9c220ed2",
+   "client-request-id": "576e4c9d-4518-575a-9fe3-e1cb9c220ed2"
+  }
+ },
+ "metadata": {
+  "mockpack": {
+   "operation": "revoke_permission",
+   "case": "ok-normal",
+   "step": 9,
+   "kind": "success",
+   "provenance": "synthetic",
+   "auth": true,
+   "exchange": {
+    "query": {},
+    "request_headers": {
+     "accept": "application/json"
+    },
+    "request_body": null
+   },
+   "note": "Covers the playbook's Revoke Exposures iteration for the recorded finding SOCLive-1130133950/a.txt (organization_link 7b12bf88-3738-584b-a6ea-3e47804a6a66); the audit_sharing ok-playbook chain records no revokes."
+  }
+ }
+}

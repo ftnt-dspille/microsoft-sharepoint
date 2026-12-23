@@ -1,0 +1,42 @@
+{
+  "name": "list_folder err-404 step 2",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/root:/mockpack-nosuchfolder:/children"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "1690cdbe-91d8-5e4c-b2ca-003763ff4a48",
+      "client-request-id": "1690cdbe-91d8-5e4c-b2ca-003763ff4a48"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "itemNotFound",
+        "message": "The resource could not be found."
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_folder",
+      "case": "err-404",
+      "step": 2,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_folder--err-404",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

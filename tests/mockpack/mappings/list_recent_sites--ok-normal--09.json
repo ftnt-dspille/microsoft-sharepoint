@@ -1,0 +1,82 @@
+{
+  "name": "list_recent_sites ok-normal step 9",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/groups",
+    "queryParameters": {
+      "$filter": {
+        "equalTo": "groupTypes/any(c:c eq 'Unified') and createdDateTime ge 1970-01-01T00:00:00Z"
+      },
+      "$select": {
+        "equalTo": "id,displayName,mailNickname,createdDateTime,visibility,assignedLabels"
+      },
+      "$top": {
+        "equalTo": "3"
+      },
+      "$count": {
+        "equalTo": "true"
+      },
+      "$skiptoken": {
+        "equalTo": "m~AQAnO2UwZGU3MzQ3NDliMzRkYjFiZTZiMjE0YTVkNDRlOWMwOzswOzA7"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "6da79674-2b82-5ea4-abf4-911f4681684f",
+      "client-request-id": "6da79674-2b82-5ea4-abf4-911f4681684f",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#groups(id,displayName,mailNickname,createdDateTime,visibility,assignedLabels)",
+      "value": [
+        {
+          "id": "8a8bd0e2-4dbb-5cb2-a415-f92bea1399e5",
+          "displayName": "person-42582d1a",
+          "mailNickname": "person-245b4fff",
+          "createdDateTime": "1970-01-01T16:19:26Z",
+          "visibility": "Private",
+          "assignedLabels": []
+        },
+        {
+          "id": "af699fa0-ef1c-5a59-8f8f-216ad37f43c1",
+          "displayName": "person-d6ac97c3",
+          "mailNickname": "person-f6a3ac6b",
+          "createdDateTime": "1970-01-01T13:46:58Z",
+          "visibility": "Private",
+          "assignedLabels": []
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_recent_sites",
+      "case": "ok-normal",
+      "step": 9,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$filter": "groupTypes/any(c:c eq 'Unified') and createdDateTime ge 1970-01-01T00:00:00Z",
+          "$select": "id,displayName,mailNickname,createdDateTime,visibility,assignedLabels",
+          "$top": "3",
+          "$count": "true",
+          "$skiptoken": "m~AQAnO2UwZGU3MzQ3NDliMzRkYjFiZTZiMjE0YTVkNDRlOWMwOzswOzA7"
+        },
+        "request_headers": {
+          "accept": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_recent_sites--ok-normal",
+  "requiredScenarioState": "step-9",
+  "newScenarioState": "step-10"
+}

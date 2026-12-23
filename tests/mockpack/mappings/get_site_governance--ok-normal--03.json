@@ -1,0 +1,64 @@
+{
+  "name": "get_site_governance ok-normal step 3",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/groups/ID18930f94c9c6ec/members",
+    "queryParameters": {
+      "$select": {
+        "equalTo": "id,userType"
+      },
+      "$top": {
+        "equalTo": "999"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "a61cfd52-a300-5110-a070-c7020065a784",
+      "client-request-id": "a61cfd52-a300-5110-a070-c7020065a784",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#directoryObjects(id,userType)",
+      "value": [
+        {
+          "@odata.type": "#microsoft.graph.user",
+          "id": "dfbfe69d-f957-5d1e-8f33-93bfa4bb8dd1",
+          "userType": "Member"
+        },
+        {
+          "@odata.type": "#microsoft.graph.user",
+          "id": "2d3bac3f-442b-50e9-8100-809763d8cdde",
+          "userType": "Member"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_site_governance",
+      "case": "ok-normal",
+      "step": 3,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$select": "id,userType",
+          "$top": "999"
+        },
+        "request_headers": {
+          "accept": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_site_governance--ok-normal",
+  "requiredScenarioState": "step-3",
+  "newScenarioState": "step-4"
+}

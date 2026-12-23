@@ -1,0 +1,89 @@
+{
+  "name": "list_recent_sites ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "8b1fba3b-26df-55ee-903a-5ef25226efaf"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_recent_sites",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "site_url": "https://example.sharepoint.com/sites/example",
+          "internal_domains": "ID025dc1c60a0a61",
+          "verify_ssl": true,
+          "search_region": "NAM",
+          "timeout": 60,
+          "access_token": "REDACTED",
+          "expires_on": 1797614658.14726
+        },
+        "params": {
+          "created_after": "2026-01-01",
+          "limit": 3
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "sites": [
+            {
+              "group_id": "8a0df414-e8bc-55c8-a09a-400851a1575f",
+              "display_name": "mockpack cloned team",
+              "created": "1970-01-01T16:22:53Z",
+              "visibility": "Private"
+            },
+            {
+              "group_id": "695834b7-8cfd-5072-85e5-97201faf1c46",
+              "display_name": "mockpack created team",
+              "created": "1970-01-01T16:22:34Z",
+              "visibility": "Private"
+            },
+            {
+              "group_id": "70130858-8688-5246-8f48-9b7bd83eb313",
+              "display_name": "mockpack cloned team",
+              "created": "1970-01-01T16:19:41Z",
+              "visibility": "Private"
+            }
+          ],
+          "count": 3,
+          "created_after": "1970-01-01T00:00:00Z",
+          "truncated": true
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "list_recent_sites--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

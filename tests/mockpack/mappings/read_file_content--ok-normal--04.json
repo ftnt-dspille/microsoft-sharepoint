@@ -1,0 +1,37 @@
+{
+  "name": "read_file_content ok-normal step 4",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/items/01UNKQDSAOTXJCHPLCBNDIUGVWSLBXWFPE/content"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain",
+      "etag": "\"{752f10b7-8ee4-5318-8bd6-06d8431af53c},1\"",
+      "request-id": "76c603a2-5571-5d72-b097-5adf84717a1f"
+    },
+    "body": "mockpack probe a.txt"
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "read_file_content",
+      "case": "ok-normal",
+      "step": 4,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "read_file_content--ok-normal",
+  "requiredScenarioState": "step-4",
+  "newScenarioState": "step-5"
+}

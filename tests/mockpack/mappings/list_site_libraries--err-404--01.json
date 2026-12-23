@@ -1,0 +1,47 @@
+{
+  "name": "list_site_libraries err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/sites/example.sharepoint.com:/sites/mockpack-no-such-site"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "b8b7bf3e-c79a-5204-84de-91f6c03d5398",
+      "client-request-id": "b8b7bf3e-c79a-5204-84de-91f6c03d5398"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "itemNotFound",
+        "message": "Requested site could not be found",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "b8b7bf3e-c79a-5204-84de-91f6c03d5398",
+          "client-request-id": "b8b7bf3e-c79a-5204-84de-91f6c03d5398"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_site_libraries",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "list_site_libraries--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

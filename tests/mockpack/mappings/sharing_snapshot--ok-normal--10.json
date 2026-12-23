@@ -1,0 +1,146 @@
+{
+  "name": "sharing_snapshot ok-normal step 10",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/items/01UNKQDSATGN6MP7DIDJFLZDU2SEQHNJ77/permissions"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "a5e4b950-69a9-51a7-b4eb-54e7313959ea",
+      "client-request-id": "a5e4b950-69a9-51a7-b4eb-54e7313959ea",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#drives('ID1ac648f0e72eeb')/items('01UNKQDSATGN6MP7DIDJFLZDU2SEQHNJ77')/permissions",
+      "value": [
+        {
+          "id": "ID34661282caecf8",
+          "roles": [
+            "owner"
+          ],
+          "shareId": "ID34661282caecf8",
+          "grantedToV2": {
+            "siteGroup": {
+              "displayName": "person-249036a9",
+              "id": "3",
+              "loginName": "example Owners"
+            },
+            "sharePointGroup": {
+              "id": "M2EwN2MwZTQtYTU3OS00MDQ5LWEzYzMtYjk2MGQzZGEzY2U0XzM",
+              "title": "example Owners",
+              "principalId": "3"
+            }
+          },
+          "grantedTo": {
+            "user": {
+              "displayName": "person-249036a9"
+            }
+          },
+          "inheritedFrom": {}
+        },
+        {
+          "id": "IDaf6aea6f8c47c2",
+          "roles": [
+            "read"
+          ],
+          "shareId": "IDaf6aea6f8c47c2",
+          "grantedToV2": {
+            "siteGroup": {
+              "displayName": "person-2de7a661",
+              "id": "4",
+              "loginName": "example Visitors"
+            },
+            "sharePointGroup": {
+              "id": "M2EwN2MwZTQtYTU3OS00MDQ5LWEzYzMtYjk2MGQzZGEzY2U0XzQ",
+              "title": "example Visitors",
+              "principalId": "4"
+            }
+          },
+          "grantedTo": {
+            "user": {
+              "displayName": "person-2de7a661"
+            }
+          },
+          "inheritedFrom": {}
+        },
+        {
+          "id": "ID3542cc0b7a26cc",
+          "roles": [
+            "write"
+          ],
+          "shareId": "ID3542cc0b7a26cc",
+          "grantedToV2": {
+            "siteGroup": {
+              "displayName": "person-34307e6f",
+              "id": "5",
+              "loginName": "example Members"
+            },
+            "sharePointGroup": {
+              "id": "M2EwN2MwZTQtYTU3OS00MDQ5LWEzYzMtYjk2MGQzZGEzY2U0XzU",
+              "title": "example Members",
+              "principalId": "5"
+            }
+          },
+          "grantedTo": {
+            "user": {
+              "displayName": "person-34307e6f"
+            }
+          },
+          "inheritedFrom": {}
+        },
+        {
+          "id": "IDd78f62e50fb7bd",
+          "roles": [
+            "owner"
+          ],
+          "shareId": "IDd78f62e50fb7bd",
+          "grantedToV2": {
+            "group": {
+              "@odata.type": "#microsoft.graph.sharePointIdentity",
+              "displayName": "person-249036a9",
+              "email": "user-e18af556@example.com",
+              "id": "be141967-a44a-5fa2-b9b8-8bd24d890d40"
+            },
+            "siteUser": {
+              "displayName": "person-249036a9",
+              "email": "user-e18af556@example.com",
+              "id": "6",
+              "loginName": "c:0o.c|federateddirectoryclaimprovider|be141967-a44a-5fa2-b9b8-8bd24d890d40_o"
+            }
+          },
+          "grantedTo": {
+            "user": {
+              "displayName": "person-249036a9",
+              "email": "user-e18af556@example.com",
+              "id": "be141967-a44a-5fa2-b9b8-8bd24d890d40"
+            }
+          },
+          "inheritedFrom": {}
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "sharing_snapshot",
+      "case": "ok-normal",
+      "step": 10,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "sharing_snapshot--ok-normal",
+  "requiredScenarioState": "step-10",
+  "newScenarioState": "step-11"
+}

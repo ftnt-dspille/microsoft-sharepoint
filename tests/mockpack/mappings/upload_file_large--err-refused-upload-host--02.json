@@ -1,0 +1,86 @@
+{
+  "name": "upload_file_large err-refused-upload-host step 2",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/root:/ID58d36b43123b23"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "9e155d50-be99-5cb9-bc56-f3a46fa0dbfb",
+      "client-request-id": "9e155d50-be99-5cb9-bc56-f3a46fa0dbfb"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#Collection(driveItem)/$entity",
+      "createdBy": {
+        "application": {
+          "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "displayName": "person-7bcbfa50"
+        },
+        "user": {
+          "displayName": "person-c3d7efec"
+        }
+      },
+      "createdDateTime": "1970-01-01T16:14:55Z",
+      "eTag": "\"{9c75295a-da7d-5fa1-89c2-08ba3669301f},2\"",
+      "id": "01UNKQDSAZBJIVNCM7BNDI6UTDFOAN62QP",
+      "lastModifiedBy": {
+        "application": {
+          "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "displayName": "person-7bcbfa50"
+        },
+        "user": {
+          "displayName": "person-c3d7efec"
+        }
+      },
+      "lastModifiedDateTime": "1970-01-01T16:14:55Z",
+      "name": "ID58d36b43123b23",
+      "parentReference": {
+        "driveType": "documentLibrary",
+        "driveId": "ID1ac648f0e72eeb",
+        "id": "01UNKQDSF6Y2GOVW7725BZO354PWSELRRZ",
+        "name": "Shared library-example-2",
+        "path": "/drives/ID1ac648f0e72eeb/root:",
+        "siteId": "fe8a43fa-0202-5556-8f94-8a22be62316f"
+      },
+      "webUrl": "https://example.sharepoint.com/sites/example/Shared%20library-example-2/ID58d36b43123b23",
+      "fileSystemInfo": {
+        "createdDateTime": "1970-01-01T16:14:55Z",
+        "lastModifiedDateTime": "1970-01-01T16:14:55Z"
+      },
+      "folder": {
+        "childCount": 9
+      },
+      "isAuthoritative": false,
+      "shared": {
+        "effectiveRoles": [
+          "write"
+        ],
+        "scope": "users"
+      },
+      "size": 162
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "upload_file_large",
+      "case": "err-refused-upload-host",
+      "step": 2,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "upload_file_large--err-refused-upload-host",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

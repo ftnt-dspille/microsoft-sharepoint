@@ -1,0 +1,54 @@
+{
+  "name": "execute_api_request ok-empty step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/sites",
+    "queryParameters": {
+      "search": {
+        "equalTo": "zzznomatchmockpack"
+      }
+    }
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "fcb1fd39-51c9-5fd2-8018-24b4bd5c0f82",
+      "client-request-id": "fcb1fd39-51c9-5fd2-8018-24b4bd5c0f82"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "generalException",
+        "message": "General exception while processing",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "fcb1fd39-51c9-5fd2-8018-24b4bd5c0f82",
+          "client-request-id": "fcb1fd39-51c9-5fd2-8018-24b4bd5c0f82"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "ok-empty",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "search": "zzznomatchmockpack"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "execute_api_request--ok-empty",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

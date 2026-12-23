@@ -1,0 +1,33 @@
+{
+ "name": "revoke_permission ok-normal step 6 (revoke SOC Lab Seed/quarterly-report.txt)",
+ "priority": 5,
+ "request": {
+  "method": "DELETE",
+  "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/root:/SOC%20Lab%20Seed/quarterly-report.txt:/permissions/71ef7960-6610-5065-8791-3bad8a97d16c"
+ },
+ "response": {
+  "status": 204,
+  "headers": {
+   "request-id": "576e4c9d-4518-575a-9fe3-e1cb9c220ed2",
+   "client-request-id": "576e4c9d-4518-575a-9fe3-e1cb9c220ed2"
+  }
+ },
+ "metadata": {
+  "mockpack": {
+   "operation": "revoke_permission",
+   "case": "ok-normal",
+   "step": 6,
+   "kind": "success",
+   "provenance": "synthetic",
+   "auth": true,
+   "exchange": {
+    "query": {},
+    "request_headers": {
+     "accept": "application/json"
+    },
+    "request_body": null
+   },
+   "note": "Covers the playbook's Revoke Exposures iteration for the recorded finding SOC Lab Seed/quarterly-report.txt (organization_link 71ef7960-6610-5065-8791-3bad8a97d16c); the audit_sharing ok-playbook chain records no revokes."
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "get_site_governance ok-check step 4",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/groups/636b52be-6b08-514c-9879-084142dd168c/sites/root",
+    "queryParameters": {
+      "$select": {
+        "equalTo": "webUrl"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "15fde349-ff2d-5143-8077-fcf98a1791dc",
+      "client-request-id": "15fde349-ff2d-5143-8077-fcf98a1791dc",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#sites(webUrl)/$entity",
+      "webUrl": "{{pack.base_url}}/sharepoint/sites/SOCScratchTeamdfd3"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_site_governance",
+      "case": "ok-check",
+      "step": 4,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$select": "webUrl"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_site_governance--ok-check",
+  "requiredScenarioState": "step-4",
+  "newScenarioState": "step-5"
+}

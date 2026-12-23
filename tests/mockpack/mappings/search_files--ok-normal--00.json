@@ -1,0 +1,147 @@
+{
+  "name": "search_files ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "b7ae5ef7-9bb3-5b2f-b4d2-b90088e58b83"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "search_files",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "site_url": "https://example.sharepoint.com/sites/example",
+          "internal_domains": "ID025dc1c60a0a61",
+          "verify_ssl": true,
+          "search_region": "NAM",
+          "timeout": 60,
+          "access_token": "REDACTED",
+          "expires_on": 1797614789.017895
+        },
+        "params": {
+          "drive_id": "ID1ac648f0e72eeb",
+          "query": "mockpack",
+          "limit": 5
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "drive_id": "ID1ac648f0e72eeb",
+          "query": "mockpack",
+          "items": [
+            {
+              "id": "01UNKQDSDJXC4R42MW3BCZXJZMQSOLHINL",
+              "name": "mockpack-sp-79af92",
+              "path": "mockpack-sp-79af92",
+              "webUrl": "https://example.sharepoint.com/sites/example/Shared library-example-2/mockpack-sp-79af92",
+              "size": 0,
+              "isFolder": false,
+              "childCount": null,
+              "mimeType": "application/octet-stream",
+              "createdDateTime": "1970-01-01T16:10:37Z",
+              "lastModifiedDateTime": "1970-01-01T16:10:37Z",
+              "createdBy": "SharePoint App",
+              "lastModifiedBy": "SharePoint App",
+              "summary": ""
+            },
+            {
+              "id": "01UNKQDSAZBJIVNCM7BNDI6UTDFOAN62QP",
+              "name": "ID58d36b43123b23",
+              "path": "ID58d36b43123b23",
+              "webUrl": "https://example.sharepoint.com/sites/example/Shared library-example-2/ID58d36b43123b23",
+              "size": 0,
+              "isFolder": false,
+              "childCount": null,
+              "mimeType": "application/octet-stream",
+              "createdDateTime": "1970-01-01T16:14:55Z",
+              "lastModifiedDateTime": "1970-01-01T16:14:55Z",
+              "createdBy": "SharePoint App",
+              "lastModifiedBy": "SharePoint App",
+              "summary": ""
+            },
+            {
+              "id": "01UNKQDSAFDX7535NHF5DYHO425QY6C3EH",
+              "name": "mockpack-sp-79af92-empty",
+              "path": "mockpack-sp-79af92-empty",
+              "webUrl": "https://example.sharepoint.com/sites/example/Shared library-example-2/mockpack-sp-79af92-empty",
+              "size": 0,
+              "isFolder": false,
+              "childCount": null,
+              "mimeType": "application/octet-stream",
+              "createdDateTime": "1970-01-01T16:10:38Z",
+              "lastModifiedDateTime": "1970-01-01T16:10:38Z",
+              "createdBy": "SharePoint App",
+              "lastModifiedBy": "SharePoint App",
+              "summary": ""
+            },
+            {
+              "id": "01UNKQDSEJN3PM2JRD5JDLFJEYZK6WJ6PZ",
+              "name": "ID58d36b43123b23-empty",
+              "path": "ID58d36b43123b23-empty",
+              "webUrl": "https://example.sharepoint.com/sites/example/Shared library-example-2/ID58d36b43123b23-empty",
+              "size": 0,
+              "isFolder": false,
+              "childCount": null,
+              "mimeType": "application/octet-stream",
+              "createdDateTime": "1970-01-01T16:14:55Z",
+              "lastModifiedDateTime": "1970-01-01T16:14:55Z",
+              "createdBy": "SharePoint App",
+              "lastModifiedBy": "SharePoint App",
+              "summary": ""
+            },
+            {
+              "id": "01UNKQDSAOTXJCHPLCBNDIUGVWSLBXWFPE",
+              "name": "a.txt",
+              "path": "ID58d36b43123b23/a.txt",
+              "webUrl": "https://example.sharepoint.com/sites/example/Shared library-example-2/ID58d36b43123b23/a.txt",
+              "size": 20,
+              "isFolder": false,
+              "childCount": null,
+              "mimeType": "text/plain",
+              "createdDateTime": "1970-01-01T16:14:56Z",
+              "lastModifiedDateTime": "1970-01-01T16:14:56Z",
+              "createdBy": "SharePoint App",
+              "lastModifiedBy": "SharePoint App",
+              "summary": "mockpack probe a.txt"
+            }
+          ],
+          "count": 5
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "search_files--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

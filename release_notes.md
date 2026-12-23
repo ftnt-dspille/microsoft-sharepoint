@@ -1,5 +1,9 @@
 # Microsoft SharePoint connector: release notes
 
+## 5.0.1
+
+- Optional base-URL override fields (leave empty for the real service; set to a mock server for demos and tests). With the fields empty nothing changes.
+
 ## 5.0.0
 
 Major version: this package now carries the whole OneDrive surface, and `microsoft-onedrive-v2`

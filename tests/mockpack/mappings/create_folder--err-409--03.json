@@ -1,0 +1,48 @@
+{
+  "name": "create_folder err-409 step 3",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/root:/ID58d36b43123b23:/children"
+  },
+  "response": {
+    "status": 409,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "00414315-6034-5d89-86b1-0a335620e543",
+      "client-request-id": "00414315-6034-5d89-86b1-0a335620e543"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "nameAlreadyExists",
+        "message": "Name already exists",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "00414315-6034-5d89-86b1-0a335620e543",
+          "client-request-id": "00414315-6034-5d89-86b1-0a335620e543"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_folder",
+      "case": "err-409",
+      "step": 3,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"name\":\"created\",\"folder\":{},\"@microsoft.graph.conflictBehavior\":\"fail\"}"
+      }
+    }
+  },
+  "scenarioName": "create_folder--err-409",
+  "requiredScenarioState": "step-3",
+  "newScenarioState": "step-4"
+}

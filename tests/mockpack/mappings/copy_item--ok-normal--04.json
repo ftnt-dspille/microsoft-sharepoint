@@ -1,0 +1,37 @@
+{
+  "name": "copy_item ok-normal step 4",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/items/01UNKQDSDVCV6E6FCIFNFLJWWCZHZYDUY4/copy"
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "location": "https://example.sharepoint.com/sites/example/_api/v2.1/drives/ID1ac648f0e72eeb/operations/17374bc9-69c3-5a5e-a5c5-1ad7bcaca862?c=UEk5TEJvUUpzNUdxNW5tQzNsTnA1MVFZRm8wc1VKdVRTNnBGL3RkYXo1ST0jaHR0cHM6Ly9zcG9zbjFibDFtMDE1ZHAucXVldWUuY29yZS53aW5kb3dzLm5ldC8yLTIwNzYwOS0yMDI2MTIyNC0zNzNlMjUzNWRiYTg0MmQ0OTE4ZmQxYTJjZThmM2M4ZD9za29pZD1iMGM2NjYxNi0yZjllLTRjNzAtOWY5OS0xOGJmMTcxZTk0ZGImc2t0aWQ9Y2RjNWFlZWEtMTVjNS00ZGI2LWIwNzktZmNhZGQyNTA1ZGMyJnNrdD0yMDI2LTEyLTE4VDA1JTNBMDklM0EwOVomc2tlPTIwMjYtMTItMjVUMDUlM0EwOSUzQTA5WiZza3M9cSZza3Y9MjAyNS0wNy0wNSZzdj0yMDI1LTA3LTA1JnN0PTIwMjYtMTItMThUMTAlM0E0NyUzQTMyWiZzZT0yMDI2LTEyLTI0VDAwJTNBMDAlM0EwMFomc3ByPWh0dHBzJnNwPXJhcCZzaWc9biUyRmlYY0VkSUl1SmpHVGtyeEFDTDkxY3VsUGRKOXNiNCUyRmFGeDl5RHpBM0ElM0Q&v=2.0&tempauth=v1.REDACTED-JWT",
+      "request-id": "29788086-04b9-5c70-a9f6-ba14db0065df",
+      "client-request-id": "29788086-04b9-5c70-a9f6-ba14db0065df"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "copy_item",
+      "case": "ok-normal",
+      "step": 4,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"parentReference\":{\"driveId\":\"ID1ac648f0e72eeb\",\"id\":\"01UNKQDSEJN3PM2JRD5JDLFJEYZK6WJ6PZ\"}}"
+      }
+    }
+  },
+  "scenarioName": "copy_item--ok-normal",
+  "requiredScenarioState": "step-4",
+  "newScenarioState": "step-5"
+}

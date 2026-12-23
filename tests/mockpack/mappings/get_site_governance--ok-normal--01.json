@@ -1,0 +1,53 @@
+{
+  "name": "get_site_governance ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/groups/ID18930f94c9c6ec",
+    "queryParameters": {
+      "$select": {
+        "equalTo": "id,displayName,mailNickname,createdDateTime,visibility,assignedLabels"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "fdb9f050-8ff3-54d1-911f-22a8f7c1858c",
+      "client-request-id": "fdb9f050-8ff3-54d1-911f-22a8f7c1858c",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#groups(id,displayName,mailNickname,createdDateTime,visibility,assignedLabels)/$entity",
+      "id": "ID18930f94c9c6ec",
+      "displayName": "person-ac08baba",
+      "mailNickname": "person-1f9943db",
+      "createdDateTime": "1970-01-01T15:59:43Z",
+      "visibility": "Public",
+      "assignedLabels": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_site_governance",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$select": "id,displayName,mailNickname,createdDateTime,visibility,assignedLabels"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_site_governance--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

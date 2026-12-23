@@ -22,8 +22,8 @@ MAX_PAGES = 200
 MAX_RETRIES = 3
 
 
-def graph_base() -> str:
-    return auth.GRAPH_BASE
+def graph_base(config: dict | None = None) -> str:
+    return auth.graph_base_for(config)
 
 
 def encode_path(value: str) -> str:
@@ -45,6 +45,7 @@ class GraphClient:
         self.connector_info = connector_info
         self.timeout = int(config.get('timeout') or 60)
         self.verify = config.get('verify_ssl', True) is not False
+        self.graph_base = graph_base(config)
 
     def _headers(self, force_token: bool = False) -> dict:
         token = auth.get_token(self.config, self.connector_info, force=force_token)
@@ -52,8 +53,8 @@ class GraphClient:
 
     def request(self, method: str, path_or_url: str, *, params=None, json_body=None,
                 data=None, headers=None, expect_json: bool = True, allow=()):
-        url = path_or_url if path_or_url.startswith('http') else graph_base() + path_or_url
-        self._assert_graph_host(url)
+        url = path_or_url if path_or_url.startswith('http') else self.graph_base + path_or_url
+        self._assert_graph_host(url, self.graph_base)
         refreshed = False
         attempt = 0
         while True:
@@ -94,9 +95,9 @@ class GraphClient:
         return 'Graph {0} {1}: {2}'.format(response.status_code, code, message).strip()
 
     @staticmethod
-    def _assert_graph_host(url: str) -> None:
+    def _assert_graph_host(url: str, base: str) -> None:
         host = urlparse(url).netloc
-        base_host = urlparse(graph_base()).netloc
+        base_host = urlparse(base).netloc
         if host != base_host:
             raise ConnectorError('Refusing to call a host other than Graph ({0})'.format(host))
 
@@ -162,10 +163,9 @@ class GraphClient:
         except (ConnectorError, requests.RequestException):
             logger.info('upload session could not be cancelled; it expires on its own')
 
-    @staticmethod
-    def _assert_session_host(url: str, allowed_hosts: set) -> None:
+    def _assert_session_host(self, url: str, allowed_hosts: set) -> None:
         parsed = urlparse(url)
-        if parsed.scheme != urlparse(graph_base()).scheme or parsed.netloc not in allowed_hosts:
+        if parsed.scheme != urlparse(self.graph_base).scheme or parsed.netloc not in allowed_hosts:
             raise ConnectorError('Refusing upload to a host outside Graph and the site ({0})'.format(parsed.netloc))
 
     def download(self, path: str) -> bytes:

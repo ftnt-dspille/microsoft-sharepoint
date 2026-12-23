@@ -1,0 +1,47 @@
+{
+  "name": "execute_api_request err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/sites/507a05db-6466-5486-bcbe-5151ab900e1a"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "184c2a62-2f2e-50d2-bf2f-ce4190225ffa",
+      "client-request-id": "184c2a62-2f2e-50d2-bf2f-ce4190225ffa"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "itemNotFound",
+        "message": "Requested site could not be found",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "184c2a62-2f2e-50d2-bf2f-ce4190225ffa",
+          "client-request-id": "184c2a62-2f2e-50d2-bf2f-ce4190225ffa"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "execute_api_request--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

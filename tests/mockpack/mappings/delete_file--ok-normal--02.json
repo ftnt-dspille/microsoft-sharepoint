@@ -1,0 +1,35 @@
+{
+  "name": "delete_file ok-normal step 2",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/root:/ID58d36b43123b23/del.txt"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "bff050db-8b8a-5c98-8b56-5c4f86b2d0a7",
+      "client-request-id": "bff050db-8b8a-5c98-8b56-5c4f86b2d0a7"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_file",
+      "case": "ok-normal",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "delete_file--ok-normal",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

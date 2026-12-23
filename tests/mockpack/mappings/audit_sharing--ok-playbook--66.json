@@ -1,0 +1,152 @@
+{
+  "name": "audit_sharing ok-playbook step 66",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/items/01UNKQDSDZQFIA6RXNQNBLE2UPVOFI4QYJ/permissions"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "c1b358d9-b490-5f1d-9daf-cf5912d3b2d7",
+      "client-request-id": "c1b358d9-b490-5f1d-9daf-cf5912d3b2d7",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#drives('ID1ac648f0e72eeb')/items('01UNKQDSDZQFIA6RXNQNBLE2UPVOFI4QYJ')/permissions",
+      "value": [
+        {
+          "id": "8e679670-9eed-5e7b-a508-6c49c8fdb7f6",
+          "roles": [
+            "read"
+          ],
+          "hasPassword": "REDACTED",
+          "grantedToIdentitiesV2": [],
+          "grantedToIdentities": [],
+          "link": {
+            "scope": "organization",
+            "type": "view",
+            "preventsDownload": false
+          }
+        },
+        {
+          "id": "U09BUiBMYWIgT3duZXJz",
+          "roles": [
+            "owner"
+          ],
+          "grantedToV2": {
+            "siteGroup": {
+              "displayName": "person-249036a9",
+              "id": "3",
+              "loginName": "SOAR Lab Owners"
+            },
+            "sharePointGroup": {
+              "id": "M2EwN2MwZTQtYTU3OS00MDQ5LWEzYzMtYjk2MGQzZGEzY2U0XzM",
+              "title": "SOAR Lab Owners",
+              "principalId": "3"
+            }
+          },
+          "grantedTo": {
+            "user": {
+              "displayName": "person-249036a9"
+            }
+          }
+        },
+        {
+          "id": "U09BUiBMYWIgVmlzaXRvcnM",
+          "roles": [
+            "read"
+          ],
+          "grantedToV2": {
+            "siteGroup": {
+              "displayName": "person-2de7a661",
+              "id": "4",
+              "loginName": "SOAR Lab Visitors"
+            },
+            "sharePointGroup": {
+              "id": "M2EwN2MwZTQtYTU3OS00MDQ5LWEzYzMtYjk2MGQzZGEzY2U0XzQ",
+              "title": "SOAR Lab Visitors",
+              "principalId": "4"
+            }
+          },
+          "grantedTo": {
+            "user": {
+              "displayName": "person-2de7a661"
+            }
+          }
+        },
+        {
+          "id": "U09BUiBMYWIgTWVtYmVycw",
+          "roles": [
+            "write"
+          ],
+          "grantedToV2": {
+            "siteGroup": {
+              "displayName": "person-34307e6f",
+              "id": "5",
+              "loginName": "SOAR Lab Members"
+            },
+            "sharePointGroup": {
+              "id": "M2EwN2MwZTQtYTU3OS00MDQ5LWEzYzMtYjk2MGQzZGEzY2U0XzU",
+              "title": "SOAR Lab Members",
+              "principalId": "5"
+            }
+          },
+          "grantedTo": {
+            "user": {
+              "displayName": "person-34307e6f"
+            }
+          }
+        },
+        {
+          "id": "IDd78f62e50fb7bd",
+          "roles": [
+            "owner"
+          ],
+          "grantedToV2": {
+            "group": {
+              "@odata.type": "#microsoft.graph.sharePointIdentity",
+              "displayName": "person-249036a9",
+              "email": "user-e18af556@example.com",
+              "id": "0c9995dd-52a6-51f5-867c-dc4c59d73437"
+            },
+            "siteUser": {
+              "displayName": "person-249036a9",
+              "email": "user-e18af556@example.com",
+              "id": "6",
+              "loginName": "c:0o.c|federateddirectoryclaimprovider|0c9995dd-52a6-51f5-867c-dc4c59d73437_o"
+            }
+          },
+          "grantedTo": {
+            "user": {
+              "displayName": "person-249036a9",
+              "email": "user-e18af556@example.com",
+              "id": "0c9995dd-52a6-51f5-867c-dc4c59d73437"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "audit_sharing",
+      "case": "ok-playbook",
+      "step": 66,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "audit_sharing--ok-playbook",
+  "requiredScenarioState": "step-66",
+  "newScenarioState": "step-67"
+}

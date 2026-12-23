@@ -1,0 +1,35 @@
+{
+  "name": "revoke_permission ok-normal step 2",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/root:/ID58d36b43123b23/b.txt:/permissions/ID3576901b17d558"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "576e4c9d-4518-575a-9fe3-e1cb9c220ed2",
+      "client-request-id": "576e4c9d-4518-575a-9fe3-e1cb9c220ed2"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "revoke_permission",
+      "case": "ok-normal",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "revoke_permission--ok-normal",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

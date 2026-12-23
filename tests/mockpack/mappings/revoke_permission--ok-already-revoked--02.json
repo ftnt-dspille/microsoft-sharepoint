@@ -1,0 +1,35 @@
+{
+  "name": "revoke_permission ok-already-revoked step 2",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/root:/ID58d36b43123b23/b.txt:/permissions/ID3576901b17d558"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "6977b673-7698-5c2b-968c-4664e507b269",
+      "client-request-id": "6977b673-7698-5c2b-968c-4664e507b269"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "revoke_permission",
+      "case": "ok-already-revoked",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "revoke_permission--ok-already-revoked",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

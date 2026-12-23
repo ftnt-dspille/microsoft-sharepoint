@@ -1,0 +1,65 @@
+{
+  "name": "invite_user ok-normal step 3",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/items/01UNKQDSFNHCAAC22NMVDYG3DWJAKXJS2P/invite"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "location": "https://graph.microsoft.com",
+      "request-id": "bd0cc322-34f5-518f-8ef4-900e48ab5472",
+      "client-request-id": "bd0cc322-34f5-518f-8ef4-900e48ab5472",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#Collection(microsoft.graph.permission)",
+      "value": [
+        {
+          "id": "IDca93a81323a42e",
+          "roles": [
+            "read"
+          ],
+          "grantedToV2": {
+            "user": {
+              "@odata.type": "#microsoft.graph.sharePointIdentity",
+              "displayName": "person-4f5d6e0a",
+              "email": "user-5c23d7ce@example.com",
+              "id": "aa086e6c-38fa-5554-9b84-ad487a4deeb6"
+            }
+          },
+          "grantedTo": {
+            "user": {
+              "displayName": "person-4f5d6e0a",
+              "email": "user-5c23d7ce@example.com",
+              "id": "aa086e6c-38fa-5554-9b84-ad487a4deeb6"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "invite_user",
+      "case": "ok-normal",
+      "step": 3,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"recipients\":[{\"email\":\"user-5c23d7ce@example.com\"}],\"roles\":[\"read\"],\"requireSignIn\":true,\"sendInvitation\":false}"
+      }
+    }
+  },
+  "scenarioName": "invite_user--ok-normal",
+  "requiredScenarioState": "step-3",
+  "newScenarioState": "step-4"
+}

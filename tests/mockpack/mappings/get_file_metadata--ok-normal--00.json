@@ -1,0 +1,79 @@
+{
+  "name": "get_file_metadata ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "b6951faf-6793-51a9-b5c1-a24c5b112819"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_file_metadata",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "site_url": "https://example.sharepoint.com/sites/example",
+          "internal_domains": "ID025dc1c60a0a61",
+          "verify_ssl": true,
+          "search_region": "NAM",
+          "timeout": 60,
+          "access_token": "REDACTED",
+          "expires_on": 1797614599.9928918
+        },
+        "params": {
+          "drive_id": "ID1ac648f0e72eeb",
+          "file_path": "ID58d36b43123b23/a.txt"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "id": "01UNKQDSAOTXJCHPLCBNDIUGVWSLBXWFPE",
+          "name": "a.txt",
+          "path": "ID58d36b43123b23/a.txt",
+          "webUrl": "https://example.sharepoint.com/sites/example/Shared%20library-example-2/ID58d36b43123b23/a.txt",
+          "size": 20,
+          "isFolder": false,
+          "childCount": null,
+          "mimeType": "text/plain",
+          "createdDateTime": "1970-01-01T16:14:56Z",
+          "lastModifiedDateTime": "1970-01-01T16:14:56Z",
+          "createdBy": "SharePoint App",
+          "lastModifiedBy": "SharePoint App",
+          "driveId": "ID1ac648f0e72eeb"
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "get_file_metadata--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

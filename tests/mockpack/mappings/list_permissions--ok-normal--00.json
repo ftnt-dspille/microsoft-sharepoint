@@ -1,0 +1,161 @@
+{
+  "name": "list_permissions ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "c9fbf0c8-672c-5b8e-82ca-5c3aa41e7b5d"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_permissions",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "site_url": "https://example.sharepoint.com/sites/example",
+          "internal_domains": "ID025dc1c60a0a61",
+          "verify_ssl": true,
+          "search_region": "NAM",
+          "timeout": 60,
+          "access_token": "REDACTED",
+          "expires_on": 1797614624.2142642
+        },
+        "params": {
+          "drive_id": "ID1ac648f0e72eeb",
+          "file_path": "ID58d36b43123b23/share.txt"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "file_path": "ID58d36b43123b23/share.txt",
+          "items": [
+            {
+              "id": "ID34661282caecf8",
+              "roles": [
+                "owner"
+              ],
+              "linkType": null,
+              "linkScope": null,
+              "webUrl": null,
+              "inherited": false,
+              "grantees": [
+                {
+                  "kind": "grantedTo",
+                  "displayName": "person-249036a9",
+                  "email": null,
+                  "id": null
+                }
+              ],
+              "exposure": "direct_grant",
+              "externalGrantee": false,
+              "expirationDateTime": null
+            },
+            {
+              "id": "IDaf6aea6f8c47c2",
+              "roles": [
+                "read"
+              ],
+              "linkType": null,
+              "linkScope": null,
+              "webUrl": null,
+              "inherited": false,
+              "grantees": [
+                {
+                  "kind": "grantedTo",
+                  "displayName": "person-2de7a661",
+                  "email": null,
+                  "id": null
+                }
+              ],
+              "exposure": "direct_grant",
+              "externalGrantee": false,
+              "expirationDateTime": null
+            },
+            {
+              "id": "ID3542cc0b7a26cc",
+              "roles": [
+                "write"
+              ],
+              "linkType": null,
+              "linkScope": null,
+              "webUrl": null,
+              "inherited": false,
+              "grantees": [
+                {
+                  "kind": "grantedTo",
+                  "displayName": "person-34307e6f",
+                  "email": null,
+                  "id": null
+                }
+              ],
+              "exposure": "direct_grant",
+              "externalGrantee": false,
+              "expirationDateTime": null
+            },
+            {
+              "id": "IDd78f62e50fb7bd",
+              "roles": [
+                "owner"
+              ],
+              "linkType": null,
+              "linkScope": null,
+              "webUrl": null,
+              "inherited": false,
+              "grantees": [
+                {
+                  "kind": "grantedToV2",
+                  "displayName": "person-249036a9",
+                  "email": "user-e18af556@example.com",
+                  "id": "6"
+                },
+                {
+                  "kind": "grantedTo",
+                  "displayName": "person-249036a9",
+                  "email": "user-e18af556@example.com",
+                  "id": "be141967-a44a-5fa2-b9b8-8bd24d890d40"
+                }
+              ],
+              "exposure": "direct_grant",
+              "externalGrantee": false,
+              "expirationDateTime": null
+            }
+          ],
+          "count": 4,
+          "exposed": false
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "list_permissions--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

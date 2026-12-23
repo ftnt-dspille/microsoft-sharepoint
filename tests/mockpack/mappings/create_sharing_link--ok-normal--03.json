@@ -1,0 +1,54 @@
+{
+  "name": "create_sharing_link ok-normal step 3",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/items/01UNKQDSFNHCAAC22NMVDYG3DWJAKXJS2P/createLink"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "location": "https://example.sharepoint.com/_api/v2.0/drives('ID1ac648f0e72eeb')/items('01UNKQDSFNHCAAC22NMVDYG3DWJAKXJS2P')/permissions('bb36a756-bba2-52e9-8f1a-09006821a2e9')",
+      "request-id": "8f94448e-28df-5f28-af23-fd6b8a2484cb",
+      "client-request-id": "8f94448e-28df-5f28-af23-fd6b8a2484cb",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#microsoft.graph.permission",
+      "id": "bb36a756-bba2-52e9-8f1a-09006821a2e9",
+      "roles": [
+        "read"
+      ],
+      "shareId": "u!IDded4bc5515349c",
+      "hasPassword": "REDACTED",
+      "link": {
+        "scope": "organization",
+        "type": "view",
+        "webUrl": "https://example.sharepoint.com/:t:/s/example/IQCtOIABa01lR4NsdkgVdMtPAWUhuHa9A3iI1W7LNqeNXG8",
+        "preventsDownload": false
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_sharing_link",
+      "case": "ok-normal",
+      "step": 3,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"type\":\"view\",\"scope\":\"organization\"}"
+      }
+    }
+  },
+  "scenarioName": "create_sharing_link--ok-normal",
+  "requiredScenarioState": "step-3",
+  "newScenarioState": "step-4"
+}

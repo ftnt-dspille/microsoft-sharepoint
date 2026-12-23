@@ -1,0 +1,54 @@
+{
+  "name": "get_list_item err-404 step 3",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/sites/example.sharepoint.com,fe8a43fa-0202-5556-8f94-8a22be62316f,01f0cb38-6f70-5bba-9652-d8e5e1dea032/lists/6d7c1099-5e70-5898-ae54-bc5b3799f273/items/99999",
+    "queryParameters": {
+      "expand": {
+        "equalTo": "fields"
+      }
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "2732774e-ee34-5b71-8696-171f50a0aaa2",
+      "client-request-id": "2732774e-ee34-5b71-8696-171f50a0aaa2"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "itemNotFound",
+        "message": "The specified list item was not found",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "2732774e-ee34-5b71-8696-171f50a0aaa2",
+          "client-request-id": "2732774e-ee34-5b71-8696-171f50a0aaa2"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_list_item",
+      "case": "err-404",
+      "step": 3,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "expand": "fields"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_list_item--err-404",
+  "requiredScenarioState": "step-3",
+  "newScenarioState": "step-4"
+}

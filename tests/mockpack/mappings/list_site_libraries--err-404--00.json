@@ -1,0 +1,67 @@
+{
+  "name": "list_site_libraries err-404 step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "bb72939b-8e1b-5ee2-adb5-593d91a6aa66"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3598,
+      "ext_expires_in": 3598,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_site_libraries",
+      "case": "err-404",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "site_url": "https://example.sharepoint.com/sites/soarlab",
+          "internal_domains": "ID025dc1c60a0a61",
+          "verify_ssl": true,
+          "search_region": "NAM",
+          "timeout": 60,
+          "access_token": "REDACTED",
+          "expires_on": 1797716696.059084
+        },
+        "params": {
+          "site_url": "https://example.sharepoint.com/sites/mockpack-no-such-site"
+        },
+        "variant": "404",
+        "data_class": "tenant",
+        "note": "A site collection that does not exist.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Graph 404 itemNotFound: Requested site could not be found"
+        }
+      }
+    }
+  },
+  "scenarioName": "list_site_libraries--err-404",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

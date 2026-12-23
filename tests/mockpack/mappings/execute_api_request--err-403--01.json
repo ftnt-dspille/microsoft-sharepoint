@@ -1,0 +1,47 @@
+{
+  "name": "execute_api_request err-403 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/security/secureScores"
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "7e2cc6cc-e695-5654-90fd-7dcf07c3aaff",
+      "client-request-id": "7e2cc6cc-e695-5654-90fd-7dcf07c3aaff"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "UnknownError",
+        "message": "Auth token does not contain valid permissions or user does not have valid roles.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "7e2cc6cc-e695-5654-90fd-7dcf07c3aaff",
+          "client-request-id": "7e2cc6cc-e695-5654-90fd-7dcf07c3aaff"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "err-403",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "execute_api_request--err-403",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

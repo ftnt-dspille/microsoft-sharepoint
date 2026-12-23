@@ -1,7 +1,7 @@
 {
   "name": "microsoft-sharepoint-v2",
   "label": "Microsoft SharePoint and OneDrive v2",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "Microsoft SharePoint Online and OneDrive on Microsoft Graph v1.0. One operation set takes a drive by drive id, by user (personal OneDrive) or by site and library: sites, drives, folders and files (list, create, upload, download as a FortiSOAR attachment, move, copy within or across drives, delete, version history and restore, chunked upload); search; sharing (links, grants, audits, snapshots and drift); list items; any Graph call; download a file as a FortiSOAR attachment and upload one back; search a library; read who can reach a file and revoke or grant access; create sharing links; and audit a folder's sharing exposure for oversharing reviews. Application-only (client credentials): the app needs Sites.ReadWrite.All and Files.ReadWrite.All with admin consent. Replaces the legacy SharePoint ACS flow of 1.0.0.",
   "publisher": "Fortinet",
   "cs_approved": false,
@@ -48,6 +48,28 @@
         "required": false,
         "placeholder": "contoso.com,contoso.onmicrosoft.com",
         "description": "(Optional) Comma-separated domains of your organisation. A grantee outside them is reported as an external grantee. Without this, only guest identities (#EXT#) are external."
+      },
+      {
+        "title": "Authority Base URL (override)",
+        "name": "auth_base_url",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Microsoft Entra ID login URL, for example https://login.microsoftonline.com. Leave empty for the real service; set to a mock server for demos and tests.",
+        "tooltip": "Microsoft Entra ID login URL, for example https://login.microsoftonline.com. Leave empty for the real service; set to a mock server for demos and tests."
+      },
+      {
+        "title": "API Base URL (override)",
+        "name": "api_base_url",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Microsoft Graph URL without the version path, for example https://graph.microsoft.com. Leave empty for the real service; set to a mock server for demos and tests.",
+        "tooltip": "Microsoft Graph URL without the version path, for example https://graph.microsoft.com. Leave empty for the real service; set to a mock server for demos and tests."
       },
       {
         "name": "verify_ssl",

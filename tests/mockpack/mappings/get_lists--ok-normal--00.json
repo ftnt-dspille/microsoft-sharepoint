@@ -1,0 +1,118 @@
+{
+  "name": "get_lists ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "8a32a3c9-18a1-532c-8f35-34620f29ff8e"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_lists",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "site_url": "https://example.sharepoint.com/sites/example",
+          "internal_domains": "ID025dc1c60a0a61",
+          "verify_ssl": true,
+          "search_region": "NAM",
+          "timeout": 60,
+          "access_token": "REDACTED",
+          "expires_on": 1797614578.631157
+        },
+        "params": {
+          "site_url": "https://example.sharepoint.com/sites/example",
+          "limit": 5
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "site": {
+            "id": "example.sharepoint.com,fe8a43fa-0202-5556-8f94-8a22be62316f,01f0cb38-6f70-5bba-9652-d8e5e1dea032",
+            "name": "example",
+            "displayName": "person-c035a43c",
+            "webUrl": "https://example.sharepoint.com/sites/example",
+            "description": "example",
+            "createdDateTime": "1970-01-01T18:32:07.17Z",
+            "lastModifiedDateTime": "1970-01-01T16:15:08Z"
+          },
+          "items": [
+            {
+              "id": "49f8d18a-9fa3-556b-a4d8-251324184ab0",
+              "name": "mockpack list 79af92",
+              "displayName": "person-12f05347",
+              "webUrl": "https://example.sharepoint.com/sites/example/Lists/mockpack%20list%2079af92",
+              "template": "genericList",
+              "hidden": false,
+              "createdDateTime": "1970-01-01T16:10:49Z",
+              "lastModifiedDateTime": "1970-01-01T16:10:50Z"
+            },
+            {
+              "id": "bc344714-c295-5fc4-8c1b-bbf488f6f1f2",
+              "name": "SOCScratchsplistc85280",
+              "displayName": "person-66250f89",
+              "webUrl": "https://example.sharepoint.com/sites/example/Lists/SOCScratchsplistc85280",
+              "template": "genericList",
+              "hidden": false,
+              "createdDateTime": "1970-01-01T19:16:42Z",
+              "lastModifiedDateTime": "1970-01-01T19:16:52Z"
+            },
+            {
+              "id": "13634df4-fd3e-5013-891e-5b2eb85efbd8",
+              "name": "Shared library-example-2",
+              "displayName": "person-f599e6e0",
+              "webUrl": "https://example.sharepoint.com/sites/example/Shared%20library-example-2",
+              "template": "documentLibrary",
+              "hidden": false,
+              "createdDateTime": "1970-01-01T03:12:49Z",
+              "lastModifiedDateTime": "1970-01-01T16:15:05Z"
+            },
+            {
+              "id": "6d7c1099-5e70-5898-ae54-bc5b3799f273",
+              "name": "ID35bbea22536cba",
+              "displayName": "person-85e9d52e",
+              "webUrl": "https://example.sharepoint.com/sites/example/Lists/ID35bbea22536cba",
+              "template": "genericList",
+              "hidden": false,
+              "createdDateTime": "1970-01-01T16:15:06Z",
+              "lastModifiedDateTime": "1970-01-01T16:15:07Z"
+            }
+          ],
+          "count": 4
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "get_lists--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

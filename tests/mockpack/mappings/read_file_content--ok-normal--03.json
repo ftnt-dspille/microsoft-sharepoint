@@ -1,0 +1,56 @@
+{
+  "name": "read_file_content ok-normal step 3",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/sites/example/_layouts/15/download.aspx",
+    "queryParameters": {
+      "UniqueId": {
+        "equalTo": "752f10b7-8ee4-5318-8bd6-06d8431af53c"
+      },
+      "Translate": {
+        "equalTo": "false"
+      },
+      "tempauth": {
+        "equalTo": "v1.REDACTED-JWT"
+      },
+      "ApiVersion": {
+        "equalTo": "2.0"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain",
+      "etag": "\"{752f10b7-8ee4-5318-8bd6-06d8431af53c},1\"",
+      "request-id": "76c603a2-5571-5d72-b097-5adf84717a1f"
+    },
+    "body": "mockpack probe a.txt"
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "read_file_content",
+      "case": "ok-normal",
+      "step": 3,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "UniqueId": "752f10b7-8ee4-5318-8bd6-06d8431af53c",
+          "Translate": "false",
+          "tempauth": "v1.REDACTED-JWT",
+          "ApiVersion": "2.0"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "read_file_content--ok-normal",
+  "requiredScenarioState": "step-3",
+  "newScenarioState": "step-4"
+}

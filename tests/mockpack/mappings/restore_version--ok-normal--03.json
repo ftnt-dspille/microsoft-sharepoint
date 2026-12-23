@@ -1,0 +1,35 @@
+{
+  "name": "restore_version ok-normal step 3",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/items/01UNKQDSDNDQTO65CPHVALE5NX4EA5W7TP/versions/1.0/restoreVersion"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "2613075e-6e4a-54d1-a33e-e52c95c2b63b",
+      "client-request-id": "2613075e-6e4a-54d1-a33e-e52c95c2b63b"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "restore_version",
+      "case": "ok-normal",
+      "step": 3,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "restore_version--ok-normal",
+  "requiredScenarioState": "step-3",
+  "newScenarioState": "step-4"
+}

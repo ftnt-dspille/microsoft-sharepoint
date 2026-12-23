@@ -1,0 +1,36 @@
+{
+  "name": "set_group_visibility ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "PATCH",
+    "urlPath": "/v1.0/groups/ID18930f94c9c6ec"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "575accfc-3318-55f4-aecb-551569751b43",
+      "client-request-id": "575accfc-3318-55f4-aecb-551569751b43"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "set_group_visibility",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"visibility\":\"Private\"}"
+      }
+    }
+  },
+  "scenarioName": "set_group_visibility--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

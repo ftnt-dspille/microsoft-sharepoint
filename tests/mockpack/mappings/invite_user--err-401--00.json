@@ -1,0 +1,71 @@
+{
+  "name": "invite_user err-401 step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "92894153-5c9f-56cb-b2ab-0cf74ecc18d7"
+    },
+    "jsonBody": {
+      "error": "invalid_client",
+      "error_description": "AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a secret added to app 'db2c5d41-9300-5a3e-b236-a49c3fb2a4b6'. Trace ID: 92894153-5c9f-56cb-b2ab-0cf74ecc18d7 Correlation ID: 70f2a9c3-0a3c-5cb5-8e7a-42c0c5212ec4 Timestamp: 1970-01-01 16:26:48Z",
+      "error_codes": [
+        7000215
+      ],
+      "timestamp": "1970-01-01 16:26:48Z",
+      "trace_id": "92894153-5c9f-56cb-b2ab-0cf74ecc18d7",
+      "correlation_id": "70f2a9c3-0a3c-5cb5-8e7a-42c0c5212ec4",
+      "error_uri": "https://login.microsoftonline.com/error?code=7000215"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "invite_user",
+      "case": "err-401",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "site_url": "https://example.sharepoint.com/sites/example",
+          "internal_domains": "ID025dc1c60a0a61",
+          "verify_ssl": true,
+          "search_region": "NAM",
+          "timeout": 60
+        },
+        "params": {
+          "drive_id": "ID1ac648f0e72eeb",
+          "file_path": "ID58d36b43123b23/share.txt",
+          "email": "user-5c23d7ce@example.com",
+          "role": "read",
+          "send_invitation": false
+        },
+        "variant": "401",
+        "data_class": "tenant",
+        "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client).",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Entra ID rejected the client credentials (401): AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a secret added to app 'db2c5d41-9300-5a3e-b236-a49c3fb2a4b6'. Trace ID: 92894153-5c9f-56cb-b2ab-0cf74ecc18d7 Correlation ID: 1b4fe9bf-4cdc-4e18-8f62-b6"
+        }
+      }
+    }
+  }
+}

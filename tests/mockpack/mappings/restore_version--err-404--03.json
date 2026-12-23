@@ -1,0 +1,47 @@
+{
+  "name": "restore_version err-404 step 3",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/items/01UNKQDSDNDQTO65CPHVALE5NX4EA5W7TP/versions/99.0/restoreVersion"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "95342fd6-aa1c-5fe1-b984-d60c64b245fe",
+      "client-request-id": "95342fd6-aa1c-5fe1-b984-d60c64b245fe"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "itemNotFound",
+        "message": "The resource could not be found.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "95342fd6-aa1c-5fe1-b984-d60c64b245fe",
+          "client-request-id": "95342fd6-aa1c-5fe1-b984-d60c64b245fe"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "restore_version",
+      "case": "err-404",
+      "step": 3,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "restore_version--err-404",
+  "requiredScenarioState": "step-3",
+  "newScenarioState": "step-4"
+}

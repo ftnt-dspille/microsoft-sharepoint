@@ -1,0 +1,100 @@
+{
+ "name": "create_list_item ok-normal step 4",
+ "priority": 5,
+ "request": {
+  "method": "GET",
+  "urlPath": "/v1.0/sites/example.sharepoint.com,fe8a43fa-0202-5556-8f94-8a22be62316f,01f0cb38-6f70-5bba-9652-d8e5e1dea032/lists/6d7c1099-5e70-5898-ae54-bc5b3799f273/items/2",
+  "queryParameters": {
+   "expand": {
+    "equalTo": "fields"
+   }
+  }
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+   "etag": "\"130d7f59-5ecd-5b14-b284-f5316d0d6f70,1\"",
+   "request-id": "6a4087e7-21d5-5903-9f27-df9dd2da8ad7",
+   "client-request-id": "6a4087e7-21d5-5903-9f27-df9dd2da8ad7",
+   "odata-version": "4.0"
+  },
+  "jsonBody": {
+   "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#sites('example.sharepoint.com%2C3a07c0e4-a579-4049-a3c3-b960d3da3ce4%2C3aac2b68-8534-4444-83a2-ac971df1e458')/lists('6d7c1099-5e70-5898-ae54-bc5b3799f273')/items/$entity",
+   "@odata.etag": "\"130d7f59-5ecd-5b14-b284-f5316d0d6f70,1\"",
+   "createdDateTime": "1970-01-01T16:26:15Z",
+   "eTag": "\"130d7f59-5ecd-5b14-b284-f5316d0d6f70,1\"",
+   "id": "2",
+   "lastModifiedDateTime": "1970-01-01T16:26:15Z",
+   "webUrl": "https://example.sharepoint.com/sites/example/Lists/ID35bbea22536cba/2_.000",
+   "createdBy": {
+    "user": {
+     "displayName": "person-c3d7efec"
+    }
+   },
+   "lastModifiedBy": {
+    "application": {
+     "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+     "displayName": "person-7bcbfa50"
+    },
+    "user": {
+     "displayName": "person-c3d7efec"
+    }
+   },
+   "parentReference": {
+    "id": "4bfc8958-cb94-5081-84d9-f31dd8becd23",
+    "siteId": "example.sharepoint.com,fe8a43fa-0202-5556-8f94-8a22be62316f,01f0cb38-6f70-5bba-9652-d8e5e1dea032"
+   },
+   "contentType": {
+    "id": "0x01003A4AD2C08F904D4CBBA964708AF27522",
+    "name": "Item"
+   },
+   "fields": {
+    "@odata.etag": "\"130d7f59-5ecd-5b14-b284-f5316d0d6f70,1\"",
+    "Title": "mockpack created item",
+    "Note": "probe",
+    "id": "2",
+    "ContentType": "Item",
+    "Modified": "1970-01-01T16:26:15Z",
+    "Created": "1970-01-01T16:26:15Z",
+    "AuthorLookupId": "1073741822",
+    "EditorLookupId": "1073741822",
+    "_UIVersionString": "1.0",
+    "Attachments": false,
+    "Edit": "",
+    "LinkTitleNoMenu": "mockpack created item",
+    "LinkTitle": "mockpack created item",
+    "ItemChildCount": "0",
+    "FolderChildCount": "0",
+    "_ComplianceFlags": "",
+    "_ComplianceTag": "",
+    "_ComplianceTagWrittenTime": "",
+    "_ComplianceTagUserId": "",
+    "AppAuthorLookupId": "1",
+    "AppEditorLookupId": "1"
+   }
+  }
+ },
+ "metadata": {
+  "mockpack": {
+   "operation": "create_list_item",
+   "case": "ok-normal",
+   "step": 4,
+   "kind": "success",
+   "provenance": "recorded",
+   "auth": true,
+   "exchange": {
+    "query": {
+     "expand": "fields"
+    },
+    "request_headers": {
+     "accept": "application/json"
+    },
+    "request_body": null
+   }
+  }
+ },
+ "scenarioName": "create_list_item--ok-normal",
+ "requiredScenarioState": "step-4",
+ "newScenarioState": "step-5"
+}

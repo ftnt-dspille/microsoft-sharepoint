@@ -1,0 +1,923 @@
+{
+  "name": "audit_sharing ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/5c69158a-5cf6-5454-a917-3842bff7700a/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "820a82b1-d363-54d3-bfb7-cf3d9a3e699e"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "audit_sharing",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=db2c5d41-9300-5a3e-b236-a49c3fb2a4b6&client_secret=REDACTED&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "site_url": "https://example.sharepoint.com/sites/example",
+          "internal_domains": "ID025dc1c60a0a61",
+          "verify_ssl": true,
+          "search_region": "NAM",
+          "timeout": 60,
+          "access_token": "REDACTED",
+          "expires_on": 1797614648.774559
+        },
+        "params": {
+          "drive_id": "ID1ac648f0e72eeb",
+          "folder_path": "ID58d36b43123b23"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "folder_path": "ID58d36b43123b23",
+          "drive_id": "ID1ac648f0e72eeb",
+          "audited_count": 8,
+          "findings_count": 0,
+          "truncated": false,
+          "folders_pending": 0,
+          "items": [
+            {
+              "id": "01UNKQDSAOTXJCHPLCBNDIUGVWSLBXWFPE",
+              "name": "a.txt",
+              "path": "ID58d36b43123b23/a.txt",
+              "webUrl": "https://example.sharepoint.com/sites/example/Shared%20library-example-2/ID58d36b43123b23/a.txt",
+              "size": 20,
+              "isFolder": false,
+              "childCount": null,
+              "mimeType": "text/plain",
+              "createdDateTime": "1970-01-01T16:14:56Z",
+              "lastModifiedDateTime": "1970-01-01T16:14:56Z",
+              "createdBy": "SharePoint App",
+              "lastModifiedBy": "SharePoint App",
+              "permissions": [
+                {
+                  "id": "ID34661282caecf8",
+                  "roles": [
+                    "owner"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-249036a9",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "IDaf6aea6f8c47c2",
+                  "roles": [
+                    "read"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-2de7a661",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "ID3542cc0b7a26cc",
+                  "roles": [
+                    "write"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-34307e6f",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "IDd78f62e50fb7bd",
+                  "roles": [
+                    "owner"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedToV2",
+                      "displayName": "person-249036a9",
+                      "email": "user-e18af556@example.com",
+                      "id": "6"
+                    },
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-249036a9",
+                      "email": "user-e18af556@example.com",
+                      "id": "be141967-a44a-5fa2-b9b8-8bd24d890d40"
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                }
+              ]
+            },
+            {
+              "id": "01UNKQDSB4JDD6OZSBQVH35VI7TIVHXOD7",
+              "name": "b.txt",
+              "path": "ID58d36b43123b23/b.txt",
+              "webUrl": "https://example.sharepoint.com/sites/example/Shared%20library-example-2/ID58d36b43123b23/b.txt",
+              "size": 20,
+              "isFolder": false,
+              "childCount": null,
+              "mimeType": "text/plain",
+              "createdDateTime": "1970-01-01T16:14:57Z",
+              "lastModifiedDateTime": "1970-01-01T16:14:57Z",
+              "createdBy": "SharePoint App",
+              "lastModifiedBy": "SharePoint App",
+              "permissions": [
+                {
+                  "id": "ID34661282caecf8",
+                  "roles": [
+                    "owner"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-249036a9",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "IDaf6aea6f8c47c2",
+                  "roles": [
+                    "read"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-2de7a661",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "ID3542cc0b7a26cc",
+                  "roles": [
+                    "write"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-34307e6f",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "IDd78f62e50fb7bd",
+                  "roles": [
+                    "owner"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedToV2",
+                      "displayName": "person-249036a9",
+                      "email": "user-e18af556@example.com",
+                      "id": "6"
+                    },
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-249036a9",
+                      "email": "user-e18af556@example.com",
+                      "id": "be141967-a44a-5fa2-b9b8-8bd24d890d40"
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                }
+              ]
+            },
+            {
+              "id": "01UNKQDSAT7CBV2P4SJ5ALD2FSDP44KEX4",
+              "name": "c.txt",
+              "path": "ID58d36b43123b23/c.txt",
+              "webUrl": "https://example.sharepoint.com/sites/example/Shared%20library-example-2/ID58d36b43123b23/c.txt",
+              "size": 20,
+              "isFolder": false,
+              "childCount": null,
+              "mimeType": "text/plain",
+              "createdDateTime": "1970-01-01T16:14:58Z",
+              "lastModifiedDateTime": "1970-01-01T16:14:58Z",
+              "createdBy": "SharePoint App",
+              "lastModifiedBy": "SharePoint App",
+              "permissions": [
+                {
+                  "id": "ID34661282caecf8",
+                  "roles": [
+                    "owner"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-249036a9",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "IDaf6aea6f8c47c2",
+                  "roles": [
+                    "read"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-2de7a661",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "ID3542cc0b7a26cc",
+                  "roles": [
+                    "write"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-34307e6f",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "IDd78f62e50fb7bd",
+                  "roles": [
+                    "owner"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedToV2",
+                      "displayName": "person-249036a9",
+                      "email": "user-e18af556@example.com",
+                      "id": "6"
+                    },
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-249036a9",
+                      "email": "user-e18af556@example.com",
+                      "id": "be141967-a44a-5fa2-b9b8-8bd24d890d40"
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                }
+              ]
+            },
+            {
+              "id": "01UNKQDSDVCV6E6FCIFNFLJWWCZHZYDUY4",
+              "name": "copy.txt",
+              "path": "ID58d36b43123b23/copy.txt",
+              "webUrl": "https://example.sharepoint.com/sites/example/Shared%20library-example-2/ID58d36b43123b23/copy.txt",
+              "size": 23,
+              "isFolder": false,
+              "childCount": null,
+              "mimeType": "text/plain",
+              "createdDateTime": "1970-01-01T16:15:01Z",
+              "lastModifiedDateTime": "1970-01-01T16:15:01Z",
+              "createdBy": "SharePoint App",
+              "lastModifiedBy": "SharePoint App",
+              "permissions": [
+                {
+                  "id": "ID34661282caecf8",
+                  "roles": [
+                    "owner"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-249036a9",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "IDaf6aea6f8c47c2",
+                  "roles": [
+                    "read"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-2de7a661",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "ID3542cc0b7a26cc",
+                  "roles": [
+                    "write"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-34307e6f",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "IDd78f62e50fb7bd",
+                  "roles": [
+                    "owner"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedToV2",
+                      "displayName": "person-249036a9",
+                      "email": "user-e18af556@example.com",
+                      "id": "6"
+                    },
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-249036a9",
+                      "email": "user-e18af556@example.com",
+                      "id": "be141967-a44a-5fa2-b9b8-8bd24d890d40"
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                }
+              ]
+            },
+            {
+              "id": "01UNKQDSBJTM3TJQJMIZBIYBILE6F5FC6Y",
+              "name": "move.txt",
+              "path": "ID58d36b43123b23/move.txt",
+              "webUrl": "https://example.sharepoint.com/sites/example/Shared%20library-example-2/ID58d36b43123b23/move.txt",
+              "size": 23,
+              "isFolder": false,
+              "childCount": null,
+              "mimeType": "text/plain",
+              "createdDateTime": "1970-01-01T16:15:00Z",
+              "lastModifiedDateTime": "1970-01-01T16:15:00Z",
+              "createdBy": "SharePoint App",
+              "lastModifiedBy": "SharePoint App",
+              "permissions": [
+                {
+                  "id": "ID34661282caecf8",
+                  "roles": [
+                    "owner"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-249036a9",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "IDaf6aea6f8c47c2",
+                  "roles": [
+                    "read"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-2de7a661",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "ID3542cc0b7a26cc",
+                  "roles": [
+                    "write"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-34307e6f",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "IDd78f62e50fb7bd",
+                  "roles": [
+                    "owner"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedToV2",
+                      "displayName": "person-249036a9",
+                      "email": "user-e18af556@example.com",
+                      "id": "6"
+                    },
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-249036a9",
+                      "email": "user-e18af556@example.com",
+                      "id": "be141967-a44a-5fa2-b9b8-8bd24d890d40"
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                }
+              ]
+            },
+            {
+              "id": "01UNKQDSDNDQTO65CPHVALE5NX4EA5W7TP",
+              "name": "restore.txt",
+              "path": "ID58d36b43123b23/restore.txt",
+              "webUrl": "https://example.sharepoint.com/sites/example/Shared%20library-example-2/ID58d36b43123b23/restore.txt",
+              "size": 25,
+              "isFolder": false,
+              "childCount": null,
+              "mimeType": "text/plain",
+              "createdDateTime": "1970-01-01T16:15:04Z",
+              "lastModifiedDateTime": "1970-01-01T16:15:05Z",
+              "createdBy": "SharePoint App",
+              "lastModifiedBy": "SharePoint App",
+              "permissions": [
+                {
+                  "id": "ID34661282caecf8",
+                  "roles": [
+                    "owner"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-249036a9",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "IDaf6aea6f8c47c2",
+                  "roles": [
+                    "read"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-2de7a661",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "ID3542cc0b7a26cc",
+                  "roles": [
+                    "write"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-34307e6f",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "IDd78f62e50fb7bd",
+                  "roles": [
+                    "owner"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedToV2",
+                      "displayName": "person-249036a9",
+                      "email": "user-e18af556@example.com",
+                      "id": "6"
+                    },
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-249036a9",
+                      "email": "user-e18af556@example.com",
+                      "id": "be141967-a44a-5fa2-b9b8-8bd24d890d40"
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                }
+              ]
+            },
+            {
+              "id": "01UNKQDSFNHCAAC22NMVDYG3DWJAKXJS2P",
+              "name": "share.txt",
+              "path": "ID58d36b43123b23/share.txt",
+              "webUrl": "https://example.sharepoint.com/sites/example/Shared%20library-example-2/ID58d36b43123b23/share.txt",
+              "size": 24,
+              "isFolder": false,
+              "childCount": null,
+              "mimeType": "text/plain",
+              "createdDateTime": "1970-01-01T16:15:03Z",
+              "lastModifiedDateTime": "1970-01-01T16:15:03Z",
+              "createdBy": "SharePoint App",
+              "lastModifiedBy": "SharePoint App",
+              "permissions": [
+                {
+                  "id": "ID34661282caecf8",
+                  "roles": [
+                    "owner"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-249036a9",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "IDaf6aea6f8c47c2",
+                  "roles": [
+                    "read"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-2de7a661",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "ID3542cc0b7a26cc",
+                  "roles": [
+                    "write"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-34307e6f",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "IDd78f62e50fb7bd",
+                  "roles": [
+                    "owner"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedToV2",
+                      "displayName": "person-249036a9",
+                      "email": "user-e18af556@example.com",
+                      "id": "6"
+                    },
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-249036a9",
+                      "email": "user-e18af556@example.com",
+                      "id": "be141967-a44a-5fa2-b9b8-8bd24d890d40"
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                }
+              ]
+            },
+            {
+              "id": "01UNKQDSATGN6MP7DIDJFLZDU2SEQHNJ77",
+              "name": "uploaded.txt",
+              "path": "ID58d36b43123b23/uploaded.txt",
+              "webUrl": "https://example.sharepoint.com/sites/example/Shared%20library-example-2/ID58d36b43123b23/uploaded.txt",
+              "size": 30,
+              "isFolder": false,
+              "childCount": null,
+              "mimeType": "text/plain",
+              "createdDateTime": "1970-01-01T16:23:32Z",
+              "lastModifiedDateTime": "1970-01-01T16:23:32Z",
+              "createdBy": "SharePoint App",
+              "lastModifiedBy": "SharePoint App",
+              "permissions": [
+                {
+                  "id": "ID34661282caecf8",
+                  "roles": [
+                    "owner"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-249036a9",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "IDaf6aea6f8c47c2",
+                  "roles": [
+                    "read"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-2de7a661",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "ID3542cc0b7a26cc",
+                  "roles": [
+                    "write"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-34307e6f",
+                      "email": null,
+                      "id": null
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                },
+                {
+                  "id": "IDd78f62e50fb7bd",
+                  "roles": [
+                    "owner"
+                  ],
+                  "linkType": null,
+                  "linkScope": null,
+                  "webUrl": null,
+                  "inherited": false,
+                  "grantees": [
+                    {
+                      "kind": "grantedToV2",
+                      "displayName": "person-249036a9",
+                      "email": "user-e18af556@example.com",
+                      "id": "6"
+                    },
+                    {
+                      "kind": "grantedTo",
+                      "displayName": "person-249036a9",
+                      "email": "user-e18af556@example.com",
+                      "id": "be141967-a44a-5fa2-b9b8-8bd24d890d40"
+                    }
+                  ],
+                  "exposure": "direct_grant",
+                  "externalGrantee": false,
+                  "expirationDateTime": null
+                }
+              ]
+            }
+          ],
+          "findings": []
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "audit_sharing--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

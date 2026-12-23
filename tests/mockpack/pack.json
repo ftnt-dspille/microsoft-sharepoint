@@ -1,0 +1,58 @@
+{
+ "schema_version": "1",
+ "name": "microsoft-sharepoint-v2",
+ "version": "0.1.0",
+ "title": "Microsoft SharePoint and OneDrive v2 (recorded mocks)",
+ "vendor": "Microsoft",
+ "product": "Microsoft SharePoint and OneDrive",
+ "connector": "microsoft-sharepoint-v2",
+ "operations": [
+  "health_check",
+  "get_site",
+  "get_lists",
+  "list_site_libraries",
+  "list_drives",
+  "get_drive",
+  "list_folder",
+  "search_files",
+  "get_file_metadata",
+  "read_file_content",
+  "upload_file",
+  "delete_file",
+  "list_permissions",
+  "create_sharing_link",
+  "revoke_permission",
+  "invite_user",
+  "sharing_snapshot",
+  "diff_sharing_snapshot",
+  "list_recent_sites",
+  "get_site_governance",
+  "add_group_owner",
+  "set_group_visibility",
+  "audit_sharing",
+  "create_folder",
+  "move_item",
+  "copy_item",
+  "list_versions",
+  "restore_version",
+  "get_list_item",
+  "create_list_item",
+  "update_list_item",
+  "upload_file_large",
+  "execute_api_request"
+ ],
+ "data_class": "tenant",
+ "api_version": "v1.0",
+ "recorded_at": "2026-12-18",
+ "hosts": {
+  "login": "https://login.microsoftonline.com",
+  "sharepoint": "https://example.sharepoint.com",
+  "sharepoint-my": "https://example-my.sharepoint.com"
+ },
+ "match": {
+  "query": "relaxed"
+ },
+ "default_cases": {
+  "audit_sharing": "ok-playbook"
+ }
+}

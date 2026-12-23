@@ -1,0 +1,42 @@
+{
+  "name": "get_file_metadata err-404 step 2",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/root:/ID58d36b43123b23/nosuchfile.txt"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "df593c43-6db6-5688-9d27-0c52732c74a8",
+      "client-request-id": "df593c43-6db6-5688-9d27-0c52732c74a8"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "itemNotFound",
+        "message": "The resource could not be found."
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_file_metadata",
+      "case": "err-404",
+      "step": 2,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_file_metadata--err-404",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

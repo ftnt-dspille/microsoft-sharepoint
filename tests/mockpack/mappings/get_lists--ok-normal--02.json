@@ -1,0 +1,105 @@
+{
+  "name": "get_lists ok-normal step 2",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/sites/example.sharepoint.com,fe8a43fa-0202-5556-8f94-8a22be62316f,01f0cb38-6f70-5bba-9652-d8e5e1dea032/lists",
+    "queryParameters": {
+      "$select": {
+        "equalTo": "id,name,displayName,webUrl,createdDateTime,lastModifiedDateTime,list"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "8f6aa58f-5665-5edb-9986-c01734b03624",
+      "client-request-id": "8f6aa58f-5665-5edb-9986-c01734b03624",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#sites('example.sharepoint.com%2C3a07c0e4-a579-4049-a3c3-b960d3da3ce4%2C3aac2b68-8534-4444-83a2-ac971df1e458')/lists(id,name,displayName,webUrl,createdDateTime,lastModifiedDateTime,list)",
+      "value": [
+        {
+          "@odata.etag": "\"49f8d18a-9fa3-556b-a4d8-251324184ab0,4\"",
+          "createdDateTime": "1970-01-01T16:10:49Z",
+          "id": "49f8d18a-9fa3-556b-a4d8-251324184ab0",
+          "lastModifiedDateTime": "1970-01-01T16:10:50Z",
+          "name": "mockpack list 79af92",
+          "webUrl": "https://example.sharepoint.com/sites/example/Lists/mockpack%20list%2079af92",
+          "displayName": "person-12f05347",
+          "list": {
+            "contentTypesEnabled": false,
+            "hidden": false,
+            "template": "genericList"
+          }
+        },
+        {
+          "@odata.etag": "\"bc344714-c295-5fc4-8c1b-bbf488f6f1f2,0\"",
+          "createdDateTime": "1970-01-01T19:16:42Z",
+          "id": "bc344714-c295-5fc4-8c1b-bbf488f6f1f2",
+          "lastModifiedDateTime": "1970-01-01T19:16:52Z",
+          "name": "SOCScratchsplistc85280",
+          "webUrl": "https://example.sharepoint.com/sites/example/Lists/SOCScratchsplistc85280",
+          "displayName": "person-66250f89",
+          "list": {
+            "contentTypesEnabled": false,
+            "hidden": false,
+            "template": "genericList"
+          }
+        },
+        {
+          "@odata.etag": "\"13634df4-fd3e-5013-891e-5b2eb85efbd8,1\"",
+          "createdDateTime": "1970-01-01T03:12:49Z",
+          "id": "13634df4-fd3e-5013-891e-5b2eb85efbd8",
+          "lastModifiedDateTime": "1970-01-01T16:15:05Z",
+          "name": "Shared library-example-2",
+          "webUrl": "https://example.sharepoint.com/sites/example/Shared%20library-example-2",
+          "displayName": "person-f599e6e0",
+          "list": {
+            "contentTypesEnabled": false,
+            "hidden": false,
+            "template": "documentLibrary"
+          }
+        },
+        {
+          "@odata.etag": "\"6d7c1099-5e70-5898-ae54-bc5b3799f273,4\"",
+          "createdDateTime": "1970-01-01T16:15:06Z",
+          "id": "6d7c1099-5e70-5898-ae54-bc5b3799f273",
+          "lastModifiedDateTime": "1970-01-01T16:15:07Z",
+          "name": "ID35bbea22536cba",
+          "webUrl": "https://example.sharepoint.com/sites/example/Lists/ID35bbea22536cba",
+          "displayName": "person-85e9d52e",
+          "list": {
+            "contentTypesEnabled": false,
+            "hidden": false,
+            "template": "genericList"
+          }
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_lists",
+      "case": "ok-normal",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$select": "id,name,displayName,webUrl,createdDateTime,lastModifiedDateTime,list"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "get_lists--ok-normal",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

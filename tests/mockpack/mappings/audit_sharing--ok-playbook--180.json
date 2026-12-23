@@ -1,0 +1,97 @@
+{
+  "name": "audit_sharing ok-playbook step 180",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/drives/ID1ac648f0e72eeb/root:/SOCLive-1130133950/quarantine:/children"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; odata.metadata=minimal; odata.streaming=true; IEEE754Compatible=false; charset=utf-8",
+      "request-id": "773a5a47-567f-5a1f-a495-0cc474ec0924",
+      "client-request-id": "773a5a47-567f-5a1f-a495-0cc474ec0924"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#Collection(driveItem)",
+      "value": [
+        {
+          "@microsoft.graph.downloadUrl": "{{pack.base_url}}/sharepoint/sites/soarlab/_layouts/15/download.aspx?UniqueId=02ac8180-36ff-5341-83a2-0ebf86d32933&Translate=false&tempauth=v1.REDACTED-JWT&ApiVersion=2.0",
+          "@microsoft.graph.downloadUrlNoAuth": "{{pack.base_url}}/sharepoint/sites/soarlab/_layouts/15/download.aspx?UniqueId=02ac8180-36ff-5341-83a2-0ebf86d32933&Translate=false&ApiVersion=2.0",
+          "createdBy": {
+            "application": {
+              "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+              "displayName": "person-7bcbfa50"
+            },
+            "user": {
+              "displayName": "person-c3d7efec"
+            }
+          },
+          "createdDateTime": "1970-01-01T14:29:22Z",
+          "eTag": "\"{02ac8180-36ff-5341-83a2-0ebf86d32933},2\"",
+          "id": "01UNKQDSDCZYC4WZ4THNGJSAHNH5LGQ2QZ",
+          "lastModifiedBy": {
+            "application": {
+              "id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+              "displayName": "person-7bcbfa50"
+            },
+            "user": {
+              "displayName": "person-c3d7efec"
+            }
+          },
+          "lastModifiedDateTime": "1970-01-01T15:48:15Z",
+          "name": "quarantine-mismatch-1130133950.csv",
+          "parentReference": {
+            "driveType": "documentLibrary",
+            "driveId": "ID1ac648f0e72eeb",
+            "id": "01UNKQDSEZSHXA6HDRMBAYNC32S73SRP5Z",
+            "name": "quarantine",
+            "path": "/drives/ID1ac648f0e72eeb/root:/SOCLive-1130133950/quarantine",
+            "siteId": "758dea61-534b-5df2-a6d3-9df5bc2970f8"
+          },
+          "webUrl": "{{pack.base_url}}/sharepoint/sites/soarlab/_layouts/15/Doc.aspx?sourcedoc=%7BCB05CE62-9367-4C3B-9900-ED3F56686A19%7D&file=quarantine-mismatch-1130133950.csv&action=default&mobileredirect=true",
+          "cTag": "\"c:{02ac8180-36ff-5341-83a2-0ebf86d32933},2\"",
+          "file": {
+            "fileExtension": ".csv",
+            "hashes": {
+              "quickXorHash": "uaxwdxac5sv2RyqoDwZ5nTzkAis="
+            },
+            "mimeType": "application/vnd.ms-excel"
+          },
+          "fileSystemInfo": {
+            "createdDateTime": "1970-01-01T14:29:22Z",
+            "lastModifiedDateTime": "1970-01-01T15:48:15Z"
+          },
+          "isAuthoritative": false,
+          "shared": {
+            "scope": "users"
+          },
+          "size": 37
+        }
+      ]
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "audit_sharing",
+      "case": "ok-playbook",
+      "step": 180,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "audit_sharing--ok-playbook",
+  "requiredScenarioState": "step-180",
+  "newScenarioState": "step-181"
+}
